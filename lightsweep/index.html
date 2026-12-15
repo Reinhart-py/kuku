@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shine — kuku / 19 light sweep (magicui-style)</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0b0b0d;--paper:#f2f0ea;--acc:#ff7a1a;--mute:#86847c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--paper);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#111}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .cta{border:1px solid var(--acc);color:var(--acc);padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:14vh 30px}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+
+  /* shimmering headline (light sweep across the text) */
+  h1{font-family:"Space Grotesk";font-weight:700;line-height:.9;letter-spacing:-.03em;font-size:clamp(50px,11vw,160px);
+     background:linear-gradient(100deg,#55534d 0%,#55534d 40%,var(--paper) 50%,#55534d 60%,#55534d 100%);
+     background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+     animation:sweepText 4s linear infinite}
+  @keyframes sweepText{0%{background-position:160% 0}100%{background-position:-60% 0}}
+
+  .row{display:flex;gap:16px;flex-wrap:wrap;margin-top:40px}
+  /* shine button (sweeping highlight) */
+  .shine{position:relative;overflow:hidden;background:#17171a;border:1px solid rgba(255,255,255,.14);color:var(--paper);
+     font-family:"Space Grotesk";font-weight:500;font-size:16px;padding:16px 28px;border-radius:12px}
+  .shine::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;
+     background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);
+     animation:sweep 2.8s ease-in-out infinite}
+  @keyframes sweep{0%{left:-120%}60%,100%{left:160%}}
+
+  /* animated gradient-border card (magicui shine-border) */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:9vh}
+  .border{position:relative;border-radius:16px;padding:1.5px;background:conic-gradient(from var(--a,0deg),transparent 0 60%,var(--acc) 75%,#ffd9a0 85%,transparent 100%);animation:spin 4s linear infinite}
+  @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+  @keyframes spin{to{--a:360deg}}
+  .border .in{background:#101013;border-radius:15px;padding:26px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
+  .border .in .n{font-size:13px;color:var(--mute)}
+  .border .in h3{font-family:"Space Grotesk";font-size:22px;font-weight:700}
+
+  .foot{padding:12vh 30px 46px;border-top:1px solid rgba(242,240,234,.1)}
+  .foot .r{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">shine</span>
+    <a class="cta" href="#">Upgrade</a>
+  </nav>
+  <section>
+    <div class="kick">19 / Light sweep · CSS (magicui-style)</div>
+    <h1>Catch the light.</h1>
+    <div class="row">
+      <a class="shine" href="#">Get Shine Pro →</a>
+      <a class="shine" href="#">See pricing</a>
+    </div>
+    <div class="cards">
+      <div class="border"><div class="in"><div class="n">01</div><h3>Shine border</h3></div></div>
+      <div class="border"><div class="in"><div class="n">02</div><h3>Text sweep</h3></div></div>
+      <div class="border"><div class="in"><div class="n">03</div><h3>Button gloss</h3></div></div>
+    </div>
+  </section>
+  <footer class="foot">
+    <div class="r">
+      <span>Shine — a kuku landing page</span>
+      <span>Technique — magicuidesign/magicui light-sweep, pure CSS</span>
+      <span>Build — Reinhart (Кири) · 19</span>
+    </div>
+  </footer>
+</body>
+</html>

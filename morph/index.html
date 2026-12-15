@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Morph — kuku / 15 shape morph (flubber)</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#111010;--paper:#efece4;--acc:#ff4d2e;--mute:#86847b}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--ink);color:var(--paper)}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Syne";font-weight:800;font-size:20px}
+  .cta{border:1px solid var(--ink);padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:.25s}
+  .cta:hover{background:var(--ink);color:var(--paper)}
+  .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:30px;padding:110px 30px 40px}
+  @media(max-width:860px){.hero{grid-template-columns:1fr}}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+  .hero h1{font-family:"Syne";font-weight:800;line-height:.9;letter-spacing:-.03em;font-size:clamp(44px,7vw,110px)}
+  .stage{display:grid;place-items:center}
+  .stage svg{width:min(70%,360px);height:auto}
+  #shape{fill:var(--ink)}
+  #shape.acc{fill:var(--acc)}
+  .foot{padding:12vh 30px 46px;border-top:1px solid rgba(17,16,16,.14)}
+  .foot h2{font-family:"Syne";font-weight:800;font-size:clamp(44px,10vw,150px);letter-spacing:-.03em;line-height:.9}
+  .foot h2 em{font-style:normal;color:var(--acc)}
+  .foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:50px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">morph</span>
+    <a class="cta" href="#">Get the kit</a>
+  </nav>
+  <header class="hero">
+    <div>
+      <div class="kick">15 / Shape morph · flubber</div>
+      <h1>One system,<br>every shape.</h1>
+    </div>
+    <div class="stage">
+      <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path id="shape" d=""/></svg>
+    </div>
+  </header>
+  <footer class="foot">
+    <h2>Shift the <em>form</em>.</h2>
+    <div class="row">
+      <span>Morph — a kuku landing page</span>
+      <span>Code — veltman/flubber (MIT), real lib via CDN</span>
+      <span>Build — Reinhart (Кири) · 15</span>
+    </div>
+  </footer>
+
+<!-- the real flubber shape-interpolation library -->
+<script src="https://cdn.jsdelivr.net/npm/flubber@0.4.2/build/flubber.min.js"></script>
+<script>
+  const shapes=[
+    "M20,20 L80,20 L80,80 L20,80 Z",                                   // square
+    "M50,12 L86,82 L14,82 Z",                                          // triangle
+    "M50,8 L92,50 L50,92 L8,50 Z",                                     // diamond
+    "M40,14 L60,14 L60,40 L86,40 L86,60 L60,60 L60,86 L40,86 L40,60 L14,60 L14,40 L40,40 Z", // cross
+    "M50,10 L86,30 L86,70 L50,90 L14,70 L14,30 Z"                      // hexagon
+  ];
+  const path=document.getElementById('shape');
+  let i=0;
+  function next(){
+    if(!window.flubber){ path.setAttribute('d',shapes[0]); return; }
+    const from=shapes[i], to=shapes[(i+1)%shapes.length];
+    const interp=flubber.interpolate(from,to,{maxSegmentLength:2});
+    const dur=900; let t0=null;
+    path.classList.toggle('acc', i%2===0);
+    (function anim(ts){
+      if(!t0)t0=ts;
+      let p=Math.min((ts-t0)/dur,1);
+      const e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2; // easeInOut
+      path.setAttribute('d', interp(e));
+      if(p<1) requestAnimationFrame(anim);
+      else { i=(i+1)%shapes.length; setTimeout(next,650); }
+    })(performance.now());
+  }
+  next();
+</script>
+</body>
+</html>

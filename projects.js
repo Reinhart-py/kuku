@@ -24,5 +24,11 @@ window.KUKU_PROJECTS = [
   { slug: "glitch",   n: "11", title: "Glitch",   tags: ["powerglitch", "RGB split"],  accent: "#ff3b2f" },
   { slug: "brako",    n: "12", title: "Studio",   tags: ["Lenis", "Light bars"],       accent: "#ff5b2e" },
   { slug: "readymag", n: "13", title: "Canvas",   tags: ["Motion", "Collage"],         accent: "#ff5a1f" },
-  { slug: "gallery",  n: "14", title: "Works",    tags: ["CSS 3D", "Curved wall"],     accent: "#f3f3f1" }
+  { slug: "gallery",  n: "14", title: "Works",    tags: ["CSS 3D", "Curved wall"],     accent: "#f3f3f1" },
+  { slug: "morph",    n: "15", title: "Morph",    tags: ["flubber", "SVG"],            accent: "#ff4d2e" },
+  { slug: "burst",    n: "16", title: "Burst",    tags: ["mo.js", "Click"],            accent: "#f2b705" },
+  { slug: "shake",    n: "17", title: "Impact",   tags: ["animate.css", "Shake"],      accent: "#e5331f" },
+  { slug: "popin",    n: "18", title: "Bounce",   tags: ["Motion", "Spring"],          accent: "#ff4d2e" },
+  { slug: "lightsweep",n:"19", title: "Shine",    tags: ["CSS", "Light sweep"],        accent: "#ff7a1a" },
+  { slug: "slider",   n: "20", title: "Reel",     tags: ["Swiper", "Coverflow"],       accent: "#ff4d2e" }
 ];

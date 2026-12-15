@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Confetti — kuku / 16 burst (mo.js)</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0c0b0f;--paper:#f3f1ea;--acc:#ff4d2e;--acc2:#f2b705;--mute:#827f88}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--paper);font-family:"Inter",sans-serif;overflow-x:hidden;min-height:100vh}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .cta{border:1px solid var(--acc);color:var(--acc);padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 24px}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:22px}
+  .hero h1{font-family:"Space Grotesk";font-weight:700;line-height:.9;letter-spacing:-.03em;font-size:clamp(50px,11vw,170px)}
+  .hero h1 span{color:var(--acc)}
+  .tapline{margin-top:26px;color:var(--mute);font-size:14px;letter-spacing:.1em;text-transform:uppercase}
+  .big-btn{margin-top:40px;background:var(--acc);color:#fff;font-family:"Space Grotesk";font-weight:700;font-size:20px;padding:20px 40px;border:none;border-radius:14px;cursor:pointer;position:relative;z-index:2}
+  .big-btn:hover{filter:brightness(1.06)}
+  .foot{padding:10vh 30px 46px;border-top:1px solid rgba(243,241,234,.1);text-align:center}
+  .foot .row{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">confetti</span>
+    <a class="cta" href="#">Create event</a>
+  </nav>
+  <header class="hero" id="hero">
+    <div class="kick">16 / Burst · mo.js</div>
+    <h1>Make it a <span>moment</span>.</h1>
+    <div class="tapline">Click anywhere — or the button</div>
+    <button class="big-btn" id="celebrate">Celebrate 🎉</button>
+  </header>
+  <footer class="foot">
+    <div class="row">
+      <span>Confetti — a kuku landing page</span>
+      <span>Code — mojs/mojs (MIT), real lib via CDN</span>
+      <span>Build — Reinhart (Кири) · 16</span>
+    </div>
+  </footer>
+
+<!-- the real mo.js motion-graphics library -->
+<script src="https://cdn.jsdelivr.net/npm/@mojs/core@0.288.2/build/mo.min.js"></script>
+<script>
+  function makeBurst(){
+    if(!window.mojs) return null;
+    return new mojs.Burst({
+      radius:{0:140}, count:12, degree:360,
+      children:{
+        shape:['circle','rect','polygon'],
+        fill:['#ff4d2e','#f2b705','#f3f1ea','#ff8a5c'],
+        radius:{14:0}, scale:{1:0,easing:'quad.in'},
+        duration:900, easing:'cubic.out'
+      }
+    });
+  }
+  const burst=makeBurst();
+  function boom(x,y){ if(burst) burst.tune({x,y}).replay(); }
+  document.getElementById('hero').addEventListener('click',e=>boom(e.pageX,e.pageY));
+  document.getElementById('celebrate').addEventListener('click',e=>{
+    e.stopPropagation();
+    const r=e.target.getBoundingClientRect();
+    boom(r.left+r.width/2, r.top+r.height/2+window.scrollY);
+  });
+</script>
+</body>
+</html>

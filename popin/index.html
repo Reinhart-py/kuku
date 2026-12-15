@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bounce — kuku / 18 pop-in (Motion)</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#111;--paper:#f0eee7;--acc:#ff4d2e;--mute:#86847c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--ink);color:var(--paper)}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px;mix-blend-mode:difference;color:#fff}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .cta{border:1px solid currentColor;padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:14vh 30px}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+  h1{font-family:"Space Grotesk";font-weight:700;line-height:.9;letter-spacing:-.03em;font-size:clamp(50px,11vw,160px)}
+  h1 span{display:inline-block} /* each word springs in */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:9vh}
+  .pop{background:var(--ink);color:var(--paper);border-radius:16px;padding:28px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+  .pop:nth-child(3n+2){background:var(--acc);color:#fff}
+  .pop .n{font-size:13px;opacity:.6}
+  .pop h3{font-family:"Space Grotesk";font-size:24px;font-weight:700}
+  .dot{width:64px;height:64px;border-radius:50%;background:var(--acc);margin:18vh auto 0}
+  .foot{padding:12vh 30px 46px;border-top:1px solid rgba(17,17,17,.14)}
+  .foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">bounce</span>
+    <a class="cta" href="#">Try it</a>
+  </nav>
+  <section>
+    <div class="kick">18 / Pop-in · Motion (spring)</div>
+    <h1 id="hl"><span>Spring</span> <span>into</span> <span>view.</span></h1>
+    <div class="grid" id="grid">
+      <div class="pop"><div class="n">01</div><h3>Overshoot</h3></div>
+      <div class="pop"><div class="n">02</div><h3>Settle</h3></div>
+      <div class="pop"><div class="n">03</div><h3>Stagger</h3></div>
+      <div class="pop"><div class="n">04</div><h3>Snap</h3></div>
+    </div>
+    <div class="dot" id="dot"></div>
+  </section>
+  <footer class="foot">
+    <div class="row">
+      <span>Bounce — a kuku landing page</span>
+      <span>Code — motiondivision/motion (MIT), real lib via CDN</span>
+      <span>Build — Reinhart (Кири) · 18</span>
+    </div>
+  </footer>
+
+<!-- the real Motion library (motion.dev) -->
+<script type="module">
+  try{
+    const { animate, inView, stagger } = await import('https://cdn.jsdelivr.net/npm/motion@11.11.17/+esm');
+    // headline words spring in
+    animate('#hl span',{opacity:[0,1],y:[40,0],scale:[.6,1]},{type:'spring',stiffness:300,damping:12,delay:stagger(0.12)});
+    // cards pop in on scroll with overshoot
+    inView('#grid .pop',(info)=>{
+      animate(info.target,{opacity:[0,1],scale:[0,1],y:[30,0]},{type:'spring',stiffness:360,damping:14});
+    },{amount:0.3});
+    // the dot bounces in
+    inView('#dot',(info)=>{ animate(info.target,{scale:[0,1]},{type:'spring',stiffness:500,damping:9}); });
+  }catch(e){ document.querySelectorAll('#hl span,.pop,#dot').forEach(el=>el.style.opacity=1); }
+</script>
+</body>
+</html>

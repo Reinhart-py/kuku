@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Reel — kuku / 20 coverflow (Swiper)</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<!-- the real Swiper library -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"/>
+<style>
+  :root{--ink:#0c0c0e;--paper:#f1efe9;--acc:#ff4d2e;--mute:#8a8882}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--paper);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .cta{border:1px solid var(--acc);color:var(--acc);padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .head{padding:120px 30px 10px;text-align:center}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:16px}
+  .head h1{font-family:"Space Grotesk";font-weight:700;letter-spacing:-.03em;font-size:clamp(40px,7vw,96px);line-height:.95}
+  .swiper{width:100%;padding:60px 0 40px}
+  .swiper-slide{width:320px;height:420px;border-radius:12px;overflow:hidden;background:#17171a}
+  .swiper-slide img{width:100%;height:100%;object-fit:cover;display:block}
+  .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-end;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
+  .cap b{font-family:"Space Grotesk";font-size:20px;font-weight:700}
+  .cap span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+  .swiper-pagination-bullet{background:var(--paper)}
+  .swiper-pagination-bullet-active{background:var(--acc)}
+  .foot{padding:8vh 30px 46px;border-top:1px solid rgba(241,239,233,.1);text-align:center}
+  .foot .r{display:flex;justify-content:center;flex-wrap:wrap;gap:18px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">reel</span>
+    <a class="cta" href="#">Watch all</a>
+  </nav>
+  <div class="head">
+    <div class="kick">20 / Coverflow · Swiper</div>
+    <h1>Flip through the reel.</h1>
+  </div>
+
+  <div class="swiper">
+    <div class="swiper-wrapper" id="wrap"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+
+  <footer class="foot">
+    <div class="r">
+      <span>Reel — a kuku landing page</span>
+      <span>Code — nolimits4web/Swiper (MIT), real lib via CDN</span>
+      <span>Build — Reinhart (Кири) · 20</span>
+    </div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script>
+  const titles=["Reel","Boards","Scenes","Export","Mix","Grade","Sound","Deliver"];
+  const wrap=document.getElementById('wrap');
+  titles.forEach((t,i)=>{
+    const s=document.createElement('div'); s.className='swiper-slide';
+    s.style.position='relative';
+    s.innerHTML=`<img src="https://picsum.photos/seed/reel${i}/640/840" alt="">
+      <div class="cap"><b>${t}</b><span>${String(i+1).padStart(2,'0')}</span></div>`;
+    wrap.appendChild(s);
+  });
+  if(window.Swiper){
+    new Swiper('.swiper',{
+      effect:'coverflow', grabCursor:true, centeredSlides:true, slidesPerView:'auto', loop:true,
+      coverflowEffect:{rotate:38, stretch:0, depth:160, modifier:1, slideShadows:true},
+      pagination:{el:'.swiper-pagination', clickable:true},
+      autoplay:{delay:2200, disableOnInteraction:false}
+    });
+  }
+</script>
+</body>
+</html>
