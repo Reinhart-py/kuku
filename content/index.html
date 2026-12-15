@@ -15,7 +15,8 @@
     --tan:#d6a878;
     --grey:#6c6a65;
     --line:#dcd9d1;
-    --dark:#141312;     /* vortex field (matches original near-black) */
+    --dark:#141312;
+    --dark2:#1b1a18;
     --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
     --sans:"Geist",ui-sans-serif,system-ui,sans-serif;
   }
@@ -25,8 +26,8 @@
   ::selection{background:var(--ink);color:var(--bone)}
   a{color:inherit;text-decoration:none}
 
-  /* ---- top nav (bordered pill) ---- */
-  header{position:fixed;top:14px;left:0;right:0;z-index:60;display:flex;justify-content:center;padding:0 14px}
+  /* ---- top nav ---- */
+  header{position:fixed;top:14px;left:0;right:0;z-index:80;display:flex;justify-content:center;padding:0 14px}
   .bar{width:min(760px,100%);border:1px solid var(--ink);border-radius:4px;background:var(--bone);overflow:hidden}
   .bar .top{display:flex;align-items:center;gap:18px;padding:10px 14px}
   .waffle{width:22px;height:22px;flex:none;background:
@@ -42,67 +43,87 @@
   .ticker b span{padding:0 22px}
   @keyframes tick{to{transform:translateX(-50%)}}
 
-  /* ---- hero (split: cream text | dark spiral) ---- */
-  .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:0}
-  .hero .left{display:flex;flex-direction:column;justify-content:center;padding:120px 48px 48px}
+  /* ---- HERO STAGE (sticky: slide + dive + wipe) ---- */
+  .stage{position:relative;height:440vh;background:var(--dark)}
+  .stage .sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+  .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+  /* cream hero panel that slides away right-to-left (desktop) / up (mobile) */
+  .cream{position:absolute;left:0;top:0;bottom:0;width:50%;background:var(--bone);z-index:3;
+    display:flex;flex-direction:column;justify-content:center;padding:0 clamp(26px,4vw,64px);will-change:width}
+  .cream .inner{max-width:560px;will-change:opacity,transform}
   .tag{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--grey);margin-bottom:22px;display:flex;align-items:center;gap:10px}
   .tag::before{content:"";width:26px;height:1px;background:var(--grey)}
-  .hero h1{font-size:clamp(34px,4.4vw,60px);font-weight:500;line-height:1.02;letter-spacing:-.025em;max-width:12ch}
-  .hero p.lede{margin-top:20px;max-width:46ch;color:var(--grey);font-size:clamp(14px,1vw,16px);line-height:1.6}
-  .hero .btns{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
-  .btn{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:14px 20px;border-radius:3px;border:1px solid var(--ink);display:inline-flex;align-items:center;gap:8px;transition:.2s;cursor:pointer;background:transparent;color:var(--ink)}
+  .cream h1{font-size:clamp(34px,4.4vw,60px);font-weight:500;line-height:1.02;letter-spacing:-.025em;max-width:12ch}
+  .cream p.lede{margin-top:20px;max-width:46ch;color:var(--grey);font-size:clamp(14px,1vw,16px);line-height:1.6}
+  .cream .btns{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:14px 20px;border-radius:3px;border:1px solid var(--ink);display:inline-flex;align-items:center;gap:8px;transition:transform .2s;cursor:pointer;background:transparent;color:var(--ink)}
   .btn.dark{background:var(--ink);color:var(--bone)}
   .btn.dark .dot{width:7px;height:7px;border-radius:50%;background:var(--tan);display:inline-block}
   .btn:hover{transform:translateY(-1px)}
-  .scrollcue{margin-top:48px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--grey);display:flex;align-items:center;gap:10px}
+  .scrollcue{margin-top:46px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--grey);display:flex;align-items:center;gap:10px}
   .scrollcue .ring{width:16px;height:16px;border:1px solid var(--grey);border-radius:50%;position:relative}
   .scrollcue .ring::after{content:"";position:absolute;left:50%;top:3px;width:1px;height:5px;background:var(--grey);transform:translateX(-50%);animation:cue 1.6s ease-in-out infinite}
   @keyframes cue{0%,100%{opacity:.3;transform:translate(-50%,0)}50%{opacity:1;transform:translate(-50%,3px)}}
-  .hero .right{position:relative;background:var(--dark);overflow:hidden}
-  .hero .right canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
-  /* ---- dive stage: scroll-scrubbed zoom tunnel + wipe ---- */
-  .dive{position:relative;height:320vh;background:var(--dark)}
-  .dive .sticky{position:sticky;top:0;height:100vh;overflow:hidden}
-  .dive canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .dive .core{position:absolute;left:50%;top:50%;width:40vmin;height:40vmin;border-radius:50%;background:var(--bone);
-    transform:translate(-50%,-50%) scale(0);transform-origin:center;display:flex;align-items:center;justify-content:center;z-index:3;will-change:transform}
-  .dive .core .pin{font-family:var(--mono);font-weight:500;font-size:clamp(16px,2vw,24px);text-transform:lowercase;letter-spacing:-.02em;color:var(--ink)}
-  .dive .hint{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(241,238,231,.6);z-index:4}
+  .core{position:absolute;left:50%;top:50%;width:38vmin;height:38vmin;border-radius:50%;background:var(--bone);
+    transform:translate(-50%,-50%) scale(0);transform-origin:center;display:flex;align-items:center;justify-content:center;z-index:4;will-change:transform}
+  .core .pin{font-family:var(--mono);font-weight:500;font-size:clamp(16px,2vw,24px);text-transform:lowercase;letter-spacing:-.02em;color:var(--ink)}
+  .hint{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(241,238,231,.55);z-index:5;text-align:center;white-space:nowrap}
 
-  /* ---- cost reveal section ---- */
-  .cost{position:relative;background:var(--bone);padding:16vh 48px 10vh;z-index:5}
+  /* ---- COST reveal (cream) ---- */
+  .cost{position:relative;background:var(--bone);padding:15vh 48px 12vh;z-index:10;display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:start}
   .cost .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:22px}
-  .cost h2{font-size:clamp(28px,3.8vw,54px);font-weight:500;letter-spacing:-.025em;max-width:18ch;line-height:1.04}
-  .cost .sub{margin-top:14px;color:var(--grey);max-width:44ch;line-height:1.6}
-  .cost .big{display:flex;align-items:flex-end;gap:28px;margin-top:9vh;flex-wrap:wrap}
-  .cost .num{font-size:clamp(120px,22vw,300px);font-weight:700;line-height:.8;letter-spacing:-.04em}
-  .cost .lab{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);display:flex;align-items:center;gap:10px;padding-bottom:18px}
+  .cost h2{font-size:clamp(28px,3.6vw,52px);font-weight:500;letter-spacing:-.025em;max-width:16ch;line-height:1.04}
+  .cost .sub{margin-top:14px;color:var(--grey);max-width:40ch;line-height:1.6}
+  .cost .num{font-size:clamp(110px,16vw,240px);font-weight:700;line-height:.8;letter-spacing:-.04em;margin-top:8vh}
+  .cost .lab{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);display:flex;align-items:center;gap:10px;margin-top:20px}
   .cost .lab .pill{border:1px solid var(--ink);border-radius:3px;padding:4px 8px;color:var(--ink)}
-  .cost .estimate{margin-top:7vh;border-top:1px dashed var(--grey);border-bottom:1px dashed var(--grey);padding:16px 0;display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-  .reveal.in{opacity:1;transform:none}
+  /* estimate ledger (right) */
+  .ledger{border:1px dashed var(--grey);padding:18px 20px;font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--ink);margin-top:2vh}
+  .ledger .cap{display:flex;justify-content:space-between;text-transform:uppercase;color:var(--grey);font-size:11px;letter-spacing:.1em;border-bottom:1px dashed var(--grey);padding-bottom:10px;margin-bottom:12px}
+  .ledger .day{display:flex;justify-content:space-between;text-transform:uppercase;color:var(--grey);font-size:10.5px;letter-spacing:.1em;margin:14px 0 6px}
+  .ledger .row{display:flex;justify-content:space-between;gap:10px;padding:3px 0;color:#3a3936}
+  .ledger .row .t{flex:1;overflow:hidden;white-space:nowrap}
+  .ledger .row .d{flex:none;color:var(--grey)}
 
-  /* ---- closing band + footer ---- */
+  /* ---- DITHER transition canvas ---- */
+  .dither{position:relative;height:0}
+  #ditherC{position:absolute;left:0;right:0;width:100%;display:block}
+
+  /* ---- DARK features ---- */
+  .feat{position:relative;background:var(--dark);color:var(--bone);overflow:hidden;z-index:10}
+  .feat #fld{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
+  .feat .wrap{position:relative;z-index:2;padding:16vh 48px 14vh;max-width:1200px}
+  .feat h2{font-size:clamp(28px,3.6vw,52px);font-weight:500;letter-spacing:-.025em;max-width:18ch;line-height:1.05}
+  .feat .items{margin-top:10vh;display:grid;gap:7vh;max-width:620px}
+  .feat .it .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tan);margin-bottom:12px}
+  .feat .it h3{font-size:clamp(18px,1.6vw,24px);font-weight:500;letter-spacing:-.01em;margin-bottom:10px}
+  .feat .it p{color:rgba(241,238,231,.62);line-height:1.6;max-width:48ch;font-size:15px}
+
+  /* ---- closing CTA + footer ---- */
   .band{padding:16vh 48px;border-top:1px solid var(--line);background:var(--bone)}
   .band h2{font-size:clamp(26px,3.4vw,48px);font-weight:500;letter-spacing:-.02em;max-width:17ch;line-height:1.06}
   .band h2 em{font-style:normal;color:var(--tan)}
+  .band .btns{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
   footer{border-top:1px solid var(--line);padding:40px 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey);background:var(--bone)}
   footer a{color:var(--ink)}
 
   @media(max-width:860px){
-    .hero{grid-template-columns:1fr}
-    .hero .left{padding:110px 26px 40px}
-    .hero .right{min-height:62vh}
-    .cost,.band,footer{padding-left:24px;padding-right:24px}
-    .bar nav{gap:12px}
+    .cost{grid-template-columns:1fr;gap:6vh;padding:14vh 24px 10vh}
+    .feat .wrap,.band,footer{padding-left:24px;padding-right:24px}
     .bar nav a:nth-child(n+4){display:none}
-    .dive{height:280vh}
+  }
+  @media(max-width:760px){
+    .stage{height:360vh}
+    .cream{width:100%;bottom:auto;height:66vh;padding-top:96px;justify-content:flex-start}
   }
   @media(prefers-reduced-motion:reduce){
     .ticker b{animation:none}
-    .reveal{opacity:1;transform:none}
+    .reveal{opacity:1!important;transform:none!important}
   }
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
@@ -123,43 +144,82 @@
     </div>
   </header>
 
-  <section class="hero">
-    <div class="left">
-      <div class="tag">Full-stack kit for Next.js and Astro.</div>
-      <h1>The stack agents don't reinvent.</h1>
-      <p class="lede">Frontend, schema, fetch layer, SEO, i18n, redirects, forms — six years of decisions, committed once, so your agents don't rebuild them.</p>
-      <div class="btns">
-        <a class="btn dark" href="#"><span class="dot"></span> Get access</a>
-        <a class="btn" href="#">▷ Watch reel</a>
-      </div>
-      <div class="scrollcue"><span class="ring"></span> Scroll to dive in</div>
-    </div>
-    <div class="right">
-      <canvas id="c1"></canvas>
-    </div>
-  </section>
-
-  <section class="dive">
+  <!-- HERO STAGE -->
+  <section class="stage" id="stage">
     <div class="sticky">
-      <canvas id="c2"></canvas>
-      <div class="core"><div class="pin">kuku</div></div>
-      <div class="hint">keep scrolling — you're diving in</div>
+      <canvas id="spiral"></canvas>
+      <div class="cream" id="cream">
+        <div class="inner" id="creamInner">
+          <div class="tag">Full-stack kit for Next.js and Astro.</div>
+          <h1>The stack agents don't reinvent.</h1>
+          <p class="lede">Frontend, schema, fetch layer, SEO, i18n, redirects, forms — six years of decisions, committed once, so your agents don't rebuild them.</p>
+          <div class="btns">
+            <a class="btn dark" href="#"><span class="dot"></span> Get access</a>
+            <a class="btn" href="#">▷ Watch reel</a>
+          </div>
+          <div class="scrollcue"><span class="ring"></span> Scroll to dive in</div>
+        </div>
+      </div>
+      <div class="core" id="core"><div class="pin">kuku</div></div>
+      <div class="hint" id="hint">keep scrolling — you're diving in</div>
     </div>
   </section>
 
+  <!-- COST -->
   <section class="cost">
-    <div class="eyebrow reveal">The part nobody quotes for</div>
-    <h2 class="reveal">The page builder alone costs you days. Every single time.</h2>
-    <p class="sub reveal">This is the work everybody rebuilds and nobody estimates. Days gone before the real work even starts.</p>
-    <div class="big">
+    <div>
+      <div class="eyebrow reveal">The part nobody quotes for</div>
+      <h2 class="reveal">The page builder alone costs you days. Every single time.</h2>
+      <p class="sub reveal">This is the work everybody rebuilds and nobody estimates. Days gone before the real work even starts.</p>
       <div class="num reveal" id="countNum">~00</div>
       <div class="lab reveal">Hours lost per project <span class="pill">5 full days</span></div>
     </div>
-    <div class="estimate reveal"><span>Estimate</span><span>Never quoted</span></div>
+    <div class="ledger reveal">
+      <div class="cap"><span>Estimate</span><span>Never quoted</span></div>
+      <div class="day"><span>Day 01</span><span>~8 hrs</span></div>
+      <div class="row"><span class="t">Page builder schema + preview</span><span class="d">~5</span></div>
+      <div class="row"><span class="t">Stale content after publish</span><span class="d">~3</span></div>
+      <div class="day"><span>Day 02</span><span>~8 hrs</span></div>
+      <div class="row"><span class="t">Draft mode + live preview</span><span class="d">~4</span></div>
+      <div class="row"><span class="t">Editors can actually use</span><span class="d">~3</span></div>
+      <div class="row"><span class="t">Contact form + spam guard</span><span class="d">~1</span></div>
+      <div class="day"><span>Day 03</span><span>~8 hrs</span></div>
+      <div class="row"><span class="t">SEO, OG images, sitemaps</span><span class="d">~2</span></div>
+      <div class="row"><span class="t">The same 12 components, again</span><span class="d">~2</span></div>
+      <div class="row"><span class="t">Redirects, analytics, mux</span><span class="d">~2</span></div>
+      <div class="row"><span class="t">Biome, prettier, git hooks</span><span class="d">~2</span></div>
+      <div class="day"><span>Day 04 — 05</span><span>~16 hrs</span></div>
+      <div class="row"><span class="t">Locale routing + hreflang</span><span class="d">~4</span></div>
+      <div class="row"><span class="t">Translating every page by hand</span><span class="d">~5</span></div>
+      <div class="row"><span class="t">Per-language SEO + sitemap</span><span class="d">~3</span></div>
+      <div class="day"><span>Every prompt</span><span>∞</span></div>
+      <div class="row"><span class="t">Agent redesigns the architecture</span><span class="d">∞</span></div>
+    </div>
   </section>
 
+  <!-- DITHER dissolve -->
+  <div class="dither"><canvas id="ditherC"></canvas></div>
+
+  <!-- DARK FEATURES -->
+  <section class="feat">
+    <canvas id="fld"></canvas>
+    <div class="wrap">
+      <h2 class="reveal">Every decision already made. So you can skip to the actual work.</h2>
+      <div class="items">
+        <div class="it reveal"><div class="n">001 / Agent-native</div><h3>The conventions load before the first prompt.</h3><p>AGENTS.md and a dozen scoped skills hand your agent the decisions up front, so it builds inside the architecture instead of proposing a new one every run.</p></div>
+        <div class="it reveal"><div class="n">002 / Agent-ready in production</div><h3>The shipped site stays legible to agents.</h3><p>An editable content model and a token-light twin of every page on the same URL — a feature you can put in your own proposals, not just a dev convenience.</p></div>
+        <div class="it reveal"><div class="n">003 / Every language, one click</div><h3>Routing, hreflang and switcher come wired.</h3><p>Translate takes the whole site into any language in one click, following your glossary, and never overwrites a page edited by hand. A language becomes a line item, not a budget.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
   <section class="band">
     <h2 class="reveal">Six years of decisions, <em>committed once</em> — so your agents don't rebuild them.</h2>
+    <div class="btns">
+      <a class="btn dark" href="#"><span class="dot"></span> Get access</a>
+      <a class="btn" href="#">Read the repo</a>
+    </div>
   </section>
 
   <footer>
@@ -168,146 +228,171 @@
     <span>Design &amp; build — Reinhart (Кири) · 07</span>
   </footer>
 
-<!-- Lenis: the real smooth-scroll library the original site uses -->
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var mobile = window.matchMedia('(max-width:760px)').matches;
+  window.addEventListener('resize', function(){ mobile = window.matchMedia('(max-width:760px)').matches; });
 
-  // ---------- text-tunnel renderer ----------
-  // Draws concentric rings of a repeated phrase. `zoom` grows => rings flow
-  // OUTWARD (diving in). This recreates the original's scroll-zoom WebGL spiral.
+  /* ---------- spiral text tunnel ---------- */
   function tunnel(canvas, phrase){
-    var ctx = canvas.getContext('2d');
-    var W,H,cx,cy,dpr;
+    var ctx=canvas.getContext('2d'), W,H,dpr;
     function size(){
-      dpr = Math.min(window.devicePixelRatio||1, 2);
-      var r = canvas.getBoundingClientRect();
-      W = Math.max(1,r.width); H = Math.max(1,r.height);
-      canvas.width = W*dpr; canvas.height = H*dpr;
-      ctx.setTransform(dpr,0,0,dpr,0,0);
-      cx = W/2; cy = H/2;
+      dpr=Math.min(window.devicePixelRatio||1,2);
+      var r=canvas.getBoundingClientRect();
+      W=Math.max(1,r.width); H=Math.max(1,r.height);
+      canvas.width=W*dpr; canvas.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
     }
-    size(); window.addEventListener('resize', size);
-    var stars = Array.from({length:130},function(){return {x:Math.random(),y:Math.random(),s:Math.random()*1.3+.25,o:Math.random()*.45+.12};});
-
-    function draw(zoom, rot){
+    size(); window.addEventListener('resize',size);
+    var stars=Array.from({length:140},function(){return {x:Math.random(),y:Math.random(),s:Math.random()*1.3+.25,o:Math.random()*.45+.12};});
+    function draw(zoom,rot,cxf){
       ctx.clearRect(0,0,W,H);
-      ctx.fillStyle = '#141312'; ctx.fillRect(0,0,W,H);
-      ctx.fillStyle = '#e8e4dc';
+      ctx.fillStyle='#141312'; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle='#e8e4dc';
       for(var k=0;k<stars.length;k++){var s=stars[k];ctx.globalAlpha=s.o;ctx.fillRect(s.x*W,s.y*H,s.s,s.s);}
-      ctx.globalAlpha = 1;
-      ctx.textBaseline='middle'; ctx.textAlign='center';
-
-      var maxR = Math.hypot(W,H)/1.55;
-      var gap  = Math.max(52, maxR/9);     // spacing between rings
-      var span = maxR + gap;
-      var phase = (zoom*gap) % gap;         // continuous outward flow
-      var rings = Math.ceil(span/gap)+1;
-
-      for(var i=rings;i>=0;i--){            // far rings first
-        var r = i*gap + phase;
-        if(r < 14 || r > span) continue;
-        var fontSize = Math.max(9, r*0.052 + 7);
-        ctx.font = '500 '+fontSize+'px "Geist Mono", ui-monospace, monospace';
-        // fade in near centre, fade out near edge (no popping)
-        var tIn  = Math.min(1, r/ (gap*1.4));
-        var tOut = Math.min(1, (span - r)/(gap*1.8));
-        var op = Math.max(0, Math.min(tIn,tOut))*0.9;
-        if(op<=0.01) continue;
-        ctx.fillStyle = 'rgba(232,228,220,'+op.toFixed(3)+')';
-        var dir = (i%2===0)?1:-1;
-        var spin = rot*(0.00016)*dir*(1+i*0.03);
-        var circ = 2*Math.PI*r;
-        var charW = fontSize*0.62;
-        var count = Math.max(10, Math.floor(circ/charW));
-        var str = (phrase+' • ');
-        var full = str.repeat(Math.ceil(count/str.length)+1);
+      ctx.globalAlpha=1; ctx.textBaseline='middle'; ctx.textAlign='center';
+      var cx=W*cxf, cy=H/2;
+      var maxR=Math.hypot(W,H)/1.5, gap=Math.max(50,maxR/9), span=maxR+gap;
+      var phase=(zoom*gap)%gap, rings=Math.ceil(span/gap)+1;
+      for(var i=rings;i>=0;i--){
+        var r=i*gap+phase; if(r<14||r>span) continue;
+        var fs=Math.max(9,r*0.052+7);
+        ctx.font='500 '+fs+'px "Geist Mono", ui-monospace, monospace';
+        var tIn=Math.min(1,r/(gap*1.4)), tOut=Math.min(1,(span-r)/(gap*1.8));
+        var op=Math.max(0,Math.min(tIn,tOut))*0.9; if(op<=0.01) continue;
+        ctx.fillStyle='rgba(232,228,220,'+op.toFixed(3)+')';
+        var dir=(i%2===0)?1:-1, spin=rot*0.00016*dir*(1+i*0.03);
+        var circ=2*Math.PI*r, charW=fs*0.62, count=Math.max(10,Math.floor(circ/charW));
+        var str=(phrase+' • '), full=str.repeat(Math.ceil(count/str.length)+1);
         for(var j=0;j<count;j++){
-          var ch = full.charAt(j % full.length) || ' ';
-          var ang = (j/count)*Math.PI*2 + spin;
-          var x = cx + Math.cos(ang)*r;
-          var y = cy + Math.sin(ang)*r;
-          ctx.save();
-          ctx.translate(x,y);
-          ctx.rotate(ang + Math.PI/2);
-          ctx.fillText(ch,0,0);
-          ctx.restore();
+          var ch=full.charAt(j%full.length)||' ';
+          var ang=(j/count)*Math.PI*2+spin, x=cx+Math.cos(ang)*r, y=cy+Math.sin(ang)*r;
+          ctx.save(); ctx.translate(x,y); ctx.rotate(ang+Math.PI/2); ctx.fillText(ch,0,0); ctx.restore();
         }
       }
     }
-    return {draw:draw, resize:size};
+    return {draw:draw};
   }
+  var spiral=tunnel(document.getElementById('spiral'),'THE CONTENT ARCHITECTURE');
 
-  var t1 = tunnel(document.getElementById('c1'), 'THE CONTENT ARCHITECTURE');
-  var t2 = tunnel(document.getElementById('c2'), 'THE CONTENT ARCHITECTURE');
+  var stageEl=document.getElementById('stage'),
+      cream=document.getElementById('cream'),
+      creamInner=document.getElementById('creamInner'),
+      core=document.getElementById('core'),
+      pin=document.querySelector('.core .pin'),
+      hint=document.getElementById('hint');
 
-  // ---------- scroll progress of the dive stage (0..1) ----------
-  var diveEl = document.querySelector('.dive');
-  var core   = document.querySelector('.core');
-  var pin    = document.querySelector('.core .pin');
-  var hint   = document.querySelector('.dive .hint');
-  var diveP = 0;
+  var P=0;
   function measure(){
-    if(!diveEl) return;
-    var rect = diveEl.getBoundingClientRect();
-    var total = rect.height - window.innerHeight; // scrollable range while sticky
-    var scrolled = -rect.top;
-    diveP = Math.max(0, Math.min(1, total>0 ? scrolled/total : 0));
+    var rect=stageEl.getBoundingClientRect(), total=rect.height-window.innerHeight;
+    P=Math.max(0,Math.min(1,total>0?(-rect.top)/total:0));
   }
-  window.addEventListener('scroll', measure, {passive:true});
-  window.addEventListener('resize', measure);
+  window.addEventListener('scroll',measure,{passive:true});
+  window.addEventListener('resize',measure);
   measure();
 
-  // ---------- render loop ----------
-  var idle1=0, idle2=0;
+  var A=0.26;          // slide phase end
+  var DIVE0=0.26, DIVE1=0.70, WIPE0=0.62;
+  var idle=0;
   function frame(ts){
-    idle1 += reduce?0:0.9;
-    idle2 += reduce?0:0.5;
-    // hero: gentle idle dive
-    t1.draw(idle1*0.004, ts||0);
-    // dive stage: scroll-scrubbed zoom (accelerating) + a little idle
-    var z = diveP*12 + idle2*0.004;
-    t2.draw(z, ts||0);
+    idle += reduce?0:0.6;
+    var a=Math.min(1,P/A);                       // slide progress 0..1
+    var dive=Math.max(0,Math.min(1,(P-DIVE0)/(DIVE1-DIVE0)));
+    var zoom=a*1.6 + dive*11 + idle*0.004;
+    var cxf = mobile ? 0.5 : (0.75 - 0.25*a);    // centre shifts 75%->50% on desktop
+    spiral.draw(zoom, ts||0, cxf);
 
-    // centre circle grows in the second half, wiping to the cream reveal
-    var cp = Math.max(0,(diveP-0.45)/0.55);        // 0..1
-    var scale = cp*cp*7.2;                          // ease-in, enough to fill
-    core.style.transform = 'translate(-50%,-50%) scale('+scale.toFixed(3)+')';
-    pin.style.opacity = (1 - Math.min(1,cp*2.2)).toFixed(2);
-    hint.style.opacity = (1 - Math.min(1,diveP*2.2)).toFixed(2);
+    // hero panel slide-away
+    if(mobile){
+      cream.style.width='';
+      cream.style.transform='translateY('+(-a*105)+'%)';
+      cream.style.opacity=(1-Math.min(1,a*1.25)).toFixed(2);
+    } else {
+      cream.style.transform='';
+      cream.style.opacity='';
+      cream.style.width=(50*(1-a)).toFixed(2)+'%';
+      creamInner.style.opacity=(1-Math.min(1,Math.max(0,(a-0.15)/0.6))).toFixed(2);
+      creamInner.style.transform='translateX('+(-a*40)+'px)';
+    }
+
+    // wipe circle
+    var cp=Math.max(0,(P-WIPE0)/(1-WIPE0));
+    core.style.transform='translate(-50%,-50%) scale('+(cp*cp*8).toFixed(3)+')';
+    pin.style.opacity=(1-Math.min(1,cp*2.4)).toFixed(2);
+    hint.style.opacity=(1-Math.min(1,P*2.4)).toFixed(2);
 
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
 
-  // ---------- count-up on the "~00" number ----------
-  var numEl = document.getElementById('countNum');
-  var counted = false;
-  function runCount(){
-    if(counted) return; counted = true;
-    var target = 40, dur = 1400, t0 = null;
-    function step(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/dur);
-      var v = Math.round((1-Math.pow(1-p,3))*target);
-      numEl.textContent = '~'+String(v).padStart(2,'0');
-      if(p<1) requestAnimationFrame(step);
+  /* ---------- faint ASCII field (dark features bg) ---------- */
+  (function(){
+    var c=document.getElementById('fld'); if(!c) return;
+    var ctx=c.getContext('2d'), W,H,cols,rows,cell=16,grid=[];
+    var CH='THECONTENTARCHITECTURE0123456789/.•';
+    function size(){
+      var r=c.getBoundingClientRect(); W=r.width; H=r.height;
+      c.width=W; c.height=H; cols=Math.ceil(W/cell); rows=Math.ceil(H/cell);
+      grid=Array.from({length:cols*rows},function(){return CH[Math.floor(Math.random()*CH.length)];});
     }
+    size(); window.addEventListener('resize',size);
+    var last=0;
+    function loop(t){
+      if(t-last>120){
+        last=t;
+        for(var n=0;n<40;n++){ grid[Math.floor(Math.random()*grid.length)]=CH[Math.floor(Math.random()*CH.length)]; }
+        ctx.clearRect(0,0,W,H); ctx.fillStyle='#e8e4dc';
+        ctx.font='12px "Geist Mono", monospace'; ctx.textBaseline='top';
+        for(var y=0;y<rows;y++) for(var x=0;x<cols;x++){ ctx.fillText(grid[y*cols+x], x*cell, y*cell); }
+      }
+      requestAnimationFrame(loop);
+    }
+    if(!reduce) requestAnimationFrame(loop); else size();
+  })();
+
+  /* ---------- dither dissolve between cost (cream) and features (dark) ---------- */
+  (function(){
+    var c=document.getElementById('ditherC'); if(!c) return;
+    var ctx=c.getContext('2d'), H=160, W;
+    function size(){ W=c.parentElement.getBoundingClientRect().width; c.width=W; c.height=H; c.style.height=H+'px'; c.parentElement.style.height=H+'px'; draw(); }
+    function draw(){
+      ctx.clearRect(0,0,W,H);
+      // Bayer-ish dithered gradient: cream(top) -> dark(bottom)
+      var cols=Math.ceil(W/5), rows=Math.ceil(H/5);
+      for(var y=0;y<rows;y++){
+        var p=y/rows; // 0 top .. 1 bottom
+        for(var x=0;x<cols;x++){
+          var jitter=((x*7+y*13)%11)/11*0.25;
+          var dark = p + jitter > 0.5 + (((x+y)%2)*0.12);
+          ctx.fillStyle = dark ? '#141312' : '#f1eee7';
+          ctx.fillRect(x*5,y*5,5,5);
+        }
+      }
+    }
+    size(); window.addEventListener('resize',size);
+  })();
+
+  /* ---------- count-up ---------- */
+  var numEl=document.getElementById('countNum'), counted=false;
+  function runCount(){
+    if(counted) return; counted=true;
+    var target=40, dur=1500, t0=null;
+    function step(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/dur), v=Math.round((1-Math.pow(1-p,3))*target);
+      numEl.textContent='~'+String(v).padStart(2,'0'); if(p<1) requestAnimationFrame(step); }
     requestAnimationFrame(step);
   }
 
-  // ---------- reveal on scroll ----------
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in');
-      if(e.target.id==='countNum') runCount();
-      io.unobserve(e.target);
-    }});
-  },{threshold:.3});
+  /* ---------- reveal ---------- */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); if(e.target.id==='countNum') runCount(); io.unobserve(e.target); } });
+  },{threshold:.25});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 
-  // ---------- Lenis smooth scroll (the real library) ----------
+  /* ---------- Lenis ---------- */
   if(window.Lenis && !reduce){
-    var lenis = new Lenis({ lerp:0.085, smoothWheel:true });
-    lenis.on('scroll', measure);
+    var lenis=new Lenis({lerp:0.085,smoothWheel:true});
+    lenis.on('scroll',measure);
     function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
   }
