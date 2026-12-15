@@ -1,0 +1,4 @@
+# Netlify / Cloudflare Pages redirect rules.
+# Folder/index.html already gives clean URLs like /kinetic/ , so nothing is
+# required here yet. Add vanity redirects as the collection grows, e.g.:
+# /pulse   /kinetic/   301

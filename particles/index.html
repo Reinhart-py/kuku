@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Mesh — kuku / 02 particles</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--bg:#000;--fg:#fff;--mute:#9a9a9a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--fg);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:#fff;color:#000}
+  a{color:inherit;text-decoration:none}
+
+  #net{position:fixed;inset:0;z-index:0}
+  .wrap{position:relative;z-index:1}
+
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 28px}
+  .nav a.bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Archivo";font-weight:900;font-size:18px;letter-spacing:.02em}
+  .cta{border:1px solid #fff;padding:9px 18px;border-radius:2px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;transition:.25s}
+  .cta:hover{background:#fff;color:#000}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:0 24px;pointer-events:none}
+  .dot{width:9px;height:9px;border-radius:50%;background:#fff;margin-bottom:26px;box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.5)}70%{box-shadow:0 0 0 26px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+  .hero h1{font-family:"Archivo";font-weight:900;line-height:.9;letter-spacing:-.04em;font-size:clamp(50px,11vw,168px);text-transform:uppercase}
+  .hero h1 span{display:inline-block;opacity:0;transform:translateY(40px);animation:up .8s cubic-bezier(.22,1,.36,1) forwards}
+  @keyframes up{to{opacity:1;transform:none}}
+  .hero p{margin-top:24px;color:var(--mute);font-size:clamp(15px,1.6vw,19px);max-width:520px}
+  .hero .ctarow{margin-top:40px;display:flex;gap:14px;pointer-events:auto}
+  .hero .ctarow a{font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:14px 26px;border-radius:2px}
+  .solid{background:#fff;color:#000}
+  .ghost{border:1px solid rgba(255,255,255,.4)}
+
+  section{padding:16vh 28px;border-top:1px solid rgba(255,255,255,.1);background:#000}
+  .lead{font-family:"Archivo";font-weight:700;font-size:clamp(28px,4.5vw,64px);letter-spacing:-.02em;line-height:1.02;max-width:12ch}
+  .lead u{text-decoration:none;color:var(--mute)}
+  .nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:40px;margin-top:70px}
+  .nums .k{font-family:"Archivo";font-weight:900;font-size:clamp(40px,6vw,86px);letter-spacing:-.03em}
+  .nums .l{color:var(--mute);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-top:6px}
+
+  .foot{padding:12vh 28px 46px;border-top:1px solid rgba(255,255,255,.1);background:#000}
+  .foot h2{font-family:"Archivo";font-weight:900;font-size:clamp(40px,9vw,140px);letter-spacing:-.04em;text-transform:uppercase;line-height:.88}
+  .foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:50px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body>
+  <div id="net"></div>
+  <div class="wrap">
+    <nav class="nav">
+      <a class="bk" href="../">← kuku</a>
+      <span class="wm">MESH</span>
+      <a class="cta" href="#">Book demo</a>
+    </nav>
+
+    <header class="hero">
+      <div class="dot"></div>
+      <h1>
+        <span style="animation-delay:.05s">Connect</span>
+        <span style="animation-delay:.18s">every</span>
+        <span style="animation-delay:.31s">node</span>
+      </h1>
+      <p>Realtime infrastructure that keeps your whole network in sync — move the cursor, the mesh moves with you.</p>
+      <div class="ctarow">
+        <a class="solid" href="#">Get started</a>
+        <a class="ghost" href="#">Read the docs</a>
+      </div>
+    </header>
+
+    <section>
+      <div class="lead">One mesh. <u>Millions of events,</u> zero lag.</div>
+      <div class="nums">
+        <div><div class="k">99.99%</div><div class="l">Uptime</div></div>
+        <div><div class="k">8ms</div><div class="l">Median latency</div></div>
+        <div><div class="k">42</div><div class="l">Edge regions</div></div>
+        <div><div class="k">0</div><div class="l">Cold starts</div></div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <h2>Plug in.</h2>
+      <div class="row">
+        <span>Mesh — a kuku landing page</span>
+        <span>Design &amp; build — Reinhart (Кири)</span>
+        <span>Style 02 · tsParticles</span>
+      </div>
+    </footer>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+<script>
+  if(window.tsParticles){
+    tsParticles.load("net",{
+      fpsLimit:60,
+      background:{color:"#000000"},
+      particles:{
+        number:{value:90,density:{enable:true,area:900}},
+        color:{value:"#ffffff"},
+        links:{enable:true,color:"#ffffff",distance:140,opacity:.25,width:1},
+        move:{enable:true,speed:.9,outModes:{default:"bounce"}},
+        opacity:{value:.7},
+        size:{value:{min:1,max:2.4}}
+      },
+      interactivity:{
+        events:{onHover:{enable:true,mode:"grab"},onClick:{enable:true,mode:"push"}},
+        modes:{grab:{distance:170,links:{opacity:.6}},push:{quantity:3}}
+      },
+      detectRetina:true
+    });
+  }
+</script>
+</body>
+</html>

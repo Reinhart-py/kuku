@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Atlas — kuku / 06 parallax</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--bone:#efeae1;--ink:#17110f;--acc:#c8102e;--mute:#7d7468}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bone);color:var(--ink);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px 30px}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .cta{background:var(--acc);color:#fff;padding:10px 20px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+  /* image-trail canvas sits over the hero */
+  .stage{position:relative;min-height:100vh;overflow:hidden}
+  .trail{position:absolute;inset:0;z-index:1;pointer-events:none}
+  .trail .f{position:absolute;width:150px;height:190px;border-radius:4px;opacity:0;transform:translate(-50%,-50%) scale(.6);will-change:transform,opacity}
+
+  .hero{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 30px;pointer-events:none}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+  .hero h1{font-family:"Space Grotesk";font-weight:700;line-height:.86;letter-spacing:-.04em;font-size:clamp(56px,13vw,210px);text-transform:uppercase}
+  .hero h1 em{font-style:normal;-webkit-text-stroke:2px var(--ink);color:transparent}
+  .hero .sub{margin-top:26px;max-width:44ch;color:var(--mute);font-size:clamp(16px,1.8vw,20px);line-height:1.5;pointer-events:auto}
+
+  section{padding:18vh 30px;position:relative}
+  .layers{position:relative;height:60vh;display:flex;align-items:center;justify-content:center}
+  .layers .px{position:absolute;font-family:"Space Grotesk";font-weight:700;text-transform:uppercase;letter-spacing:-.03em;will-change:transform}
+  .px.l1{font-size:clamp(80px,22vw,360px);color:rgba(23,17,15,.06)}
+  .px.l2{font-size:clamp(40px,9vw,150px);color:var(--acc)}
+  .px.l3{font-size:clamp(16px,2vw,28px);color:var(--ink);letter-spacing:.1em}
+
+  .copy{max-width:16ch;font-family:"Space Grotesk";font-weight:700;font-size:clamp(30px,5vw,70px);letter-spacing:-.02em;line-height:1;margin-top:10vh}
+  .copy em{font-style:normal;color:var(--acc)}
+
+  .foot{padding:12vh 30px 46px;border-top:1px solid rgba(23,17,15,.15)}
+  .foot h2{font-family:"Space Grotesk";font-weight:700;font-size:clamp(48px,11vw,180px);letter-spacing:-.04em;line-height:.88;text-transform:uppercase}
+  .foot h2 em{font-style:normal;color:var(--acc)}
+  .foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:50px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">atlas</span>
+    <a class="cta" href="#">Open workspace</a>
+  </nav>
+
+  <div class="stage" id="stage">
+    <div class="trail" id="trail"></div>
+    <header class="hero">
+      <div class="kick">06 / Parallax + image trail</div>
+      <h1>Map <em>every</em><br>idea.</h1>
+      <p class="sub">Atlas is the infinite design workspace. Move your cursor across the canvas — the frames follow. Scroll — the depth shifts.</p>
+    </header>
+  </div>
+
+  <section>
+    <div class="layers">
+      <div class="px l1" data-depth="0.08">Atlas</div>
+      <div class="px l2" data-depth="0.22">Infinite</div>
+      <div class="px l3" data-depth="0.4">zoom · pan · place · connect</div>
+    </div>
+    <div class="copy">A canvas with <em>no edges</em>.</div>
+  </section>
+
+  <footer class="foot">
+    <h2>Place it <em>anywhere</em>.</h2>
+    <div class="row">
+      <span>Atlas — a kuku landing page</span>
+      <span>Design &amp; build — Reinhart (Кири)</span>
+      <span>Style 06 · parallax + trail</span>
+    </div>
+  </footer>
+
+<script>
+  // ---- cursor image-trail (gradient frames, no external images) ----
+  const trail=document.getElementById('trail');
+  const stage=document.getElementById('stage');
+  const grads=[
+    "linear-gradient(135deg,#c8102e,#ff8a5c)",
+    "linear-gradient(135deg,#17110f,#6b5d54)",
+    "linear-gradient(135deg,#efeae1,#c8102e)",
+    "linear-gradient(135deg,#8a0f22,#efeae1)",
+    "linear-gradient(135deg,#2a211d,#c8102e)"
+  ];
+  const N=18; const frames=[];
+  for(let i=0;i<N;i++){const f=document.createElement('div');f.className='f';f.style.background=grads[i%grads.length];trail.appendChild(f);frames.push(f);}
+  let gi=0,lastX=0,lastY=0,dist=0;
+  stage.addEventListener('pointermove',e=>{
+    const r=stage.getBoundingClientRect();
+    const x=e.clientX-r.left,y=e.clientY-r.top;
+    dist+=Math.hypot(x-lastX,y-lastY);
+    if(dist>60){
+      dist=0;
+      const f=frames[gi%N];gi++;
+      f.style.left=x+'px';f.style.top=y+'px';
+      f.style.transition='none';
+      f.style.opacity='1';f.style.transform='translate(-50%,-50%) scale(1) rotate('+((Math.random()*16)-8)+'deg)';
+      requestAnimationFrame(()=>{requestAnimationFrame(()=>{
+        f.style.transition='opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1)';
+        f.style.opacity='0';f.style.transform='translate(-50%,-50%) scale(.6)';
+      });});
+      lastX=x;lastY=y;
+    }else{lastX=x;lastY=y;}
+  });
+
+  // ---- parallax layers on scroll (rellax-style, self-made) ----
+  const pxs=[...document.querySelectorAll('.px')];
+  let ticking=false;
+  window.addEventListener('scroll',()=>{
+    if(ticking)return;ticking=true;
+    requestAnimationFrame(()=>{
+      const sy=window.scrollY;
+      pxs.forEach(p=>{const d=parseFloat(p.dataset.depth);p.style.transform='translateY('+(sy*d*-0.5)+'px)';});
+      ticking=false;
+    });
+  });
+</script>
+</body>
+</html>

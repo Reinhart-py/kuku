@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ledger — kuku / 04 counters</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#121008;--paper:#f6f2e7;--acc:#f2b705;--mute:#8d876f}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--paper);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:var(--ink)}
+  a{color:inherit;text-decoration:none}
+
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px;color:var(--acc)}
+  .cta{background:var(--acc);color:var(--ink);padding:10px 20px;border-radius:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+
+  .hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:0 30px}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+  .hero h1{font-family:"Space Grotesk";font-weight:700;line-height:.9;letter-spacing:-.03em;font-size:clamp(50px,11vw,170px)}
+  .hero h1 span{color:var(--acc)}
+  .hero .sub{margin-top:26px;max-width:44ch;color:var(--mute);font-size:clamp(16px,1.8vw,20px);line-height:1.5}
+
+  .kpi{padding:10vh 30px;border-top:1px solid rgba(246,242,231,.12);border-bottom:1px solid rgba(246,242,231,.12)}
+  .kpi .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:48px 40px}
+  .kpi .k{font-family:"Space Grotesk";font-weight:700;font-size:clamp(46px,7vw,100px);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+  .kpi .k .pre,.kpi .k .suf{color:var(--acc)}
+  .kpi .l{margin-top:10px;color:var(--mute);font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+  .kpi .bar{height:3px;background:rgba(246,242,231,.12);margin-top:18px;overflow:hidden}
+  .kpi .bar i{display:block;height:100%;width:0;background:var(--acc);transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+
+  section{padding:14vh 30px}
+  .lead{font-family:"Space Grotesk";font-weight:700;font-size:clamp(30px,5.5vw,76px);letter-spacing:-.02em;max-width:14ch;line-height:1}
+  .lead span{color:var(--acc)}
+
+  .foot{padding:12vh 30px 46px;border-top:1px solid rgba(246,242,231,.12)}
+  .foot h2{font-family:"Space Grotesk";font-weight:700;font-size:clamp(44px,10vw,160px);letter-spacing:-.03em;line-height:.9}
+  .foot h2 span{color:var(--acc)}
+  .foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:50px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">ledger</span>
+    <a class="cta" href="#">Open an account</a>
+  </nav>
+
+  <header class="hero">
+    <div class="kick">04 / Count-up metrics</div>
+    <h1>Numbers you can <span>watch</span> grow.</h1>
+    <p class="sub">Ledger is finance ops for operators. Live books, instant close, every figure counting up in real time.</p>
+  </header>
+
+  <section class="kpi" id="kpi">
+    <div class="grid">
+      <div>
+        <div class="k"><span class="pre">$</span><span class="val" data-to="48.2" data-dec="1"></span><span class="suf">M</span></div>
+        <div class="l">Processed / month</div>
+        <div class="bar"><i data-w="92"></i></div>
+      </div>
+      <div>
+        <div class="k"><span class="val" data-to="12400"></span><span class="suf">+</span></div>
+        <div class="l">Businesses onboard</div>
+        <div class="bar"><i data-w="74"></i></div>
+      </div>
+      <div>
+        <div class="k"><span class="val" data-to="3"></span><span class="suf">s</span></div>
+        <div class="l">Average close</div>
+        <div class="bar"><i data-w="40"></i></div>
+      </div>
+      <div>
+        <div class="k"><span class="val" data-to="99.98" data-dec="2"></span><span class="suf">%</span></div>
+        <div class="l">Reconciliation rate</div>
+        <div class="bar"><i data-w="99"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="lead">Close the books in <span>seconds</span>, not weeks.</div>
+  </section>
+
+  <footer class="foot">
+    <h2>Count on <span>it</span>.</h2>
+    <div class="row">
+      <span>Ledger — a kuku landing page</span>
+      <span>Design &amp; build — Reinhart (Кири)</span>
+      <span>Style 04 · countUp.js</span>
+    </div>
+  </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/countup.js/2.8.0/countUp.umd.js"></script>
+<script>
+  const section=document.getElementById('kpi');
+  let done=false;
+  const run=()=>{
+    if(done)return; done=true;
+    document.querySelectorAll('.val').forEach(el=>{
+      const to=parseFloat(el.dataset.to);
+      const dec=parseInt(el.dataset.dec||'0',10);
+      if(window.countUp&&window.countUp.CountUp){
+        new window.countUp.CountUp(el,to,{decimalPlaces:dec,duration:2,separator:','}).start();
+      }else{ el.textContent=to.toLocaleString(); } // graceful fallback if CDN blocked
+    });
+    document.querySelectorAll('.bar i').forEach(i=>{ i.style.width=i.dataset.w+'%'; });
+  };
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)run();})},{threshold:.4});
+  io.observe(section);
+</script>
+</body>
+</html>
