@@ -8,124 +8,324 @@
 <style>
   :root{
     --paper:#ffffff;
-    --ink:#282828;
+    --ink:#222222;
+    --grey:#8f8d89;
     --black:#141414;
-    --orange:#ff5a1f;   /* readymag CTA orange (warm, kept) */
-    --red:#f5321e;      /* readymag red block (warm, kept) */
-    --line:rgba(0,0,0,.08);
+    --orange:#ff5a1f;     /* readymag CTA orange (warm, kept) */
+    --soft:#f1f0ec;       /* soft panel grey */
+    --line:rgba(0,0,0,.09);
+    --lineW:rgba(255,255,255,.14);
     --f:"Helvetica Neue",Helvetica,Arial,sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
-  body{background:var(--paper);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  body{background:var(--paper);color:var(--ink);font-family:var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
   ::selection{background:var(--orange);color:#fff}
   a{color:inherit;text-decoration:none}
+  img{display:block}
 
-  header{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
-  .logo{width:46px;height:46px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;background:var(--paper)}
+  /* ---- nav ---- */
+  header{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;gap:12px}
+  .logo{width:46px;height:46px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--paper)}
+  .navC{display:flex;gap:4px;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:5px;box-shadow:0 6px 24px rgba(0,0,0,.06)}
+  .navC a{font-size:15px;padding:10px 16px;border-radius:999px;color:#111}
+  .navC a:hover{background:var(--soft)}
   .rt{display:flex;align-items:center;gap:10px}
+  .login{font-size:15px;padding:12px 20px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
   .signup{background:var(--orange);color:#fff;font-weight:700;font-size:15px;padding:13px 22px;border-radius:999px}
-  .dots,.inf{width:46px;height:46px;border-radius:50%;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;font-size:18px}
 
-  /* ---- collage grid ---- */
-  .collage{position:relative;min-height:100vh;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:34vh;gap:0}
+  /* ---- HERO collage ---- */
+  .hero{position:relative;min-height:100vh;overflow:hidden}
+  .collage{position:absolute;inset:0;display:grid;grid-template-columns:repeat(5,1fr);grid-auto-rows:25vh;gap:0}
   .cell{overflow:hidden;position:relative}
-  .cell img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-  .cell:hover img{transform:scale(1.06)}
+  .cell img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+  .cell:hover img{transform:scale(1.07)}
   .type{display:grid;place-items:center;font-weight:900;letter-spacing:-.04em;line-height:.8;text-transform:lowercase}
-  .type.red{background:var(--red);color:#111;font-size:12vw}
-  .type.blk{background:var(--paper);color:#111;font-size:12vw}
-  .type span{display:block;transform:translateX(-4%)}
+  .type.red{background:var(--orange);color:#111;font-size:7vw}
+  .type.blk{background:#111;color:var(--paper);font-size:7vw}
+  .type.soft{background:var(--soft);color:#111;font-size:7vw}
 
-  /* ---- floating product card (faithful: this card has a subline in the original) ---- */
-  .card{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:40;width:min(92%,560px);background:var(--paper);border-radius:22px;padding:34px;box-shadow:0 30px 80px rgba(0,0,0,.18)}
-  .card h1{font-size:clamp(28px,3.4vw,40px);font-weight:700;letter-spacing:-.02em;color:#111;line-height:1.05}
-  .card p{font-size:clamp(20px,2.4vw,30px);font-weight:400;color:#8f8d89;letter-spacing:-.01em;line-height:1.1;margin-top:6px}
-  .card .try{display:block;text-align:center;background:var(--orange);color:#fff;font-weight:700;font-size:19px;padding:20px;border-radius:14px;margin-top:26px}
-  .card .try:hover{filter:brightness(1.05)}
+  .card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:20;width:min(92%,580px);background:var(--paper);border-radius:24px;padding:40px;box-shadow:0 30px 90px rgba(0,0,0,.22)}
+  .card h1{font-size:clamp(28px,3.4vw,42px);font-weight:700;letter-spacing:-.02em;color:#111;line-height:1.05}
+  .card p{font-size:clamp(20px,2.4vw,30px);font-weight:400;color:var(--grey);letter-spacing:-.01em;line-height:1.12;margin-top:8px}
+  .card .try{display:block;text-align:center;background:var(--orange);color:#fff;font-weight:700;font-size:20px;padding:22px;border-radius:16px;margin-top:40px;transition:.2s}
+  .card .try:hover{filter:brightness(1.05);transform:translateY(-2px)}
 
-  /* ---- editor panel mock (top-left, like readymag) ---- */
-  .panel{position:fixed;left:16px;top:92px;z-index:30;width:270px;background:rgba(30,30,30,.92);backdrop-filter:blur(8px);color:#fff;border-radius:14px;padding:8px}
-  .panel .row{display:flex;justify-content:space-between;align-items:center;padding:14px 12px;font-size:16px}
-  .panel .row.off{opacity:.45}
-  .panel .chk{width:22px;height:22px;border-radius:6px;border:1px solid rgba(255,255,255,.4)}
-  .panel .tog{width:40px;height:22px;border-radius:999px;background:rgba(255,255,255,.25);position:relative}
-  .panel .tog::after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff}
-
-  /* ---- rotating badge (readymag's is neon-green; kept mono per house rule) ---- */
-  .badge{position:fixed;right:40px;top:58%;z-index:30;width:150px;height:150px;border-radius:50%;background:var(--black);color:var(--paper);display:grid;place-items:center;text-align:center}
-  .badge .rot{position:absolute;inset:0;animation:spin 16s linear infinite}
+  .badge{position:absolute;right:40px;bottom:46px;z-index:20;width:160px;height:160px;border-radius:50%;background:var(--black);color:var(--paper);display:grid;place-items:center;text-align:center}
+  .badge .rot{position:absolute;inset:0;animation:spin 18s linear infinite}
   .badge svg{width:100%;height:100%}
-  .badge .mid{font-size:11px;font-weight:700;line-height:1.2;text-transform:uppercase;max-width:90px}
+  .badge .mid{font-size:12px;font-weight:700;line-height:1.2;max-width:96px}
   @keyframes spin{to{transform:rotate(360deg)}}
 
-  .hud{position:fixed;bottom:14px;right:16px;z-index:30;display:flex;gap:10px}
-  .hud .inf{background:var(--paper);border:1px solid var(--line)}
+  /* ---- generic section ---- */
+  .sec{padding:12vh clamp(18px,4vw,56px);position:relative}
+  .sec h2{font-size:clamp(30px,4.4vw,58px);font-weight:400;letter-spacing:-.02em;line-height:1.02}
+  .lead{font-size:clamp(26px,3.4vw,46px);font-weight:400;letter-spacing:-.02em;line-height:1.1;text-align:center;max-width:22ch;margin:0 auto}
 
-  @media(max-width:820px){.panel,.badge{display:none}.collage{grid-template-columns:repeat(2,1fr)}.type.red,.type.blk{font-size:22vw}}
+  /* what you can publish */
+  .pubGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:60px}
+  .pub{display:flex;flex-direction:column;gap:14px}
+  .pub .shot{border-radius:14px;overflow:hidden;aspect-ratio:16/11;background:var(--soft)}
+  .pub .shot img{width:100%;height:100%;object-fit:cover}
+  .pub .cap{font-size:17px;color:#111}
+  .pub .cap em{font-style:normal;color:var(--grey)}
+
+  /* editor demo (dark) */
+  .editor{background:var(--black);color:#fff;border-radius:30px;margin:0 clamp(10px,2vw,20px);padding:12vh clamp(18px,4vw,56px)}
+  .editor .lead{color:#fff}
+  .canvasWrap{position:relative;margin:56px auto 0;max-width:1000px;height:58vh;min-height:360px;background:#1c1c1c;border:1px solid var(--lineW);border-radius:18px;overflow:hidden}
+  .blk{position:absolute;border-radius:10px;cursor:grab;display:grid;place-items:center;font-weight:700;color:#fff;-webkit-user-select:none;user-select:none;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+  .blk.drag{cursor:grabbing;z-index:5}
+  .blk.b1{left:7%;top:16%;width:34%;height:46%;background:linear-gradient(135deg,#ff5a1f,#ff8a4d);font-size:clamp(22px,3vw,40px)}
+  .blk.b2{right:9%;top:12%;width:30%;height:30%;background:#2b2b2b;border:1px solid var(--lineW)}
+  .blk.b3{right:14%;bottom:12%;width:38%;height:36%;background:#3a3a3a;border:1px solid var(--lineW);font-size:14px;color:#cfcfcf}
+  .tbar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:6px;background:rgba(40,40,40,.92);backdrop-filter:blur(8px);padding:7px;border-radius:12px;border:1px solid var(--lineW);z-index:6}
+  .tbar b{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;font-size:16px;color:#fff;cursor:pointer}
+  .tbar b:hover{background:rgba(255,255,255,.1)}
+  .tbar b.on{background:var(--orange)}
+  .editor .sub{text-align:center;margin-top:26px;color:#9a9a9a;font-size:15px}
+
+  /* bento grid */
+  .bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:16px;margin-top:60px}
+  .tile{border-radius:16px;padding:22px;position:relative;overflow:hidden;border:1px solid var(--line);background:var(--soft)}
+  .tile h4{font-size:18px;font-weight:700;color:#111}
+  .tile small{display:block;color:var(--grey);font-size:14px;margin-top:4px}
+  .tile.dark{background:var(--black);color:#fff;border-color:var(--lineW)}
+  .tile.dark h4{color:#fff}
+  .tile.orange{background:var(--orange);color:#fff}
+  .tile.orange h4{color:#fff}
+  .t-cursor{grid-column:span 1;grid-row:span 2}
+  .t-cursor .cur{position:absolute;font-size:24px;transition:all .15s}
+  .t-type{grid-column:span 2;grid-row:span 2}
+  .t-type .tt{font-size:clamp(20px,2.2vw,30px);line-height:1.15;font-weight:400;margin-top:10px}
+  .t-type .tt u{text-decoration-thickness:2px}
+  .t-move{grid-column:span 1;grid-row:span 1}
+  .t-grid{grid-column:span 1;grid-row:span 2;background:
+     repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 1px,transparent 1px 22px),
+     repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 1px,transparent 1px 22px),var(--soft)}
+  .t-collab{grid-column:span 1;grid-row:span 1}
+  .t-sec{grid-column:span 2;grid-row:span 1;display:flex;flex-direction:column;justify-content:center;gap:12px}
+  .t-sec .pw{display:flex;gap:10px}
+  .t-sec .pw input{flex:1;background:rgba(255,255,255,.08);border:1px solid var(--lineW);border-radius:999px;padding:12px 18px;color:#fff;font-size:14px}
+  .t-sec .pw button{background:var(--orange);color:#fff;border:none;border-radius:999px;padding:12px 24px;font-weight:700;font-size:14px;cursor:pointer}
+  .chips{position:absolute;inset:0;pointer-events:none}
+  .chip{position:absolute;pointer-events:auto;cursor:grab;font-weight:700;font-size:clamp(20px,2.4vw,34px);color:#fff;padding:8px 18px;border-radius:10px;-webkit-user-select:none;user-select:none}
+  .chip.drag{cursor:grabbing;z-index:9}
+
+  /* made with */
+  .made{background:var(--soft);border-radius:30px;margin:0 clamp(10px,2vw,20px);padding:12vh clamp(18px,4vw,56px);position:relative}
+  .made h2{max-width:20ch}
+  .scatter{position:relative;height:66vh;min-height:420px;margin-top:40px}
+  .mcard{position:absolute;border-radius:12px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.14)}
+  .mcard img{width:100%;height:100%;object-fit:cover}
+  .m1{left:4%;top:18%;width:30%;height:50%;transform:rotate(-5deg)}
+  .m2{left:36%;top:4%;width:30%;height:46%;transform:rotate(3deg);z-index:2}
+  .m3{right:20%;bottom:6%;width:26%;height:46%;transform:rotate(-3deg)}
+  .m4{right:3%;top:14%;width:18%;height:58%;transform:rotate(4deg)}
+
+  /* logos */
+  .logos{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:30px;margin-top:40px;opacity:.8;font-weight:700;font-size:20px;letter-spacing:-.01em}
+  .trusted{text-align:center;color:var(--grey);font-size:15px}
+
+  /* footer */
+  footer{background:var(--black);color:#fff;border-radius:30px 30px 0 0;margin-top:3vh;padding:70px clamp(18px,4vw,56px) 40px}
+  .fgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:26px}
+  .fcol h5{font-size:16px;font-weight:700;margin-bottom:16px}
+  .fcol a{display:block;font-size:15px;color:#b4b4b4;padding:5px 0}
+  .fcol a:hover{color:#fff}
+  .fbar{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--lineW);margin-top:50px;padding-top:24px;font-size:13px;color:#8a8a8a;flex-wrap:wrap;gap:12px}
+
+  @media(max-width:1000px){
+    .navC{display:none}
+    .bento{grid-template-columns:repeat(2,1fr)}
+    .fgrid{grid-template-columns:repeat(3,1fr)}
+  }
+  @media(max-width:760px){
+    .collage{grid-template-columns:repeat(3,1fr);grid-auto-rows:20vh}
+    .type.red,.type.blk,.type.soft{font-size:10vw}
+    .card{padding:28px;width:92%}
+    .badge{display:none}
+    .pubGrid{grid-template-columns:1fr}
+    .bento{grid-template-columns:1fr;grid-auto-rows:auto}
+    .tile{min-height:140px}
+    .t-cursor,.t-type,.t-grid,.t-sec,.t-move,.t-collab{grid-column:span 1;grid-row:auto}
+    .scatter{height:auto;display:flex;flex-direction:column;gap:14px}
+    .mcard{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:100%;height:46vw;transform:none}
+    .fgrid{grid-template-columns:1fr 1fr}
+  }
 </style>
 </head>
 <body>
   <header>
-    <div class="logo">k/m</div>
+    <a class="logo" href="#">k/m</a>
+    <nav class="navC">
+      <a href="#publish">Solutions</a><a href="#">Pricing</a><a href="#publish">Examples</a><a href="#bento">Templates</a><a href="#made">Learn</a>
+    </nav>
     <div class="rt">
+      <a class="login" href="#">Log in</a>
       <a class="signup" href="#">Sign up</a>
-      <div class="dots">⋯</div>
-      <div class="inf">∞</div>
     </div>
   </header>
 
-  <div class="collage" id="collage">
-    <div class="cell type red"><span>craf&shy;ting</span></div>
-    <div class="cell"><img src="https://picsum.photos/seed/rm1/500/500" alt=""/></div>
-    <div class="cell"><img src="https://picsum.photos/seed/rm2/500/500" alt=""/></div>
-    <div class="cell"><img src="https://picsum.photos/seed/rm3/500/500" alt=""/></div>
-    <div class="cell"><img src="https://picsum.photos/seed/rm4/500/500" alt=""/></div>
-    <div class="cell"><img src="https://picsum.photos/seed/rm5/500/500" alt=""/></div>
-    <div class="cell"><img src="https://picsum.photos/seed/rm6/500/500" alt=""/></div>
-    <div class="cell type blk"><span>brands</span></div>
-    <div class="cell"><img src="https://picsum.photos/seed/rm7/500/500" alt=""/></div>
-    <div class="cell"><img src="https://picsum.photos/seed/rm8/500/500" alt=""/></div>
-    <div class="cell"><img src="https://picsum.photos/seed/rm9/500/500" alt=""/></div>
-    <div class="cell"><img src="https://picsum.photos/seed/rm10/500/500" alt=""/></div>
-  </div>
-
-  <div class="panel">
-    <div class="row"><span>Display settings</span><span class="chk"></span></div>
-    <div class="row"><span>Copy all settings</span><span class="chk"></span></div>
-    <div class="row off"><span>Preview animation</span><span class="tog"></span></div>
-  </div>
-
-  <div class="card">
-    <h1>Make the web more like you.</h1>
-    <p>A human-powered design tool for creating distinctive websites</p>
-    <a class="try" href="#">Try kuku</a>
-  </div>
-
-  <div class="badge">
-    <div class="rot">
-      <svg viewBox="0 0 100 100">
-        <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
-        <text fill="#f5f4f0" font-size="8.5" font-weight="700" letter-spacing="1.2">
-          <textPath href="#circ">KUKU · WEBSITES OF THE YEAR 2026 · WINNERS ARE IN ·</textPath>
-        </text>
-      </svg>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="collage" id="collage">
+      <div class="cell type red"><span>make</span></div>
+      <div class="cell"><img src="https://picsum.photos/seed/rm1/500/400" alt=""/></div>
+      <div class="cell"><img src="https://picsum.photos/seed/rm2/500/400" alt=""/></div>
+      <div class="cell"><img src="https://picsum.photos/seed/rm3/500/400" alt=""/></div>
+      <div class="cell type blk"><span>web</span></div>
+      <div class="cell"><img src="https://picsum.photos/seed/rm4/500/400" alt=""/></div>
+      <div class="cell"><img src="https://picsum.photos/seed/rm5/500/400" alt=""/></div>
+      <div class="cell"><img src="https://picsum.photos/seed/rm6/500/400" alt=""/></div>
+      <div class="cell"><img src="https://picsum.photos/seed/rm7/500/400" alt=""/></div>
+      <div class="cell"><img src="https://picsum.photos/seed/rm8/500/400" alt=""/></div>
+      <div class="cell"><img src="https://picsum.photos/seed/rm9/500/400" alt=""/></div>
+      <div class="cell type soft"><span>you</span></div>
+      <div class="cell"><img src="https://picsum.photos/seed/rm10/500/400" alt=""/></div>
+      <div class="cell"><img src="https://picsum.photos/seed/rm11/500/400" alt=""/></div>
+      <div class="cell"><img src="https://picsum.photos/seed/rm12/500/400" alt=""/></div>
+      <div class="cell"><img src="https://picsum.photos/seed/rm13/500/400" alt=""/></div>
+      <div class="cell type blk"><span>kuku</span></div>
+      <div class="cell"><img src="https://picsum.photos/seed/rm14/500/400" alt=""/></div>
+      <div class="cell"><img src="https://picsum.photos/seed/rm15/500/400" alt=""/></div>
+      <div class="cell"><img src="https://picsum.photos/seed/rm16/500/400" alt=""/></div>
     </div>
-    <div class="mid">↗ See the list</div>
-  </div>
 
-  <div class="hud">
-    <a class="inf" href="../" title="kuku index">↩</a>
-  </div>
+    <div class="card">
+      <h1>Make the web more like you.</h1>
+      <p>A human-powered design tool for creating distinctive websites</p>
+      <a class="try" href="#">Try kuku</a>
+    </div>
 
-<!-- the real Motion library (motion.dev) for entrance reveals -->
+    <div class="badge">
+      <div class="rot"><svg viewBox="0 0 100 100">
+        <defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs>
+        <text fill="#f5f4f0" font-size="8.2" font-weight="700" letter-spacing="1"><textPath href="#circ">KUKU · WEBSITES OF THE YEAR 2026 · WINNERS ARE IN ·</textPath></text>
+      </svg></div>
+      <div class="mid">↗ See the list</div>
+    </div>
+  </section>
+
+  <!-- WHAT YOU CAN PUBLISH -->
+  <section class="sec" id="publish">
+    <h2>What you can publish</h2>
+    <div class="pubGrid">
+      <div class="pub"><div class="shot"><img src="https://picsum.photos/seed/pub1/700/500" alt=""/></div><div class="cap">Studio websites <em>that attract dream clients</em></div></div>
+      <div class="pub"><div class="shot"><img src="https://picsum.photos/seed/pub2/700/500" alt=""/></div><div class="cap">Presentations <em>that sell your ideas</em></div></div>
+      <div class="pub"><div class="shot"><img src="https://picsum.photos/seed/pub3/700/500" alt=""/></div><div class="cap">Landing pages <em>that make launches stand out</em></div></div>
+      <div class="pub"><div class="shot"><img src="https://picsum.photos/seed/pub4/700/500" alt=""/></div><div class="cap">Passion projects <em>that win awards</em></div></div>
+      <div class="pub"><div class="shot"><img src="https://picsum.photos/seed/pub5/700/500" alt=""/></div><div class="cap">Graduate projects <em>that get you noticed</em></div></div>
+      <div class="pub"><div class="shot"><img src="https://picsum.photos/seed/pub6/700/500" alt=""/></div><div class="cap">Online shops <em>that convert on every scroll</em></div></div>
+    </div>
+  </section>
+
+  <!-- EDITOR DEMO -->
+  <section class="editor">
+    <p class="lead">Start with a blank page or a template.<br>Drag, resize, arrange, animate, and publish.</p>
+    <div class="canvasWrap" id="canvasWrap">
+      <div class="blk b1" data-drag>Aa</div>
+      <div class="blk b2" data-drag></div>
+      <div class="blk b3" data-drag>Drag me anywhere</div>
+      <div class="tbar"><b class="on">T</b><b>▭</b><b>◳</b><b>＋</b><b>⟐</b></div>
+    </div>
+    <p class="sub">From idea to published site</p>
+  </section>
+
+  <!-- BENTO -->
+  <section class="sec" id="bento">
+    <h2>Everything you need for your site</h2>
+    <div class="bento">
+      <div class="tile orange t-cursor"><h4>Custom cursors</h4><small>Move your mouse here</small><span class="cur" id="cur">➤</span></div>
+      <div class="tile t-type"><h4>Advanced typography</h4><div class="tt"><u>Text styles</u>, hidden characters, customizable lists, variable fonts, and precise kerning.</div></div>
+      <div class="tile dark t-move"><h4>Control how anything on the page moves</h4></div>
+      <div class="tile t-grid"><h4>Grids &amp; guides</h4></div>
+      <div class="tile t-collab"><h4>Collaboration</h4><small>Roles, comments, transfers</small></div>
+      <div class="tile dark t-sec"><h4>Control and security 🔒</h4>
+        <div class="pw"><input type="text" placeholder="Password" readonly/><button type="button">Open</button></div>
+        <small>Version history, password protection, code export, and custom code.</small></div>
+      <div class="tile t-move"><h4>Video upload</h4><small>&amp; customization</small></div>
+      <div class="tile t-move"><h4>Presets</h4><small>Saved · Interactive · Elements</small></div>
+    </div>
+    <div class="chips" id="chips">
+      <span class="chip" style="left:16%;top:46%;background:var(--orange);transform:rotate(-6deg)">make</span>
+      <span class="chip" style="left:40%;top:52%;background:#111;transform:rotate(2deg)">anything</span>
+      <span class="chip" style="left:62%;top:47%;background:var(--grey);transform:rotate(6deg)">draggable</span>
+    </div>
+  </section>
+
+  <!-- MADE WITH -->
+  <section class="made" id="made">
+    <h2>Made with kuku, part of a bigger conversation</h2>
+    <div class="scatter">
+      <div class="mcard m1"><img src="https://picsum.photos/seed/mw1/500/700" alt=""/></div>
+      <div class="mcard m2"><img src="https://picsum.photos/seed/mw2/600/600" alt=""/></div>
+      <div class="mcard m3"><img src="https://picsum.photos/seed/mw3/500/700" alt=""/></div>
+      <div class="mcard m4"><img src="https://picsum.photos/seed/mw4/400/800" alt=""/></div>
+    </div>
+  </section>
+
+  <!-- LOGOS -->
+  <section class="sec">
+    <p class="trusted">Trusted by creative teams</p>
+    <div class="logos">
+      <span>accenture</span><span>oktra</span><span>ANTON &amp; IRENE</span><span>DEPT</span><span>SLEEPER</span><span>MUBI</span><span>COMPLEX</span><span>workvivo</span>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="fgrid">
+      <div class="fcol"><h5>Company</h5><a href="#">About</a><a href="#">Careers</a><a href="#">Reviews</a></div>
+      <div class="fcol"><h5>Product</h5><a href="#">Pricing</a><a href="#bento">Templates</a><a href="#">Product updates</a><a href="#">Affiliate program</a><a href="#">Status</a><a href="#">Help</a></div>
+      <div class="fcol"><h5>Case studies</h5><a href="#publish">Examples</a><a href="#">Freelancers</a><a href="#">Agencies</a><a href="#">Students</a><a href="#">Portfolios</a><a href="#">Presentations</a></div>
+      <div class="fcol"><h5>Resources</h5><a href="#">Blog</a><a href="#">Newsletter</a><a href="#">Instagram</a><a href="#">Youtube</a><a href="#">Linkedin</a></div>
+      <div class="fcol"><h5>Editorials</h5><a href="#">All editorials</a><a href="#">Designing women</a><a href="#">Design almanac</a><a href="#">Websites of the year</a></div>
+    </div>
+    <div class="fbar">
+      <span>© 2026 kuku · studio · Clone of readymag.com — build Reinhart (Кири) · 13</span>
+      <span><a href="../">← All kuku pages</a></span>
+    </div>
+  </footer>
+
 <script type="module">
+  /* entrance reveals via the real Motion library */
   try{
-    const { animate, inView, stagger } = await import('https://cdn.jsdelivr.net/npm/motion@11.11.17/+esm');
+    const { animate, inView } = await import('https://cdn.jsdelivr.net/npm/motion@11.11.17/+esm');
     animate('.card',{opacity:[0,1],transform:['translate(-50%,-46%)','translate(-50%,-50%)']},{duration:.7,easing:[.2,.8,.2,1]});
-    animate('.panel',{opacity:[0,1],x:[-20,0]},{duration:.6,delay:.2});
     animate('.badge',{opacity:[0,1],scale:[.7,1]},{duration:.6,delay:.35});
-    inView('.cell img',(info)=>{ animate(info.target,{opacity:[0,1],scale:[1.08,1]},{duration:.8,easing:[.2,.8,.2,1]}); });
-  }catch(e){ /* progressive: content already visible */ }
+    inView('.cell img',(info)=>{animate(info.target,{opacity:[0,1],scale:[1.08,1]},{duration:.8,easing:[.2,.8,.2,1]});});
+    inView('.pub',(info)=>{animate(info.target,{opacity:[0,1],y:[24,0]},{duration:.6,easing:[.2,.8,.2,1]});});
+    inView('.tile',(info)=>{animate(info.target,{opacity:[0,1],y:[20,0]},{duration:.5});});
+  }catch(e){}
+</script>
+<script>
+  /* ---- draggable editor blocks + bento chips ---- */
+  function makeDraggable(el,bounds){
+    let ox=0,oy=0,down=false,sx,sy,bx,by;
+    el.addEventListener('pointerdown',e=>{down=true;el.classList.add('drag');sx=e.clientX;sy=e.clientY;
+      const r=el.getBoundingClientRect(),p=bounds.getBoundingClientRect();bx=r.left-p.left;by=r.top-p.top;
+      el.style.left=bx+'px';el.style.top=by+'px';el.style.right='auto';el.style.bottom='auto';el.style.transform='none';
+      el.setPointerCapture(e.pointerId);});
+    el.addEventListener('pointermove',e=>{if(!down)return;
+      const p=bounds.getBoundingClientRect();
+      let nx=bx+(e.clientX-sx),ny=by+(e.clientY-sy);
+      nx=Math.max(0,Math.min(p.width-el.offsetWidth,nx));ny=Math.max(0,Math.min(p.height-el.offsetHeight,ny));
+      el.style.left=nx+'px';el.style.top=ny+'px';});
+    el.addEventListener('pointerup',()=>{down=false;el.classList.remove('drag');});
+  }
+  const cw=document.getElementById('canvasWrap');
+  cw.querySelectorAll('[data-drag]').forEach(b=>makeDraggable(b,cw));
+  const chipsWrap=document.getElementById('chips');
+  chipsWrap.querySelectorAll('.chip').forEach(c=>makeDraggable(c,chipsWrap.parentElement));
+
+  /* custom cursor tile follow */
+  const curTile=document.querySelector('.t-cursor'),cur=document.getElementById('cur');
+  curTile.addEventListener('pointermove',e=>{const r=curTile.getBoundingClientRect();
+    cur.style.left=(e.clientX-r.left-6)+'px';cur.style.top=(e.clientY-r.top-6)+'px';});
+
+  /* editor toolbar toggle */
+  document.querySelectorAll('.tbar b').forEach(b=>b.addEventListener('click',()=>{
+    document.querySelectorAll('.tbar b').forEach(x=>x.classList.remove('on'));b.classList.add('on');}));
 </script>
 </body>
 </html>
