@@ -7,23 +7,23 @@
 <meta name="author" content="Reinhart"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <style>
   :root{
-    --bone:#f1eee7;      /* exact bg */
-    --ink:#232323;       /* exact text */
-    --tan:#d6a878;       /* exact accent */
-    --grey:#5b5a56;
-    --line:#dedede;
-    --dark:#1b1a18;      /* vortex field */
+    --bone:#f1eee7;
+    --ink:#201f1d;
+    --tan:#d6a878;
+    --grey:#6c6a65;
+    --line:#dcd9d1;
+    --dark:#141312;     /* vortex field (matches original near-black) */
     --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
     --sans:"Geist",ui-sans-serif,system-ui,sans-serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
+  html,body{overflow-x:clip}
   body{background:var(--bone);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
   ::selection{background:var(--ink);color:var(--bone)}
   a{color:inherit;text-decoration:none}
-  .mono{font-family:var(--mono);text-transform:uppercase;letter-spacing:.04em}
 
   /* ---- top nav (bordered pill) ---- */
   header{position:fixed;top:14px;left:0;right:0;z-index:60;display:flex;justify-content:center;padding:0 14px}
@@ -42,50 +42,66 @@
   .ticker b span{padding:0 22px}
   @keyframes tick{to{transform:translateX(-50%)}}
 
-  /* ---- hero ---- */
+  /* ---- hero (split: cream text | dark spiral) ---- */
   .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;gap:0}
   .hero .left{display:flex;flex-direction:column;justify-content:center;padding:120px 48px 48px}
   .tag{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--grey);margin-bottom:22px;display:flex;align-items:center;gap:10px}
   .tag::before{content:"";width:26px;height:1px;background:var(--grey)}
-  .hero h1{font-size:clamp(34px,4.2vw,58px);font-weight:500;line-height:1.02;letter-spacing:-.02em;max-width:12ch}
-  .hero .btns{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
-  .btn{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:14px 20px;border-radius:3px;border:1px solid var(--ink);display:inline-flex;align-items:center;gap:8px;transition:.2s}
+  .hero h1{font-size:clamp(34px,4.4vw,60px);font-weight:500;line-height:1.02;letter-spacing:-.025em;max-width:12ch}
+  .hero p.lede{margin-top:20px;max-width:46ch;color:var(--grey);font-size:clamp(14px,1vw,16px);line-height:1.6}
+  .hero .btns{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
+  .btn{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:14px 20px;border-radius:3px;border:1px solid var(--ink);display:inline-flex;align-items:center;gap:8px;transition:.2s;cursor:pointer;background:transparent;color:var(--ink)}
   .btn.dark{background:var(--ink);color:var(--bone)}
   .btn.dark .dot{width:7px;height:7px;border-radius:50%;background:var(--tan);display:inline-block}
-  .btn.ghost{background:transparent}
   .btn:hover{transform:translateY(-1px)}
-  .scrollcue{margin-top:56px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--grey);display:flex;align-items:center;gap:10px}
+  .scrollcue{margin-top:48px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--grey);display:flex;align-items:center;gap:10px}
   .scrollcue .ring{width:16px;height:16px;border:1px solid var(--grey);border-radius:50%;position:relative}
-  .scrollcue .ring::after{content:"";position:absolute;left:50%;top:3px;width:1px;height:5px;background:var(--grey);transform:translateX(-50%)}
-
+  .scrollcue .ring::after{content:"";position:absolute;left:50%;top:3px;width:1px;height:5px;background:var(--grey);transform:translateX(-50%);animation:cue 1.6s ease-in-out infinite}
+  @keyframes cue{0%,100%{opacity:.3;transform:translate(-50%,0)}50%{opacity:1;transform:translate(-50%,3px)}}
   .hero .right{position:relative;background:var(--dark);overflow:hidden}
-  .hero .right canvas{position:absolute;inset:0;width:100%;height:100%}
+  .hero .right canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 
-  /* porthole with content (center light circle) */
-  .port{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(58%,360px);aspect-ratio:1;background:var(--bone);border-radius:50%;display:flex;align-items:center;justify-content:center;z-index:2;box-shadow:0 0 60px rgba(0,0,0,.4)}
-  .port .pin{font-family:var(--mono);font-weight:500;font-size:clamp(18px,2vw,26px);text-transform:lowercase;letter-spacing:-.02em}
+  /* ---- dive stage: scroll-scrubbed zoom tunnel + wipe ---- */
+  .dive{position:relative;height:320vh;background:var(--dark)}
+  .dive .sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+  .dive canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .dive .core{position:absolute;left:50%;top:50%;width:40vmin;height:40vmin;border-radius:50%;background:var(--bone);
+    transform:translate(-50%,-50%) scale(0);transform-origin:center;display:flex;align-items:center;justify-content:center;z-index:3;will-change:transform}
+  .dive .core .pin{font-family:var(--mono);font-weight:500;font-size:clamp(16px,2vw,24px);text-transform:lowercase;letter-spacing:-.02em;color:var(--ink)}
+  .dive .hint{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(241,238,231,.6);z-index:4}
 
-  /* ---- deep vortex section ---- */
-  .vortex{position:relative;background:var(--dark);height:200vh}
-  .vortex .sticky{position:sticky;top:0;height:100vh;overflow:hidden}
-  .vortex canvas{position:absolute;inset:0;width:100%;height:100%}
-  .vortex .port{width:min(44%,440px)}
-  .vortex .plist{font-family:var(--mono);text-align:left;color:var(--ink);padding:0 10%}
-  .vortex .plist .h{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);border-bottom:1px dashed var(--grey);padding-bottom:8px;margin-bottom:14px}
-  .vortex .plist .d{font-size:12px;text-transform:uppercase;letter-spacing:.03em;margin-bottom:12px;line-height:1.5}
-  .vortex .plist .d b{color:var(--tan);display:block;font-weight:500;font-size:10.5px;letter-spacing:.1em;margin-bottom:2px}
+  /* ---- cost reveal section ---- */
+  .cost{position:relative;background:var(--bone);padding:16vh 48px 10vh;z-index:5}
+  .cost .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:22px}
+  .cost h2{font-size:clamp(28px,3.8vw,54px);font-weight:500;letter-spacing:-.025em;max-width:18ch;line-height:1.04}
+  .cost .sub{margin-top:14px;color:var(--grey);max-width:44ch;line-height:1.6}
+  .cost .big{display:flex;align-items:flex-end;gap:28px;margin-top:9vh;flex-wrap:wrap}
+  .cost .num{font-size:clamp(120px,22vw,300px);font-weight:700;line-height:.8;letter-spacing:-.04em}
+  .cost .lab{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);display:flex;align-items:center;gap:10px;padding-bottom:18px}
+  .cost .lab .pill{border:1px solid var(--ink);border-radius:3px;padding:4px 8px;color:var(--ink)}
+  .cost .estimate{margin-top:7vh;border-top:1px dashed var(--grey);border-bottom:1px dashed var(--grey);padding:16px 0;display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
 
-  /* ---- plain section + footer ---- */
-  .band{padding:16vh 48px;border-top:1px solid var(--line)}
-  .band h2{font-size:clamp(28px,3.6vw,50px);font-weight:500;letter-spacing:-.02em;max-width:16ch;line-height:1.05}
+  /* ---- closing band + footer ---- */
+  .band{padding:16vh 48px;border-top:1px solid var(--line);background:var(--bone)}
+  .band h2{font-size:clamp(26px,3.4vw,48px);font-weight:500;letter-spacing:-.02em;max-width:17ch;line-height:1.06}
   .band h2 em{font-style:normal;color:var(--tan)}
-  footer{border-top:1px solid var(--line);padding:48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey)}
+  footer{border-top:1px solid var(--line);padding:40px 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey);background:var(--bone)}
   footer a{color:var(--ink)}
 
   @media(max-width:860px){
     .hero{grid-template-columns:1fr}
-    .hero .right{min-height:70vh}
-    .bar nav{display:none}
+    .hero .left{padding:110px 26px 40px}
+    .hero .right{min-height:62vh}
+    .cost,.band,footer{padding-left:24px;padding-right:24px}
+    .bar nav{gap:12px}
+    .bar nav a:nth-child(n+4){display:none}
+    .dive{height:280vh}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .ticker b{animation:none}
+    .reveal{opacity:1;transform:none}
   }
 </style>
 </head>
@@ -111,34 +127,39 @@
     <div class="left">
       <div class="tag">Full-stack kit for Next.js and Astro.</div>
       <h1>The stack agents don't reinvent.</h1>
+      <p class="lede">Frontend, schema, fetch layer, SEO, i18n, redirects, forms — six years of decisions, committed once, so your agents don't rebuild them.</p>
       <div class="btns">
         <a class="btn dark" href="#"><span class="dot"></span> Get access</a>
-        <a class="btn ghost" href="#">▷ Watch reel</a>
+        <a class="btn" href="#">▷ Watch reel</a>
       </div>
       <div class="scrollcue"><span class="ring"></span> Scroll to dive in</div>
     </div>
     <div class="right">
       <canvas id="c1"></canvas>
-      <div class="port"><div class="pin">kuku</div></div>
     </div>
   </section>
 
-  <section class="vortex">
+  <section class="dive">
     <div class="sticky">
       <canvas id="c2"></canvas>
-      <div class="port">
-        <div class="plist">
-          <div class="h">Estimate</div>
-          <div class="d"><b>Day 01</b> Page builder schema + preview wiring</div>
-          <div class="d"><b>Day 02</b> Draft mode, live preview, spam-guarded forms</div>
-          <div class="d"><b>Day 03</b> SEO, OG images, sitemaps, redirects</div>
-        </div>
-      </div>
+      <div class="core"><div class="pin">kuku</div></div>
+      <div class="hint">keep scrolling — you're diving in</div>
     </div>
+  </section>
+
+  <section class="cost">
+    <div class="eyebrow reveal">The part nobody quotes for</div>
+    <h2 class="reveal">The page builder alone costs you days. Every single time.</h2>
+    <p class="sub reveal">This is the work everybody rebuilds and nobody estimates. Days gone before the real work even starts.</p>
+    <div class="big">
+      <div class="num reveal" id="countNum">~00</div>
+      <div class="lab reveal">Hours lost per project <span class="pill">5 full days</span></div>
+    </div>
+    <div class="estimate reveal"><span>Estimate</span><span>Never quoted</span></div>
   </section>
 
   <section class="band">
-    <h2>Six years of decisions, <em>committed once</em> — so your agents don't rebuild them.</h2>
+    <h2 class="reveal">Six years of decisions, <em>committed once</em> — so your agents don't rebuild them.</h2>
   </section>
 
   <footer>
@@ -147,82 +168,150 @@
     <span>Design &amp; build — Reinhart (Кири) · 07</span>
   </footer>
 
-<!-- Lenis: the real smooth-scroll library this site uses -->
+<!-- Lenis: the real smooth-scroll library the original site uses -->
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
 <script>
-  // ---------- text-vortex (recreates the OGL swirl on canvas) ----------
-  function vortex(canvas, phrase, opts){
-    opts = opts || {};
-    const ctx = canvas.getContext('2d');
-    let W,H,cx,cy,dpr;
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // ---------- text-tunnel renderer ----------
+  // Draws concentric rings of a repeated phrase. `zoom` grows => rings flow
+  // OUTWARD (diving in). This recreates the original's scroll-zoom WebGL spiral.
+  function tunnel(canvas, phrase){
+    var ctx = canvas.getContext('2d');
+    var W,H,cx,cy,dpr;
     function size(){
       dpr = Math.min(window.devicePixelRatio||1, 2);
-      const r = canvas.getBoundingClientRect();
-      W = r.width; H = r.height;
+      var r = canvas.getBoundingClientRect();
+      W = Math.max(1,r.width); H = Math.max(1,r.height);
       canvas.width = W*dpr; canvas.height = H*dpr;
       ctx.setTransform(dpr,0,0,dpr,0,0);
       cx = W/2; cy = H/2;
     }
     size(); window.addEventListener('resize', size);
+    var stars = Array.from({length:130},function(){return {x:Math.random(),y:Math.random(),s:Math.random()*1.3+.25,o:Math.random()*.45+.12};});
 
-    // star dots
-    const stars = Array.from({length:120},()=>({x:Math.random(),y:Math.random(),s:Math.random()*1.3+.2,o:Math.random()*.5+.1}));
-    const ringGap = opts.ringGap || 64;
-    const base = opts.base || 70;
-
-    function draw(t){
+    function draw(zoom, rot){
       ctx.clearRect(0,0,W,H);
-      // field
-      ctx.fillStyle = '#1b1a18'; ctx.fillRect(0,0,W,H);
+      ctx.fillStyle = '#141312'; ctx.fillRect(0,0,W,H);
       ctx.fillStyle = '#e8e4dc';
-      stars.forEach(s=>{ ctx.globalAlpha=s.o; ctx.fillRect(s.x*W, s.y*H, s.s, s.s); });
+      for(var k=0;k<stars.length;k++){var s=stars[k];ctx.globalAlpha=s.o;ctx.fillRect(s.x*W,s.y*H,s.s,s.s);}
       ctx.globalAlpha = 1;
+      ctx.textBaseline='middle'; ctx.textAlign='center';
 
-      const maxR = Math.hypot(W,H)/1.6;
-      let ring = 0;
-      for(let r = base; r < maxR; r += ringGap, ring++){
-        const fontSize = Math.max(10, r*0.055 + 9);
-        ctx.font = `500 ${fontSize}px "Geist Mono", monospace`;
-        ctx.textBaseline = 'middle';
-        ctx.textAlign = 'center';
-        // opacity fades out with distance
-        const op = Math.max(.08, Math.min(.85, 1.1 - r/maxR*1.1));
-        ctx.fillStyle = `rgba(232,228,220,${op})`;
-        const dir = ring % 2 === 0 ? 1 : -1;
-        const speed = (0.06 + ring*0.004) * dir;
-        const rot = t*0.00018*speed*60;
-        // how many chars fit around this ring
-        const circ = 2*Math.PI*r;
-        const charW = fontSize*0.62;
-        const count = Math.max(8, Math.floor(circ/charW));
-        const str = (phrase+' • ').repeat(Math.ceil(count/(phrase.length+3)));
-        for(let i=0;i<count;i++){
-          const ch = str[i % str.length] || ' ';
-          const ang = (i/count)*Math.PI*2 + rot;
-          const x = cx + Math.cos(ang)*r;
-          const y = cy + Math.sin(ang)*r;
+      var maxR = Math.hypot(W,H)/1.55;
+      var gap  = Math.max(52, maxR/9);     // spacing between rings
+      var span = maxR + gap;
+      var phase = (zoom*gap) % gap;         // continuous outward flow
+      var rings = Math.ceil(span/gap)+1;
+
+      for(var i=rings;i>=0;i--){            // far rings first
+        var r = i*gap + phase;
+        if(r < 14 || r > span) continue;
+        var fontSize = Math.max(9, r*0.052 + 7);
+        ctx.font = '500 '+fontSize+'px "Geist Mono", ui-monospace, monospace';
+        // fade in near centre, fade out near edge (no popping)
+        var tIn  = Math.min(1, r/ (gap*1.4));
+        var tOut = Math.min(1, (span - r)/(gap*1.8));
+        var op = Math.max(0, Math.min(tIn,tOut))*0.9;
+        if(op<=0.01) continue;
+        ctx.fillStyle = 'rgba(232,228,220,'+op.toFixed(3)+')';
+        var dir = (i%2===0)?1:-1;
+        var spin = rot*(0.00016)*dir*(1+i*0.03);
+        var circ = 2*Math.PI*r;
+        var charW = fontSize*0.62;
+        var count = Math.max(10, Math.floor(circ/charW));
+        var str = (phrase+' • ');
+        var full = str.repeat(Math.ceil(count/str.length)+1);
+        for(var j=0;j<count;j++){
+          var ch = full.charAt(j % full.length) || ' ';
+          var ang = (j/count)*Math.PI*2 + spin;
+          var x = cx + Math.cos(ang)*r;
+          var y = cy + Math.sin(ang)*r;
           ctx.save();
           ctx.translate(x,y);
           ctx.rotate(ang + Math.PI/2);
-          ctx.fillText(ch, 0, 0);
+          ctx.fillText(ch,0,0);
           ctx.restore();
         }
       }
     }
-    let raf;
-    (function loop(t){ draw(t||0); raf=requestAnimationFrame(loop); })();
-    return ()=>cancelAnimationFrame(raf);
+    return {draw:draw, resize:size};
   }
 
-  vortex(document.getElementById('c1'), 'THE CONTENT ARCHITECTURE');
-  vortex(document.getElementById('c2'), 'KUKU KIT THE STACK YOU DONT REBUILD', {base:60, ringGap:70});
+  var t1 = tunnel(document.getElementById('c1'), 'THE CONTENT ARCHITECTURE');
+  var t2 = tunnel(document.getElementById('c2'), 'THE CONTENT ARCHITECTURE');
+
+  // ---------- scroll progress of the dive stage (0..1) ----------
+  var diveEl = document.querySelector('.dive');
+  var core   = document.querySelector('.core');
+  var pin    = document.querySelector('.core .pin');
+  var hint   = document.querySelector('.dive .hint');
+  var diveP = 0;
+  function measure(){
+    if(!diveEl) return;
+    var rect = diveEl.getBoundingClientRect();
+    var total = rect.height - window.innerHeight; // scrollable range while sticky
+    var scrolled = -rect.top;
+    diveP = Math.max(0, Math.min(1, total>0 ? scrolled/total : 0));
+  }
+  window.addEventListener('scroll', measure, {passive:true});
+  window.addEventListener('resize', measure);
+  measure();
+
+  // ---------- render loop ----------
+  var idle1=0, idle2=0;
+  function frame(ts){
+    idle1 += reduce?0:0.9;
+    idle2 += reduce?0:0.5;
+    // hero: gentle idle dive
+    t1.draw(idle1*0.004, ts||0);
+    // dive stage: scroll-scrubbed zoom (accelerating) + a little idle
+    var z = diveP*12 + idle2*0.004;
+    t2.draw(z, ts||0);
+
+    // centre circle grows in the second half, wiping to the cream reveal
+    var cp = Math.max(0,(diveP-0.45)/0.55);        // 0..1
+    var scale = cp*cp*7.2;                          // ease-in, enough to fill
+    core.style.transform = 'translate(-50%,-50%) scale('+scale.toFixed(3)+')';
+    pin.style.opacity = (1 - Math.min(1,cp*2.2)).toFixed(2);
+    hint.style.opacity = (1 - Math.min(1,diveP*2.2)).toFixed(2);
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // ---------- count-up on the "~00" number ----------
+  var numEl = document.getElementById('countNum');
+  var counted = false;
+  function runCount(){
+    if(counted) return; counted = true;
+    var target = 40, dur = 1400, t0 = null;
+    function step(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/dur);
+      var v = Math.round((1-Math.pow(1-p,3))*target);
+      numEl.textContent = '~'+String(v).padStart(2,'0');
+      if(p<1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // ---------- reveal on scroll ----------
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in');
+      if(e.target.id==='countNum') runCount();
+      io.unobserve(e.target);
+    }});
+  },{threshold:.3});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 
   // ---------- Lenis smooth scroll (the real library) ----------
-  if(window.Lenis){
-    const lenis = new Lenis({ lerp:0.09, smoothWheel:true });
+  if(window.Lenis && !reduce){
+    var lenis = new Lenis({ lerp:0.085, smoothWheel:true });
+    lenis.on('scroll', measure);
     function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
   }
+})();
 </script>
 </body>
 </html>
