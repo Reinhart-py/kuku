@@ -21,5 +21,8 @@ window.KUKU_PROJECTS = [
   { slug: "trail",    n: "08", title: "Trail",    tags: ["codrops", "GSAP"],           accent: "#eca324" },
   { slug: "typewriter",n:"09", title: "Typewriter",tags:["typed.js", "Terminal"],       accent: "#ff5b2e" },
   { slug: "linedraw", n: "10", title: "Line draw", tags: ["vivus", "SVG"],              accent: "#e0531f" },
-  { slug: "glitch",   n: "11", title: "Glitch",   tags: ["powerglitch", "RGB split"],  accent: "#ff3b2f" }
+  { slug: "glitch",   n: "11", title: "Glitch",   tags: ["powerglitch", "RGB split"],  accent: "#ff3b2f" },
+  { slug: "brako",    n: "12", title: "Studio",   tags: ["Lenis", "Light bars"],       accent: "#ff5b2e" },
+  { slug: "readymag", n: "13", title: "Canvas",   tags: ["Motion", "Collage"],         accent: "#ff5a1f" },
+  { slug: "gallery",  n: "14", title: "Works",    tags: ["CSS 3D", "Curved wall"],     accent: "#f3f3f1" }
 ];

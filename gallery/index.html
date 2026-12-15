@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>kuku works — kuku / 14 (clone: audreychoustudios.com)</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet"/>
+<style>
+  :root{--bg:#000;--ink:#f3f3f1;--mute:#6f6f6c;--f:"Sora","Helvetica Neue",Arial,sans-serif}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:var(--f);overflow:hidden;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--ink);color:#000}
+  a{color:inherit;text-decoration:none}
+
+  .hud{position:fixed;inset:0;z-index:20;pointer-events:none}
+  .hud *{pointer-events:auto}
+  .brand{position:fixed;top:22px;left:24px;font-weight:700;font-size:15px;letter-spacing:-.01em}
+  .titles{position:fixed;top:58px;left:24px;font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.85;color:var(--mute)}
+  .titles li{list-style:none;transition:color .3s}
+  .titles li.on{color:var(--ink)}
+  .count{position:fixed;top:18px;right:26px;font-weight:700;font-size:34px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .count .s{color:var(--mute)}
+  .works{position:fixed;bottom:18px;left:24px;font-weight:800;font-size:clamp(40px,8vw,78px);letter-spacing:-.03em;line-height:.9}
+  .enter{position:fixed;bottom:34px;right:26px;border:1px solid rgba(243,243,241,.4);border-radius:999px;padding:12px 22px;font-size:13px;letter-spacing:.04em}
+  .enter:hover{background:var(--ink);color:#000}
+
+  /* ---- curved 3D wall (recreates the OGL cylinder gallery) ---- */
+  .scene{position:fixed;inset:0;display:grid;place-items:center;perspective:1300px;z-index:5;cursor:grab}
+  .scene:active{cursor:grabbing}
+  .stage{position:relative;width:0;height:0;transform-style:preserve-3d}
+  .ring{position:absolute;left:0;top:0;transform-style:preserve-3d;will-change:transform}
+  .ring.top{top:-150px}
+  .ring.bot{top:130px}
+  .tile{position:absolute;width:260px;height:150px;left:-130px;top:-75px;border-radius:4px;overflow:hidden;background:#111;box-shadow:0 10px 40px rgba(0,0,0,.6);backface-visibility:hidden}
+  .ring.top .tile{width:180px;height:108px;left:-90px;top:-54px}
+  .tile img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+  /* cinematic vignette so the sides fade into black, like audrey's wall */
+  .vig{position:fixed;inset:0;z-index:10;pointer-events:none;background:
+    radial-gradient(70% 70% at 50% 50%,transparent 38%,rgba(0,0,0,.65) 72%,#000 100%),
+    linear-gradient(90deg,#000 0%,transparent 16%,transparent 84%,#000 100%)}
+
+  @media(max-width:720px){.titles{display:none}.tile{width:180px;height:108px;left:-90px;top:-54px}}
+</style>
+</head>
+<body>
+  <div class="scene" id="scene">
+    <div class="stage">
+      <div class="ring top" id="ringTop"></div>
+      <div class="ring bot" id="ringBot"></div>
+    </div>
+  </div>
+  <div class="vig"></div>
+
+  <div class="hud">
+    <div class="brand">kuku.Studio©</div>
+    <ul class="titles" id="titles"></ul>
+    <div class="count" id="count">14<span class="s"> / 14</span></div>
+    <div class="works" id="worksN">14 works</div>
+    <a class="enter" href="../">Enter ↗</a>
+  </div>
+
+<script src="../projects.js"></script>
+<script>
+  const P = (window.KUKU_PROJECTS||[]).slice();
+  // pad to a fuller wall using repeats of the real projects
+  const seeds=[];
+  for(let i=0;i<14;i++) seeds.push(P[i % Math.max(P.length,1)] || {title:'Work '+(i+1)});
+
+  // titles list (like audrey's work index)
+  const tl=document.getElementById('titles');
+  seeds.forEach((p,i)=>{ const li=document.createElement('li'); li.textContent=p.title||('Work '+(i+1)); if(i===seeds.length-1) li.className='on'; tl.appendChild(li); });
+  document.getElementById('count').innerHTML = seeds.length+'<span class="s"> / '+seeds.length+'</span>';
+  document.getElementById('worksN').textContent = seeds.length+' works';
+
+  // build the two rings of tiles on a cylinder
+  function fill(ring, items, radius){
+    const n=items.length, step=360/n;
+    items.forEach((p,i)=>{
+      const t=document.createElement('div'); t.className='tile';
+      t.style.transform=`rotateY(${i*step}deg) translateZ(${radius}px)`;
+      t.innerHTML=`<img src="https://picsum.photos/seed/ac${radius}_${i}/520/300" alt="">`;
+      ring.appendChild(t);
+    });
+  }
+  fill(document.getElementById('ringBot'), seeds, 520);
+  fill(document.getElementById('ringTop'), seeds, 560);
+
+  // auto-rotate + drag to spin
+  const rb=document.getElementById('ringBot'), rt=document.getElementById('ringTop');
+  let angle=0, vel=0.03, dragging=false, lastX=0;
+  const scene=document.getElementById('scene');
+  scene.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;vel=0;scene.setPointerCapture(e.pointerId);});
+  scene.addEventListener('pointermove',e=>{ if(!dragging)return; const dx=e.clientX-lastX; lastX=e.clientX; angle+=dx*0.18; vel=dx*0.18; });
+  scene.addEventListener('pointerup',()=>dragging=false);
+  (function loop(){
+    if(!dragging){ angle+=vel; vel*=0.95; if(Math.abs(vel)<0.03) vel=0.03*(vel<0?-1:1); }
+    rb.style.transform=`rotateY(${angle}deg)`;
+    rt.style.transform=`rotateY(${-angle*0.8}deg)`; // top row counter-rotates, like the original
+    requestAnimationFrame(loop);
+  })();
+</script>
+</body>
+</html>
