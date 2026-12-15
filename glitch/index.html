@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Breach — kuku / 11 glitch (powerglitch)</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0a0a0b;--paper:#efeae2;--acc:#ff3b2f;--mute:#77756f}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--paper);font-family:"Chakra Petch",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px}
+  .nav .bk{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-weight:700;font-size:19px;letter-spacing:.04em}
+  .cta{border:1px solid var(--acc);color:var(--acc);padding:9px 18px;font-family:"JetBrains Mono";font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:.2s}
+  .cta:hover{background:var(--acc);color:#fff}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 30px}
+  .kick{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
+  .hero h1{font-weight:700;line-height:.86;letter-spacing:-.02em;font-size:clamp(60px,16vw,250px);text-transform:uppercase}
+  .hero .sub{margin-top:28px;max-width:46ch;color:var(--mute);font-size:clamp(15px,1.7vw,19px);line-height:1.5;font-family:"JetBrains Mono"}
+  .hero .btns{margin-top:36px;display:flex;gap:12px;flex-wrap:wrap}
+  .btns a{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:14px 22px}
+  .solid{background:var(--acc);color:#fff}
+  .ghost{border:1px solid rgba(239,234,226,.35)}
+
+  section{padding:14vh 30px;border-top:1px solid rgba(239,234,226,.1)}
+  .big{font-weight:700;font-size:clamp(34px,6vw,86px);text-transform:uppercase;letter-spacing:-.02em;line-height:.95;max-width:15ch}
+  .big span{color:var(--acc)}
+  .logo-glitch{display:inline-block;margin-top:50px;font-family:"JetBrains Mono";font-weight:500;font-size:clamp(28px,5vw,64px);letter-spacing:.1em;text-transform:uppercase;border:1px solid rgba(239,234,226,.3);padding:22px 34px}
+
+  .foot{padding:12vh 30px 46px;border-top:1px solid rgba(239,234,226,.1)}
+  .foot h2{font-weight:700;font-size:clamp(44px,10vw,160px);letter-spacing:-.02em;line-height:.9;text-transform:uppercase}
+  .foot h2 span{color:var(--acc)}
+  .foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:50px;font-family:"JetBrains Mono";font-size:12px;color:var(--mute);letter-spacing:.04em}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">breach</span>
+    <a class="cta" href="#">Run a scan</a>
+  </nav>
+
+  <header class="hero">
+    <div class="kick">11 / Glitch · powerglitch</div>
+    <h1 class="glitch-text">Breach.</h1>
+    <p class="sub">Breach is continuous security for shipping teams. We break your stack on purpose — before anyone else does.</p>
+    <div class="btns">
+      <a class="solid" href="#">Run a scan</a>
+      <a class="ghost" href="#">Read the report</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="big">Find the crack <span>before</span> it finds you.</div>
+    <div class="logo-glitch glitch-logo">kuku://secure</div>
+  </section>
+
+  <footer class="foot">
+    <h2>Stay <span>unbroken</span>.</h2>
+    <div class="row">
+      <span>Breach — a kuku landing page</span>
+      <span>Code — 7PH/powerglitch (MIT), real lib via CDN (ESM)</span>
+      <span>Build — Reinhart (Кири) · 11</span>
+    </div>
+  </footer>
+
+<!-- the real powerglitch library (ES module from CDN) -->
+<script type="module">
+  import { PowerGlitch } from 'https://cdn.jsdelivr.net/npm/powerglitch@2.5.0/+esm';
+  PowerGlitch.glitch('.glitch-text', {
+    playMode:'always',
+    createContainers:true,
+    timing:{ duration: 2600 },
+    glitchTimeSpan:{ start:0.5, end:0.7 },
+    shake:{ velocity:14, amplitudeX:0.2, amplitudeY:0.2 },
+    slice:{ count:6, velocity:14, minHeight:0.02, maxHeight:0.15, hueRotate:true }
+  });
+  PowerGlitch.glitch('.glitch-logo', {
+    playMode:'hover',
+    createContainers:true,
+    timing:{ duration: 1400 },
+    slice:{ count:4, velocity:18, hueRotate:true }
+  });
+</script>
+</body>
+</html>

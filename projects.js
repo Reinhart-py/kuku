@@ -16,5 +16,10 @@ window.KUKU_PROJECTS = [
   { slug: "liquid",   n: "03", title: "Liquid",   tags: ["WebGL", "Displacement"],     accent: "#cf4520" },
   { slug: "stats",    n: "04", title: "Counters", tags: ["countUp", "Scroll"],         accent: "#f2b705" },
   { slug: "reveal",   n: "05", title: "Reveal",   tags: ["clip-path", "Marquee"],      accent: "#111111" },
-  { slug: "parallax", n: "06", title: "Parallax", tags: ["Parallax", "Image trail"],   accent: "#c8102e" }
+  { slug: "parallax", n: "06", title: "Parallax", tags: ["Parallax", "Image trail"],   accent: "#c8102e" },
+  { slug: "content",  n: "07", title: "Content",  tags: ["Lenis", "Text vortex"],      accent: "#d6a878" },
+  { slug: "trail",    n: "08", title: "Trail",    tags: ["codrops", "GSAP"],           accent: "#eca324" },
+  { slug: "typewriter",n:"09", title: "Typewriter",tags:["typed.js", "Terminal"],       accent: "#ff5b2e" },
+  { slug: "linedraw", n: "10", title: "Line draw", tags: ["vivus", "SVG"],              accent: "#e0531f" },
+  { slug: "glitch",   n: "11", title: "Glitch",   tags: ["powerglitch", "RGB split"],  accent: "#ff3b2f" }
 ];

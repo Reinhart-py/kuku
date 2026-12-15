@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" class="js">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Atlas — kuku / 08 image trail (codrops)</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Expanded:wght@700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--bg:#efece5;--ink:#262523;--acc:#eca324;--mute:#8a847a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{background:var(--bg);color:var(--ink);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--ink);color:var(--bg)}
+  a{color:inherit;text-decoration:none}
+
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Archivo Expanded";font-weight:800;font-size:18px}
+  .cta{border:1px solid var(--ink);padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:.25s}
+  .cta:hover{background:var(--ink);color:var(--bg)}
+
+  .msg{display:none}
+  @media (max-width:800px){.msg{display:block;position:fixed;top:50%;left:0;right:0;text-align:center;z-index:5;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}}
+
+  /* ---- the real codrops image-trail stage ---- */
+  .content{height:100vh;position:relative;display:flex;justify-content:center;align-items:center;overflow:hidden;isolation:isolate}
+  .content__title{font-family:"Archivo Expanded";font-weight:800;position:relative;z-index:10000;font-size:19vw;line-height:.9;text-transform:lowercase;letter-spacing:-.03em;text-align:center;pointer-events:none}
+  .content__title span{display:block;font-family:"Inter";font-weight:500;font-size:14px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-top:18px}
+  .content__img{max-width:250px;position:absolute;top:0;left:0;opacity:0;will-change:transform;border-radius:3px;pointer-events:none}
+
+  .foot{padding:8vh 30px 46px;border-top:1px solid rgba(38,37,35,.15)}
+  .foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body class="demo-1">
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">atlas</span>
+    <a class="cta" href="#">Open workspace</a>
+  </nav>
+
+  <div class="msg">Image-trail effect — please view on desktop.</div>
+
+  <main>
+    <div class="content">
+      <img class="content__img" src="https://picsum.photos/seed/kuku1/420/520" alt=""/>
+      <img class="content__img" src="https://picsum.photos/seed/kuku2/420/520" alt=""/>
+      <img class="content__img" src="https://picsum.photos/seed/kuku3/420/520" alt=""/>
+      <img class="content__img" src="https://picsum.photos/seed/kuku4/420/520" alt=""/>
+      <img class="content__img" src="https://picsum.photos/seed/kuku5/420/520" alt=""/>
+      <img class="content__img" src="https://picsum.photos/seed/kuku6/420/520" alt=""/>
+      <img class="content__img" src="https://picsum.photos/seed/kuku7/420/520" alt=""/>
+      <img class="content__img" src="https://picsum.photos/seed/kuku8/420/520" alt=""/>
+      <img class="content__img" src="https://picsum.photos/seed/kuku9/420/520" alt=""/>
+      <img class="content__img" src="https://picsum.photos/seed/kuku10/420/520" alt=""/>
+      <img class="content__img" src="https://picsum.photos/seed/kuku11/420/520" alt=""/>
+      <img class="content__img" src="https://picsum.photos/seed/kuku12/420/520" alt=""/>
+      <h3 class="content__title">atlas<span>move the cursor across the canvas</span></h3>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="row">
+      <span>Atlas — a kuku landing page</span>
+      <span>Code — codrops/ImageTrailEffects (MIT), real demo.js</span>
+      <span>Build — Reinhart (Кири) · 08</span>
+    </div>
+  </footer>
+
+<!-- the exact libraries the codrops demo uses -->
+<script src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/2.1.3/TweenMax.min.js"></script>
+<!-- the genuine codrops image-trail code, unmodified -->
+<script src="image-trail.js"></script>
+</body>
+</html>

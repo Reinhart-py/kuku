@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vektor — kuku / 10 line draw (vivus)</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--paper:#f0efe9;--ink:#15150f;--acc:#e0531f;--mute:#86847a}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--ink);color:var(--paper)}
+  a{color:inherit;text-decoration:none}
+
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Syne";font-weight:800;font-size:20px}
+  .cta{border:1px solid var(--ink);padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:.25s}
+  .cta:hover{background:var(--ink);color:var(--paper)}
+
+  .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center;padding:110px 30px 40px}
+  @media(max-width:860px){.hero{grid-template-columns:1fr}}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+  .hero h1{font-family:"Syne";font-weight:800;line-height:.92;letter-spacing:-.02em;font-size:clamp(44px,7vw,104px)}
+  .hero .sub{margin-top:24px;max-width:40ch;color:var(--mute);font-size:clamp(16px,1.7vw,19px);line-height:1.55}
+  .draw{width:100%}
+  .draw svg{width:100%;height:auto;display:block}
+  .draw svg [stroke]{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .draw svg .accent{stroke:var(--acc);stroke-width:2.6}
+  .replay{margin-top:18px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);cursor:pointer;display:inline-flex;gap:8px;align-items:center;background:none;border:none}
+  .replay:hover{color:var(--acc)}
+
+  .foot{padding:12vh 30px 46px;border-top:1px solid rgba(21,21,15,.14)}
+  .foot h2{font-family:"Syne";font-weight:800;font-size:clamp(44px,10vw,150px);letter-spacing:-.03em;line-height:.9}
+  .foot h2 em{font-style:normal;color:var(--acc)}
+  .foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:50px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">vektor</span>
+    <a class="cta" href="#">Start drawing</a>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="kick">10 / Line draw · vivus</div>
+      <h1>Every path,<br>drawn live.</h1>
+      <p class="sub">Vektor is the vector platform for product teams. Watch the geometry draw itself — stroke by stroke, with the real vivus library.</p>
+      <button class="replay" id="replay">↻ Replay the draw</button>
+    </div>
+    <div class="draw">
+      <svg id="art" viewBox="0 0 640 460" xmlns="http://www.w3.org/2000/svg">
+        <!-- frame -->
+        <rect x="40" y="40" width="560" height="380" rx="10" stroke/>
+        <!-- grid guides -->
+        <line x1="40" y1="160" x2="600" y2="160" stroke/>
+        <line x1="40" y1="300" x2="600" y2="300" stroke/>
+        <line x1="220" y1="40" x2="220" y2="420" stroke/>
+        <line x1="420" y1="40" x2="420" y2="420" stroke/>
+        <!-- the main vector path -->
+        <path class="accent" d="M90 360 C 180 120, 300 420, 420 180 S 560 120, 580 240" stroke/>
+        <!-- bezier handles -->
+        <line x1="90" y1="360" x2="180" y2="120" stroke/>
+        <line x1="420" y1="180" x2="300" y2="420" stroke/>
+        <line x1="420" y1="180" x2="540" y2="120" stroke/>
+        <!-- anchor nodes -->
+        <circle class="accent" cx="90" cy="360" r="9" stroke/>
+        <circle class="accent" cx="420" cy="180" r="9" stroke/>
+        <circle class="accent" cx="580" cy="240" r="9" stroke/>
+        <circle cx="180" cy="120" r="5" stroke/>
+        <circle cx="300" cy="420" r="5" stroke/>
+        <circle cx="540" cy="120" r="5" stroke/>
+        <!-- monogram K -->
+        <path d="M120 120 L120 220 M120 170 L175 120 M120 170 L175 220" stroke/>
+      </svg>
+    </div>
+  </header>
+
+  <footer class="foot">
+    <h2>Draw the <em>line</em>.</h2>
+    <div class="row">
+      <span>Vektor — a kuku landing page</span>
+      <span>Code — maxwellito/vivus (MIT), real lib via CDN</span>
+      <span>Build — Reinhart (Кири) · 10</span>
+    </div>
+  </footer>
+
+<!-- the real vivus library -->
+<script src="https://cdn.jsdelivr.net/npm/vivus@0.4.6/dist/vivus.min.js"></script>
+<script>
+  let v;
+  function drawIt(){
+    if(v){ v.reset().play(); return; }
+    v = new Vivus('art', { type:'oneByOne', duration:220, animTimingFunction: Vivus.EASE_OUT, start:'autostart' });
+  }
+  window.addEventListener('load', drawIt);
+  document.getElementById('replay').addEventListener('click', ()=> v && v.reset().play());
+</script>
+</body>
+</html>

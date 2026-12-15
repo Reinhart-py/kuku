@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Relay — kuku / 09 typewriter (typed.js)</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0c0d10;--paper:#eceae3;--acc:#ff5b2e;--mute:#7e7d77}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--paper);font-family:"Space Grotesk",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-weight:700;font-size:19px}
+  .cta{border:1px solid var(--acc);color:var(--acc);padding:9px 18px;border-radius:4px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;font-family:"JetBrains Mono";transition:.25s}
+  .cta:hover{background:var(--acc);color:#fff}
+
+  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 30px}
+  .kick{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:22px}
+  .hero h1{font-weight:700;line-height:.98;letter-spacing:-.03em;font-size:clamp(40px,7.5vw,118px)}
+  .typed-line{display:block;min-height:1.1em}
+  #typed{color:var(--acc)}
+  .typed-cursor{color:var(--acc);font-weight:400}
+  .prompt{font-family:"JetBrains Mono";color:var(--mute);margin-top:30px;font-size:clamp(14px,1.6vw,18px)}
+  .prompt .b{color:var(--acc)}
+
+  section{padding:14vh 30px;border-top:1px solid rgba(236,234,227,.1)}
+  .term{font-family:"JetBrains Mono";font-size:clamp(14px,1.5vw,16px);line-height:1.9;border:1px solid rgba(236,234,227,.16);border-radius:6px;overflow:hidden;max-width:760px}
+  .term .tt{background:rgba(236,234,227,.06);padding:12px 16px;display:flex;gap:7px;align-items:center}
+  .term .tt i{width:11px;height:11px;border-radius:50%;display:block;background:var(--mute)}
+  .term .tt i:first-child{background:var(--acc)}
+  .term .bd{padding:22px 20px;color:var(--mute)}
+  .term .bd .g{color:var(--paper)}
+  #typed2{color:var(--acc)}
+
+  .foot{padding:12vh 30px 46px;border-top:1px solid rgba(236,234,227,.1)}
+  .foot h2{font-weight:700;font-size:clamp(44px,10vw,150px);letter-spacing:-.03em;line-height:.9}
+  .foot h2 span{color:var(--acc)}
+  .foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:50px;font-family:"JetBrains Mono";font-size:12px;color:var(--mute);letter-spacing:.04em}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">relay</span>
+    <a class="cta" href="#">Install CLI</a>
+  </nav>
+
+  <header class="hero">
+    <div class="kick">09 / Typewriter · typed.js</div>
+    <h1>
+      <span class="typed-line">Deploy</span>
+      <span class="typed-line"><span id="typed"></span></span>
+    </h1>
+    <div class="prompt"><span class="b">$</span> relay ship --to <span id="typed-strings-note">everywhere</span></div>
+  </header>
+
+  <section>
+    <div class="term">
+      <div class="tt"><i></i><i></i><i></i></div>
+      <div class="bd">
+        <div><span class="g">$</span> relay init</div>
+        <div><span id="typed2"></span></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <h2>Ship it <span>live</span>.</h2>
+    <div class="row">
+      <span>Relay — a kuku landing page</span>
+      <span>Code — mattboldt/typed.js (MIT), real lib via CDN</span>
+      <span>Build — Reinhart (Кири) · 09</span>
+    </div>
+  </footer>
+
+<!-- the real typed.js library -->
+<script src="https://cdn.jsdelivr.net/npm/typed.js@3.0.0/dist/typed.umd.js"></script>
+<script>
+  new Typed('#typed',{
+    strings:['to the edge.','in 40ms.','without servers.','everywhere at once.'],
+    typeSpeed:55, backSpeed:28, backDelay:1400, startDelay:400, loop:true, smartBackspace:true
+  });
+  new Typed('#typed2',{
+    strings:[
+      'Linking project… <span class="g">done</span>',
+      'Building edge bundle… <span class="g">done</span>',
+      'Deployed to 42 regions. <span class="g">▲ live</span>'
+    ],
+    typeSpeed:30, backSpeed:10, backDelay:900, startDelay:1200, loop:true, contentType:'html'
+  });
+</script>
+</body>
+</html>

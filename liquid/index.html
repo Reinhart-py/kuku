@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Frame — kuku / 03 liquid</title>
+<title>Frame — kuku / 03 liquid (hover-effect WebGL)</title>
 <meta name="author" content="Reinhart"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -21,43 +21,31 @@
   .cta{border:1px solid var(--ink);padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;transition:.25s}
   .cta:hover{background:var(--ink);color:var(--bone)}
 
-  .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:0 30px}
+  .hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:0 30px}
   .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
-  .hero h1{font-family:"Fraunces";font-weight:900;line-height:.9;letter-spacing:-.02em;font-size:clamp(60px,15vw,230px);filter:url(#goo-soft)}
+  .hero h1{font-family:"Fraunces";font-weight:900;line-height:.9;letter-spacing:-.02em;font-size:clamp(60px,15vw,230px)}
   .hero h1 em{font-style:italic;color:var(--acc)}
   .hero .sub{margin-top:28px;max-width:46ch;font-size:clamp(16px,1.8vw,20px);color:var(--mute);line-height:1.5}
 
-  section{padding:14vh 30px;border-top:1px solid rgba(26,23,18,.15)}
+  section{padding:12vh 30px;border-top:1px solid rgba(26,23,18,.15)}
   .h2{font-family:"Fraunces";font-weight:600;font-size:clamp(30px,5vw,68px);letter-spacing:-.01em;max-width:16ch;line-height:1.02}
   .h2 em{font-style:italic;color:var(--acc)}
 
-  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:64px}
-  .tile{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;cursor:pointer}
-  .tile .img{position:absolute;inset:0;filter:url(#goo);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-  .tile:hover .img{transform:scale(1.06)}
-  .tile .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-end;color:var(--bone);mix-blend-mode:difference;z-index:2}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px;margin-top:64px}
+  .tile{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;cursor:pointer;background:#111}
+  /* hover-effect injects a <canvas>; the two source imgs are hidden by the lib */
+  .tile canvas{display:block;width:100%!important;height:100%!important}
+  .tile .cap{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;display:flex;justify-content:space-between;align-items:flex-end;color:var(--bone);mix-blend-mode:difference;z-index:3;pointer-events:none}
   .tile .cap b{font-family:"Fraunces";font-size:22px;font-weight:600}
   .tile .cap span{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
 
   .foot{padding:12vh 30px 46px;border-top:1px solid rgba(26,23,18,.15)}
-  .foot h2{font-family:"Fraunces";font-weight:900;font-size:clamp(48px,11vw,180px);letter-spacing:-.02em;line-height:.9;filter:url(#goo-soft)}
+  .foot h2{font-family:"Fraunces";font-weight:900;font-size:clamp(48px,11vw,180px);letter-spacing:-.02em;line-height:.9}
   .foot h2 em{font-style:italic;color:var(--acc)}
   .foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;margin-top:50px;font-size:13px;color:var(--mute);letter-spacing:.05em}
 </style>
 </head>
 <body>
-  <!-- liquid displacement filters (pure SVG, no libraries) -->
-  <svg width="0" height="0" style="position:absolute">
-    <filter id="goo">
-      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.02" numOctaves="2" seed="4" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-    <filter id="goo-soft">
-      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.009" numOctaves="2" seed="7" result="n"/>
-      <feDisplacementMap in="SourceGraphic" in2="n" scale="8" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </svg>
-
   <nav class="nav">
     <a class="bk" href="../">← kuku</a>
     <span class="wm">frame</span>
@@ -65,65 +53,57 @@
   </nav>
 
   <header class="hero">
-    <div class="kick">03 / Liquid displacement</div>
+    <div class="kick">03 / Liquid displacement · hover-effect (WebGL)</div>
     <h1>Make it <em>flow</em>.</h1>
-    <p class="sub">Frame is the creative cloud for motion teams. Assets that melt between states, previews that never feel static.</p>
+    <p class="sub">Frame is the creative cloud for motion teams. Hover a frame — it melts into the next, powered by the real hover-effect WebGL library.</p>
   </header>
 
   <section>
     <div class="h2">Everything you drop in <em>moves</em> the way you imagined it.</div>
-    <div class="tiles" id="tiles"></div>
+    <div class="tiles">
+      <div class="tile" data-displacement="img/5.png">
+        <img src="https://picsum.photos/seed/frameA1/600/750" alt=""/>
+        <img src="https://picsum.photos/seed/frameA2/600/750" alt=""/>
+        <div class="cap"><b>Reel</b><span>01</span></div>
+      </div>
+      <div class="tile" data-displacement="img/4.png">
+        <img src="https://picsum.photos/seed/frameB1/600/750" alt=""/>
+        <img src="https://picsum.photos/seed/frameB2/600/750" alt=""/>
+        <div class="cap"><b>Boards</b><span>02</span></div>
+      </div>
+      <div class="tile" data-displacement="img/5.png">
+        <img src="https://picsum.photos/seed/frameC1/600/750" alt=""/>
+        <img src="https://picsum.photos/seed/frameC2/600/750" alt=""/>
+        <div class="cap"><b>Scenes</b><span>03</span></div>
+      </div>
+    </div>
   </section>
 
   <footer class="foot">
     <h2>Pour it <em>in</em>.</h2>
     <div class="row">
       <span>Frame — a kuku landing page</span>
-      <span>Design &amp; build — Reinhart (Кири)</span>
-      <span>Style 03 · SVG displacement</span>
+      <span>Code — robin-dela/hover-effect (MIT) + three.js, real lib</span>
+      <span>Build — Reinhart (Кири) · 03</span>
     </div>
   </footer>
 
+<!-- the real hover-effect WebGL library + its three.js dependency -->
+<script src="https://cdn.jsdelivr.net/npm/three@0.118.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/hover-effect@1.2.0/dist/hover-effect.umd.js"></script>
 <script>
-  // animated liquid wobble: drive feDisplacementMap scale + turbulence over time
-  const dmSoft=document.querySelector('#goo-soft feDisplacementMap');
-  const turbSoft=document.querySelector('#goo-soft feTurbulence');
-  let t=0;
-  (function loop(){
-    t+=0.012;
-    const s=7+Math.sin(t)*4;
-    dmSoft.setAttribute('scale',s.toFixed(2));
-    const f=(0.006+Math.sin(t*0.6)*0.002).toFixed(4);
-    turbSoft.setAttribute('baseFrequency',f+' '+(0.009).toFixed(4));
-    requestAnimationFrame(loop);
-  })();
-
-  // build gradient "image" tiles (self-contained, no external images)
-  const tileData=[
-    {t:"Reel",   k:"01", g:"linear-gradient(135deg,#cf4520,#f0a36b)"},
-    {t:"Boards", k:"02", g:"linear-gradient(135deg,#1a1712,#5c524a)"},
-    {t:"Scenes", k:"03", g:"linear-gradient(135deg,#a8361a,#e9e3d7)"},
-    {t:"Export", k:"04", g:"linear-gradient(135deg,#3a332b,#cf4520)"}
-  ];
-  const wrap=document.getElementById('tiles');
-  tileData.forEach(d=>{
-    const el=document.createElement('a');
-    el.className='tile'; el.href='#';
-    el.innerHTML=`<div class="img" style="background:${d.g}"></div>
-      <div class="cap"><b>${d.t}</b><span>${d.k}</span></div>`;
-    // intensify local displacement on hover
-    const dm=document.querySelector('#goo feDisplacementMap');
-    el.addEventListener('mouseenter',()=>{ el._i=setInterval(()=>{
-      const cur=parseFloat(dm.getAttribute('scale'))||0;
-      dm.setAttribute('scale',Math.min(cur+2,22));
-    },16);});
-    el.addEventListener('mouseleave',()=>{ clearInterval(el._i);
-      const back=setInterval(()=>{
-        const cur=parseFloat(dm.getAttribute('scale'))||0;
-        if(cur<=0.5){dm.setAttribute('scale',0);clearInterval(back);}
-        else dm.setAttribute('scale',cur-2);
-      },16);});
-    wrap.appendChild(el);
+  window.addEventListener('load',()=>{
+    if(!window.hoverEffect){return;}
+    document.querySelectorAll('.tile').forEach(el=>{
+      const imgs=el.querySelectorAll('img');
+      new hoverEffect({
+        parent: el,
+        intensity: 0.3,
+        image1: imgs[0].getAttribute('src'),
+        image2: imgs[1].getAttribute('src'),
+        displacementImage: el.dataset.displacement
+      });
+    });
   });
 </script>
 </body>
