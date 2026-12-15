@@ -503,6 +503,13 @@
   const procTrack=document.getElementById('procTrack');
   const procSec=document.getElementById('process');
   const procNav=[...document.getElementById('procNav').children];
+  /* draw heavy canvases only while the dark hero/about zone is on screen */
+  let heroV=true, aboutV=true, darkVis=true, aboutVis=true;
+  const heroEl=document.getElementById('main'), aboutEl=document.querySelector('.about');
+  if('IntersectionObserver' in window){
+    const vo=new IntersectionObserver(es=>{es.forEach(e=>{if(e.target===heroEl)heroV=e.isIntersecting;if(e.target===aboutEl)aboutV=e.isIntersecting;});darkVis=heroV||aboutV;aboutVis=aboutV;},{threshold:0});
+    vo.observe(heroEl); vo.observe(aboutEl);
+  }
   function onScroll(){
     const sy=scrollY||document.documentElement.scrollTop;
     rulerTicks.style.transform=`translateX(${-(sy*0.35)%(28*5)}px)`;
@@ -520,14 +527,17 @@
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
   function loop(t){
-    barsFrame(t);globeFrame(t);
-    if(sweep)sweep.setAttribute('transform',`rotate(${(t*0.06)%360} 60 60)`);
-    const tt=t*0.004;wbars.forEach((b,i)=>b.style.height=(6+Math.abs(Math.sin(tt+i*0.5))*40)+'px');
+    if(darkVis) barsFrame(t);
+    if(aboutVis){
+      globeFrame(t);
+      if(sweep)sweep.setAttribute('transform',`rotate(${(t*0.06)%360} 60 60)`);
+      const tt=t*0.004;wbars.forEach((b,i)=>b.style.height=(6+Math.abs(Math.sin(tt+i*0.5))*40)+'px');
+    }
     requestAnimationFrame(loop);
   }
   requestAnimationFrame(loop);
 
-  if(window.Lenis){const l=new Lenis({lerp:0.09});l.on('scroll',onScroll);(function r(t){l.raf(t);requestAnimationFrame(r);})();}
+  if(window.Lenis){const l=new Lenis({lerp:0.09});l.on('scroll',onScroll);removeEventListener('scroll',onScroll);(function r(t){l.raf(t);requestAnimationFrame(r);})();}
 </script>
 </body>
 </html>
