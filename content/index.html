@@ -47,8 +47,6 @@
   .stage{position:relative;height:440vh;background:var(--dark)}
   .stage .sticky{position:sticky;top:0;height:100vh;overflow:hidden}
   .stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-
-  /* cream hero panel that slides away right-to-left (desktop) / up (mobile) */
   .cream{position:absolute;left:0;top:0;bottom:0;width:50%;background:var(--bone);z-index:3;
     display:flex;flex-direction:column;justify-content:center;padding:0 clamp(26px,4vw,64px);will-change:width}
   .cream .inner{max-width:560px;will-change:opacity,transform}
@@ -65,58 +63,89 @@
   .scrollcue .ring{width:16px;height:16px;border:1px solid var(--grey);border-radius:50%;position:relative}
   .scrollcue .ring::after{content:"";position:absolute;left:50%;top:3px;width:1px;height:5px;background:var(--grey);transform:translateX(-50%);animation:cue 1.6s ease-in-out infinite}
   @keyframes cue{0%,100%{opacity:.3;transform:translate(-50%,0)}50%{opacity:1;transform:translate(-50%,3px)}}
-
   .core{position:absolute;left:50%;top:50%;width:38vmin;height:38vmin;border-radius:50%;background:var(--bone);
     transform:translate(-50%,-50%) scale(0);transform-origin:center;display:flex;align-items:center;justify-content:center;z-index:4;will-change:transform}
   .core .pin{font-family:var(--mono);font-weight:500;font-size:clamp(16px,2vw,24px);text-transform:lowercase;letter-spacing:-.02em;color:var(--ink)}
   .hint{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(241,238,231,.55);z-index:5;text-align:center;white-space:nowrap}
 
-  /* ---- COST reveal (cream) ---- */
-  .cost{position:relative;background:var(--bone);padding:15vh 48px 12vh;z-index:10;display:grid;grid-template-columns:1.1fr .9fr;gap:6vw;align-items:start}
+  /* ---- COST reveal (cream) + printed invoice ---- */
+  .cost{position:relative;background:var(--bone);padding:15vh 48px 12vh;z-index:10;display:grid;grid-template-columns:1.05fr .95fr;gap:6vw;align-items:start}
   .cost .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:22px}
   .cost h2{font-size:clamp(28px,3.6vw,52px);font-weight:500;letter-spacing:-.025em;max-width:16ch;line-height:1.04}
   .cost .sub{margin-top:14px;color:var(--grey);max-width:40ch;line-height:1.6}
-  .cost .num{font-size:clamp(110px,16vw,240px);font-weight:700;line-height:.8;letter-spacing:-.04em;margin-top:8vh}
+  .cost .num{font-size:clamp(110px,16vw,240px);font-weight:700;line-height:.8;letter-spacing:-.04em;margin-top:8vh;font-variant-numeric:tabular-nums}
   .cost .lab{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);display:flex;align-items:center;gap:10px;margin-top:20px}
   .cost .lab .pill{border:1px solid var(--ink);border-radius:3px;padding:4px 8px;color:var(--ink)}
-  /* estimate ledger (right) */
-  .ledger{border:1px dashed var(--grey);padding:18px 20px;font-family:var(--mono);font-size:12px;letter-spacing:.03em;color:var(--ink);margin-top:2vh}
-  .ledger .cap{display:flex;justify-content:space-between;text-transform:uppercase;color:var(--grey);font-size:11px;letter-spacing:.1em;border-bottom:1px dashed var(--grey);padding-bottom:10px;margin-bottom:12px}
-  .ledger .day{display:flex;justify-content:space-between;text-transform:uppercase;color:var(--grey);font-size:10.5px;letter-spacing:.1em;margin:14px 0 6px}
-  .ledger .row{display:flex;justify-content:space-between;gap:10px;padding:3px 0;color:#3a3936}
-  .ledger .row .t{flex:1;overflow:hidden;white-space:nowrap}
-  .ledger .row .d{flex:none;color:var(--grey)}
 
-  /* ---- DITHER transition canvas ---- */
-  .dither{position:relative;height:0}
-  #ditherC{position:absolute;left:0;right:0;width:100%;display:block}
+  /* printed invoice: ASCII pipe frame + scroll-driven print head */
+  .inv{font-family:var(--mono);font-size:12px;color:#3a3936;line-height:1.95;margin-top:2vh;max-width:460px;user-select:none}
+  .inv .edge{color:var(--grey);white-space:nowrap;overflow:hidden;letter-spacing:.06em;opacity:.8}
+  .inv .l{display:flex;align-items:center;gap:8px;padding:0 2px;transition:opacity .25s,background .18s,color .18s}
+  .inv .l .pp{color:var(--grey);opacity:.65;flex:none}
+  .inv .l .t{white-space:nowrap;flex:none}
+  .inv .l .dots{flex:1;border-bottom:1px dotted var(--grey);opacity:.6;transform:translateY(-3px);margin:0 4px}
+  .inv .l .d{color:var(--grey);flex:none;min-width:34px;text-align:right}
+  .inv .l.cap{color:var(--grey);text-transform:uppercase;letter-spacing:.1em;font-size:11px}
+  .inv .l.cap .t{flex:1}
+  .inv .l.day{color:var(--grey);text-transform:uppercase;letter-spacing:.1em;font-size:10.5px;margin-top:12px}
+  .inv .l.day .t{flex:1}
+  .inv .l.item.pending{opacity:.22}
+  .inv .l.item.on{background:var(--ink);color:var(--bone)}
+  .inv .l.item.on .pp,.inv .l.item.on .t,.inv .l.item.on .d{color:var(--bone)}
+  .inv .l.item.on .dots{border-color:var(--bone);opacity:.9}
+
+  /* ---- animated dither dissolve band ---- */
+  .dband{position:relative;line-height:0;background:transparent}
+  .dband canvas{display:block;width:100%}
 
   /* ---- DARK features ---- */
   .feat{position:relative;background:var(--dark);color:var(--bone);overflow:hidden;z-index:10}
   .feat #fld{position:absolute;inset:0;width:100%;height:100%;opacity:.16;pointer-events:none}
-  .feat .wrap{position:relative;z-index:2;padding:16vh 48px 14vh;max-width:1200px}
+  .feat .wrap{position:relative;z-index:2;padding:13vh 48px 13vh;max-width:1200px}
   .feat h2{font-size:clamp(28px,3.6vw,52px);font-weight:500;letter-spacing:-.025em;max-width:18ch;line-height:1.05}
   .feat .items{margin-top:10vh;display:grid;gap:7vh;max-width:620px}
   .feat .it .n{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--tan);margin-bottom:12px}
   .feat .it h3{font-size:clamp(18px,1.6vw,24px);font-weight:500;letter-spacing:-.01em;margin-bottom:10px}
   .feat .it p{color:rgba(241,238,231,.62);line-height:1.6;max-width:48ch;font-size:15px}
 
-  /* ---- closing CTA + footer ---- */
-  .band{padding:16vh 48px;border-top:1px solid var(--line);background:var(--bone)}
-  .band h2{font-size:clamp(26px,3.4vw,48px);font-weight:500;letter-spacing:-.02em;max-width:17ch;line-height:1.06}
-  .band h2 em{font-style:normal;color:var(--tan)}
-  .band .btns{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
-  footer{border-top:1px solid var(--line);padding:40px 48px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--grey);background:var(--bone)}
-  footer a{color:var(--ink)}
+  /* ---- closing reverse spiral CTA ---- */
+  .closing{position:relative;height:100vh;background:var(--dark);overflow:hidden}
+  .closing canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .ctabox{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(70vmin,460px);aspect-ratio:1;border-radius:50%;background:var(--bone);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8%;z-index:3;box-shadow:0 0 80px rgba(0,0,0,.5)}
+  .ctabox h2{font-size:clamp(26px,3vw,40px);font-weight:500;letter-spacing:-.025em;line-height:1.05;max-width:12ch}
+  .ctabox .btns{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap;justify-content:center}
+
+  /* ---- footer (emerges from dither) ---- */
+  footer{position:relative;background:var(--bone);color:var(--ink)}
+  .ft-wrap{padding:9vh 48px 3vh;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:5vw;align-items:start}
+  .ft-brand{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  .ft-brand .waffle{width:28px;height:28px}
+  .ft-brand b{font-weight:600;font-size:20px;letter-spacing:-.02em}
+  .ft-news p{color:var(--grey);line-height:1.6;max-width:34ch;font-size:14px}
+  .ft-form{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  .ft-form input{font-family:var(--mono);font-size:12px;padding:12px 14px;border:1px solid var(--line);border-radius:3px;background:#fff;color:var(--ink);min-width:180px;flex:1}
+  .ft-form input::placeholder{color:#a9a69f}
+  .ft-form button{font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.05em;padding:12px 18px;border-radius:3px;border:1px solid var(--ink);background:var(--ink);color:var(--bone);cursor:pointer}
+  .ft-col h4{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey);margin-bottom:16px}
+  .ft-col a{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin-bottom:10px;color:var(--ink)}
+  .ft-col a:hover{color:var(--tan)}
+  .ft-bar{border-top:1px solid var(--line);margin:0 48px;padding:22px 0;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey)}
+  .ft-bar a{color:var(--ink)}
 
   @media(max-width:860px){
     .cost{grid-template-columns:1fr;gap:6vh;padding:14vh 24px 10vh}
-    .feat .wrap,.band,footer{padding-left:24px;padding-right:24px}
+    .feat .wrap{padding-left:24px;padding-right:24px}
+    .ft-wrap{grid-template-columns:1fr;gap:5vh;padding:8vh 24px 3vh}
+    .ft-bar{margin:0 24px}
     .bar nav a:nth-child(n+4){display:none}
   }
   @media(max-width:760px){
     .stage{height:360vh}
     .cream{width:100%;bottom:auto;height:66vh;padding-top:96px;justify-content:flex-start}
+    .inv{font-size:10px;max-width:100%;line-height:1.85}
+    .inv .l{gap:5px}
+    .inv .l .d{min-width:24px}
+    .inv .l .dots{margin:0 3px}
   }
   @media(prefers-reduced-motion:reduce){
     .ticker b{animation:none}
@@ -165,40 +194,42 @@
     </div>
   </section>
 
-  <!-- COST -->
-  <section class="cost">
+  <!-- COST + printed invoice -->
+  <section class="cost" id="cost">
     <div>
       <div class="eyebrow reveal">The part nobody quotes for</div>
       <h2 class="reveal">The page builder alone costs you days. Every single time.</h2>
       <p class="sub reveal">This is the work everybody rebuilds and nobody estimates. Days gone before the real work even starts.</p>
-      <div class="num reveal" id="countNum">~00</div>
+      <div class="num" id="countNum">~00</div>
       <div class="lab reveal">Hours lost per project <span class="pill">5 full days</span></div>
     </div>
-    <div class="ledger reveal">
-      <div class="cap"><span>Estimate</span><span>Never quoted</span></div>
-      <div class="day"><span>Day 01</span><span>~8 hrs</span></div>
-      <div class="row"><span class="t">Page builder schema + preview</span><span class="d">~5</span></div>
-      <div class="row"><span class="t">Stale content after publish</span><span class="d">~3</span></div>
-      <div class="day"><span>Day 02</span><span>~8 hrs</span></div>
-      <div class="row"><span class="t">Draft mode + live preview</span><span class="d">~4</span></div>
-      <div class="row"><span class="t">Editors can actually use</span><span class="d">~3</span></div>
-      <div class="row"><span class="t">Contact form + spam guard</span><span class="d">~1</span></div>
-      <div class="day"><span>Day 03</span><span>~8 hrs</span></div>
-      <div class="row"><span class="t">SEO, OG images, sitemaps</span><span class="d">~2</span></div>
-      <div class="row"><span class="t">The same 12 components, again</span><span class="d">~2</span></div>
-      <div class="row"><span class="t">Redirects, analytics, mux</span><span class="d">~2</span></div>
-      <div class="row"><span class="t">Biome, prettier, git hooks</span><span class="d">~2</span></div>
-      <div class="day"><span>Day 04 — 05</span><span>~16 hrs</span></div>
-      <div class="row"><span class="t">Locale routing + hreflang</span><span class="d">~4</span></div>
-      <div class="row"><span class="t">Translating every page by hand</span><span class="d">~5</span></div>
-      <div class="row"><span class="t">Per-language SEO + sitemap</span><span class="d">~3</span></div>
-      <div class="day"><span>Every prompt</span><span>∞</span></div>
-      <div class="row"><span class="t">Agent redesigns the architecture</span><span class="d">∞</span></div>
+    <div class="inv" id="inv">
+      <div class="edge" data-edge="top"></div>
+      <div class="l cap"><span class="pp">│</span><span class="t">Estimate</span><span class="d">Never quoted</span><span class="pp">│</span></div>
+      <div class="l day"><span class="pp">│</span><span class="t">Day 01</span><span class="d">~8 hrs</span><span class="pp">│</span></div>
+      <div class="l item"><span class="pp">│</span><span class="t">Page builder schema + preview</span><span class="dots"></span><span class="d">~5</span><span class="pp">│</span></div>
+      <div class="l item"><span class="pp">│</span><span class="t">Stale content after publish</span><span class="dots"></span><span class="d">~3</span><span class="pp">│</span></div>
+      <div class="l day"><span class="pp">│</span><span class="t">Day 02</span><span class="d">~8 hrs</span><span class="pp">│</span></div>
+      <div class="l item"><span class="pp">│</span><span class="t">Draft mode + live preview</span><span class="dots"></span><span class="d">~4</span><span class="pp">│</span></div>
+      <div class="l item"><span class="pp">│</span><span class="t">Editors can actually use</span><span class="dots"></span><span class="d">~3</span><span class="pp">│</span></div>
+      <div class="l item"><span class="pp">│</span><span class="t">Contact form + spam guard</span><span class="dots"></span><span class="d">~1</span><span class="pp">│</span></div>
+      <div class="l day"><span class="pp">│</span><span class="t">Day 03</span><span class="d">~8 hrs</span><span class="pp">│</span></div>
+      <div class="l item"><span class="pp">│</span><span class="t">SEO, OG images, sitemaps</span><span class="dots"></span><span class="d">~2</span><span class="pp">│</span></div>
+      <div class="l item"><span class="pp">│</span><span class="t">The same 12 components, again</span><span class="dots"></span><span class="d">~2</span><span class="pp">│</span></div>
+      <div class="l item"><span class="pp">│</span><span class="t">Redirects, analytics, mux</span><span class="dots"></span><span class="d">~2</span><span class="pp">│</span></div>
+      <div class="l item"><span class="pp">│</span><span class="t">Biome, prettier, git hooks</span><span class="dots"></span><span class="d">~2</span><span class="pp">│</span></div>
+      <div class="l day"><span class="pp">│</span><span class="t">Day 04 — 05</span><span class="d">~16 hrs</span><span class="pp">│</span></div>
+      <div class="l item"><span class="pp">│</span><span class="t">Locale routing + hreflang</span><span class="dots"></span><span class="d">~4</span><span class="pp">│</span></div>
+      <div class="l item"><span class="pp">│</span><span class="t">Translating every page by hand</span><span class="dots"></span><span class="d">~5</span><span class="pp">│</span></div>
+      <div class="l item"><span class="pp">│</span><span class="t">Per-language SEO + sitemap</span><span class="dots"></span><span class="d">~3</span><span class="pp">│</span></div>
+      <div class="l day"><span class="pp">│</span><span class="t">Every prompt</span><span class="d">∞</span><span class="pp">│</span></div>
+      <div class="l item"><span class="pp">│</span><span class="t">Agent redesigns the architecture</span><span class="dots"></span><span class="d">∞</span><span class="pp">│</span></div>
+      <div class="edge" data-edge="bot"></div>
     </div>
   </section>
 
-  <!-- DITHER dissolve -->
-  <div class="dither"><canvas id="ditherC"></canvas></div>
+  <!-- dither dissolve: cream -> dark -->
+  <div class="dband"><canvas id="d1" data-top="#f1eee7" data-bot="#141312"></canvas></div>
 
   <!-- DARK FEATURES -->
   <section class="feat">
@@ -213,19 +244,48 @@
     </div>
   </section>
 
-  <!-- CLOSING -->
-  <section class="band">
-    <h2 class="reveal">Six years of decisions, <em>committed once</em> — so your agents don't rebuild them.</h2>
-    <div class="btns">
-      <a class="btn dark" href="#"><span class="dot"></span> Get access</a>
-      <a class="btn" href="#">Read the repo</a>
+  <!-- CLOSING reverse spiral CTA -->
+  <section class="closing">
+    <canvas id="spiral2"></canvas>
+    <div class="ctabox">
+      <h2>The next 5 days are yours.</h2>
+      <div class="btns">
+        <a class="btn dark" href="#"><span class="dot"></span> Get access</a>
+        <a class="btn" href="#">The repo</a>
+      </div>
     </div>
   </section>
 
+  <!-- dither dissolve: dark -> cream (into footer) -->
+  <div class="dband"><canvas id="d2" data-top="#141312" data-bot="#f1eee7"></canvas></div>
+
+  <!-- FOOTER -->
   <footer>
-    <span><a href="../">← kuku</a> · kuku kit</span>
-    <span>Clone of contentarchitecture.dev · faithful rebuild</span>
-    <span>Design &amp; build — Reinhart (Кири) · 07</span>
+    <div class="ft-wrap">
+      <div class="ft-news">
+        <div class="ft-brand"><span class="waffle"></span><b>kuku</b></div>
+        <p>One short email when the kit updates or a launch discount goes live. Nothing else.</p>
+        <form class="ft-form" onsubmit="return false">
+          <input type="email" placeholder="your@email.com" aria-label="Email"/>
+          <button type="submit">Stay updated</button>
+        </form>
+      </div>
+      <div class="ft-col">
+        <h4>Resources</h4>
+        <a href="#">Blog</a>
+        <a href="#">Roadmap</a>
+        <a href="../">All kuku pages</a>
+      </div>
+      <div class="ft-col">
+        <h4>Legal</h4>
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms of service</a>
+      </div>
+    </div>
+    <div class="ft-bar">
+      <span>© 2026 kuku · kuku kit</span>
+      <span>Clone of contentarchitecture.dev · design &amp; build — <a href="../">Reinhart (Кири)</a> · 07</span>
+    </div>
   </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.14/dist/lenis.min.js"></script>
@@ -275,6 +335,7 @@
     return {draw:draw};
   }
   var spiral=tunnel(document.getElementById('spiral'),'THE CONTENT ARCHITECTURE');
+  var spiral2=tunnel(document.getElementById('spiral2'),'THE CONTENT ARCHITECTURE');
 
   var stageEl=document.getElementById('stage'),
       cream=document.getElementById('cream'),
@@ -287,63 +348,80 @@
   function measure(){
     var rect=stageEl.getBoundingClientRect(), total=rect.height-window.innerHeight;
     P=Math.max(0,Math.min(1,total>0?(-rect.top)/total:0));
+    updateInvoice();
   }
   window.addEventListener('scroll',measure,{passive:true});
   window.addEventListener('resize',measure);
-  measure();
 
-  var A=0.26;          // slide phase end
-  var DIVE0=0.26, DIVE1=0.70, WIPE0=0.62;
-  var idle=0;
+  var A=0.26, DIVE0=0.26, DIVE1=0.70, WIPE0=0.62, idle=0;
   function frame(ts){
     idle += reduce?0:0.6;
-    var a=Math.min(1,P/A);                       // slide progress 0..1
+    var a=Math.min(1,P/A);
     var dive=Math.max(0,Math.min(1,(P-DIVE0)/(DIVE1-DIVE0)));
     var zoom=a*1.6 + dive*11 + idle*0.004;
-    var cxf = mobile ? 0.5 : (0.75 - 0.25*a);    // centre shifts 75%->50% on desktop
+    var cxf = mobile ? 0.5 : (0.75 - 0.25*a);
     spiral.draw(zoom, ts||0, cxf);
+    // closing spiral: gentle idle, zoom INWARD so it feels like arriving
+    spiral2.draw(2.4 + idle*0.003, (ts||0), 0.5);
 
-    // hero panel slide-away
     if(mobile){
       cream.style.width='';
       cream.style.transform='translateY('+(-a*105)+'%)';
       cream.style.opacity=(1-Math.min(1,a*1.25)).toFixed(2);
     } else {
-      cream.style.transform='';
-      cream.style.opacity='';
+      cream.style.transform=''; cream.style.opacity='';
       cream.style.width=(50*(1-a)).toFixed(2)+'%';
       creamInner.style.opacity=(1-Math.min(1,Math.max(0,(a-0.15)/0.6))).toFixed(2);
       creamInner.style.transform='translateX('+(-a*40)+'px)';
     }
-
-    // wipe circle
     var cp=Math.max(0,(P-WIPE0)/(1-WIPE0));
     core.style.transform='translate(-50%,-50%) scale('+(cp*cp*8).toFixed(3)+')';
     pin.style.opacity=(1-Math.min(1,cp*2.4)).toFixed(2);
     hint.style.opacity=(1-Math.min(1,P*2.4)).toFixed(2);
-
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+
+  /* ---------- printed invoice: scroll-driven count + print head ---------- */
+  var costEl=document.getElementById('cost'),
+      numEl=document.getElementById('countNum'),
+      items=[].slice.call(document.querySelectorAll('#inv .l.item')),
+      edges=[].slice.call(document.querySelectorAll('#inv .edge'));
+  function fillEdges(){
+    var ex=document.querySelector('#inv .cap'); if(!ex) return;
+    var w=ex.getBoundingClientRect().width||440;
+    var n=Math.max(8,Math.floor(w/7.2));
+    var mid='+'+Array(n-1).join('·')+'+';
+    edges.forEach(function(e){ e.textContent=mid; });
+  }
+  function updateInvoice(){
+    if(!costEl) return;
+    var r=costEl.getBoundingClientRect(), vh=window.innerHeight;
+    // progress: 0 as the section enters from bottom, 1 once it has scrolled up through
+    var cp=Math.max(0,Math.min(1,(vh*0.85 - r.top)/(r.height*0.62)));
+    numEl.textContent='~'+String(Math.round(cp*40)).padStart(2,'0');
+    var head=cp*(items.length+1);          // print head position
+    items.forEach(function(el,i){
+      var on = (i < head && i >= head-1.15);
+      el.classList.toggle('on', on && cp<0.999);
+      el.classList.toggle('pending', i >= head);
+    });
+  }
 
   /* ---------- faint ASCII field (dark features bg) ---------- */
   (function(){
     var c=document.getElementById('fld'); if(!c) return;
     var ctx=c.getContext('2d'), W,H,cols,rows,cell=16,grid=[];
     var CH='THECONTENTARCHITECTURE0123456789/.•';
-    function size(){
-      var r=c.getBoundingClientRect(); W=r.width; H=r.height;
-      c.width=W; c.height=H; cols=Math.ceil(W/cell); rows=Math.ceil(H/cell);
-      grid=Array.from({length:cols*rows},function(){return CH[Math.floor(Math.random()*CH.length)];});
-    }
+    function size(){ var r=c.getBoundingClientRect(); W=r.width;H=r.height;c.width=W;c.height=H;
+      cols=Math.ceil(W/cell); rows=Math.ceil(H/cell);
+      grid=Array.from({length:cols*rows},function(){return CH[Math.floor(Math.random()*CH.length)];}); }
     size(); window.addEventListener('resize',size);
     var last=0;
     function loop(t){
-      if(t-last>120){
-        last=t;
+      if(t-last>120){ last=t;
         for(var n=0;n<40;n++){ grid[Math.floor(Math.random()*grid.length)]=CH[Math.floor(Math.random()*CH.length)]; }
-        ctx.clearRect(0,0,W,H); ctx.fillStyle='#e8e4dc';
-        ctx.font='12px "Geist Mono", monospace'; ctx.textBaseline='top';
+        ctx.clearRect(0,0,W,H); ctx.fillStyle='#e8e4dc'; ctx.font='12px "Geist Mono", monospace'; ctx.textBaseline='top';
         for(var y=0;y<rows;y++) for(var x=0;x<cols;x++){ ctx.fillText(grid[y*cols+x], x*cell, y*cell); }
       }
       requestAnimationFrame(loop);
@@ -351,41 +429,40 @@
     if(!reduce) requestAnimationFrame(loop); else size();
   })();
 
-  /* ---------- dither dissolve between cost (cream) and features (dark) ---------- */
-  (function(){
-    var c=document.getElementById('ditherC'); if(!c) return;
-    var ctx=c.getContext('2d'), H=160, W;
-    function size(){ W=c.parentElement.getBoundingClientRect().width; c.width=W; c.height=H; c.style.height=H+'px'; c.parentElement.style.height=H+'px'; draw(); }
-    function draw(){
-      ctx.clearRect(0,0,W,H);
-      // Bayer-ish dithered gradient: cream(top) -> dark(bottom)
-      var cols=Math.ceil(W/5), rows=Math.ceil(H/5);
-      for(var y=0;y<rows;y++){
-        var p=y/rows; // 0 top .. 1 bottom
-        for(var x=0;x<cols;x++){
-          var jitter=((x*7+y*13)%11)/11*0.25;
-          var dark = p + jitter > 0.5 + (((x+y)%2)*0.12);
-          ctx.fillStyle = dark ? '#141312' : '#f1eee7';
-          ctx.fillRect(x*5,y*5,5,5);
+  /* ---------- animated dither dissolve bands ---------- */
+  function ditherBand(canvas){
+    var ctx=canvas.getContext('2d'), W,H=170, px=6, cols, rows;
+    var top=canvas.getAttribute('data-top')||'#f1eee7', bot=canvas.getAttribute('data-bot')||'#141312';
+    function size(){ W=canvas.parentElement.getBoundingClientRect().width||window.innerWidth;
+      canvas.width=W; canvas.height=H; canvas.style.height=H+'px';
+      cols=Math.ceil(W/px); rows=Math.ceil(H/px); }
+    size(); window.addEventListener('resize',size);
+    var last=0;
+    function loop(t){
+      if(t-last>90){ last=t;
+        for(var y=0;y<rows;y++){
+          var p=y/rows;
+          for(var x=0;x<cols;x++){
+            var jitter=Math.random()*0.5;
+            var isBot = (p + jitter) > 0.75;
+            ctx.fillStyle = isBot ? bot : top;
+            ctx.fillRect(x*px, y*px, px, px);
+          }
         }
       }
+      requestAnimationFrame(loop);
     }
-    size(); window.addEventListener('resize',size);
-  })();
-
-  /* ---------- count-up ---------- */
-  var numEl=document.getElementById('countNum'), counted=false;
-  function runCount(){
-    if(counted) return; counted=true;
-    var target=40, dur=1500, t0=null;
-    function step(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/dur), v=Math.round((1-Math.pow(1-p,3))*target);
-      numEl.textContent='~'+String(v).padStart(2,'0'); if(p<1) requestAnimationFrame(step); }
-    requestAnimationFrame(step);
+    if(reduce){ // static dithered gradient
+      size();
+      for(var y=0;y<rows;y++){var p=y/rows;for(var x=0;x<cols;x++){var j=((x*7+y*13)%11)/11*0.4;ctx.fillStyle=(p+j>0.65)?bot:top;ctx.fillRect(x*px,y*px,px,px);}}
+    } else requestAnimationFrame(loop);
   }
+  ditherBand(document.getElementById('d1'));
+  ditherBand(document.getElementById('d2'));
 
   /* ---------- reveal ---------- */
   var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); if(e.target.id==='countNum') runCount(); io.unobserve(e.target); } });
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   },{threshold:.25});
   document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 
@@ -396,6 +473,8 @@
     function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
     requestAnimationFrame(raf);
   }
+  window.addEventListener('load', function(){ fillEdges(); measure(); });
+  fillEdges(); measure();
 })();
 </script>
 </body>
