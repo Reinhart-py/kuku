@@ -299,7 +299,7 @@
   function tunnel(canvas, phrase){
     var ctx=canvas.getContext('2d'), W,H,dpr;
     function size(){
-      dpr=Math.min(window.devicePixelRatio||1,2);
+      dpr=1; /* background texture — 1x keeps the glyph raster cheap for smooth scroll */
       var r=canvas.getBoundingClientRect();
       W=Math.max(1,r.width); H=Math.max(1,r.height);
       canvas.width=W*dpr; canvas.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
@@ -313,7 +313,7 @@
       for(var k=0;k<stars.length;k++){var s=stars[k];ctx.globalAlpha=s.o;ctx.fillRect(s.x*W,s.y*H,s.s,s.s);}
       ctx.globalAlpha=1; ctx.textBaseline='middle'; ctx.textAlign='center';
       var cx=W*cxf, cy=H/2;
-      var maxR=Math.hypot(W,H)/1.5, gap=Math.max(50,maxR/9), span=maxR+gap;
+      var maxR=Math.hypot(W,H)/1.5, gap=Math.max(62,maxR/7), span=maxR+gap;
       var phase=(zoom*gap)%gap, rings=Math.ceil(span/gap)+1;
       for(var i=rings;i>=0;i--){
         var r=i*gap+phase; if(r<14||r>span) continue;
@@ -323,7 +323,7 @@
         var op=Math.max(0,Math.min(tIn,tOut))*0.9; if(op<=0.01) continue;
         ctx.fillStyle='rgba(232,228,220,'+op.toFixed(3)+')';
         var dir=(i%2===0)?1:-1, spin=rot*0.00016*dir*(1+i*0.03);
-        var circ=2*Math.PI*r, charW=fs*0.62, count=Math.max(10,Math.floor(circ/charW));
+        var circ=2*Math.PI*r, charW=fs*0.62, count=Math.min(128,Math.max(10,Math.floor(circ/charW)));
         var str=(phrase+' • '), full=str.repeat(Math.ceil(count/str.length)+1);
         for(var j=0;j<count;j++){
           var ch=full.charAt(j%full.length)||' ';
@@ -425,9 +425,10 @@
       cols=Math.ceil(W/cell); rows=Math.ceil(H/cell);
       grid=Array.from({length:cols*rows},function(){return CH[Math.floor(Math.random()*CH.length)];}); }
     size(); window.addEventListener('resize',size);
-    var last=0;
+    var last=0, vis=true;
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;});},{rootMargin:'120px'}).observe(c);
     function loop(t){
-      if(t-last>120){ last=t;
+      if(vis && t-last>120){ last=t;
         for(var n=0;n<40;n++){ grid[Math.floor(Math.random()*grid.length)]=CH[Math.floor(Math.random()*CH.length)]; }
         ctx.clearRect(0,0,W,H); ctx.fillStyle='#e8e4dc'; ctx.font='12px "Geist Mono", monospace'; ctx.textBaseline='top';
         for(var y=0;y<rows;y++) for(var x=0;x<cols;x++){ ctx.fillText(grid[y*cols+x], x*cell, y*cell); }
@@ -445,9 +446,10 @@
       canvas.width=W; canvas.height=H; canvas.style.height=H+'px';
       cols=Math.ceil(W/px); rows=Math.ceil(H/px); }
     size(); window.addEventListener('resize',size);
-    var last=0;
+    var last=0, vis=true;
+    if('IntersectionObserver' in window) new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;});},{rootMargin:'120px'}).observe(canvas);
     function loop(t){
-      if(t-last>90){ last=t;
+      if(vis && t-last>90){ last=t;
         for(var y=0;y<rows;y++){
           var p=y/rows;
           for(var x=0;x<cols;x++){
