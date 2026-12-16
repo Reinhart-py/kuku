@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Marquee — kuku / 27 scroll ticker</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0c0c0c;--paper:#f0eee7;--acc:#ff5b2e;--mute:#86847c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--paper);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px;mix-blend-mode:difference;color:#fff}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .cta{border:1px solid currentColor;padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .hero{min-height:70vh;display:flex;flex-direction:column;justify-content:center;padding:16vh 30px 6vh}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+  h1{font-family:"Space Grotesk";font-weight:700;line-height:.9;letter-spacing:-.03em;font-size:clamp(46px,9vw,120px)}
+  h1 em{font-style:normal;color:#8d8a84}
+  .lede{max-width:46ch;margin-top:18px;font-size:16px;color:#cbc9c2;line-height:1.5}
+
+  .rows{padding:4vh 0 2vh;border-top:1px solid rgba(240,238,231,.12);border-bottom:1px solid rgba(240,238,231,.12)}
+  .mq{overflow:hidden;white-space:nowrap;padding:10px 0}
+  .mqin{display:inline-block;white-space:nowrap;will-change:transform}
+  .mqin span{font-family:"Space Grotesk";font-weight:700;font-size:clamp(34px,6vw,86px);letter-spacing:-.02em;padding:0 .35em}
+  .mq.ghost .mqin span{color:transparent;-webkit-text-stroke:1px rgba(240,238,231,.45)}
+  .mq .star{color:var(--acc)}
+  .tip{text-align:center;color:var(--mute);font-size:13px;padding:5vh 30px;letter-spacing:.05em}
+  .spacer{height:120vh}
+
+  .foot{padding:8vh 30px 46px;border-top:1px solid rgba(240,238,231,.12)}
+  .foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">marquee</span>
+    <a class="cta" href="#">Scroll</a>
+  </nav>
+
+  <section class="hero">
+    <div class="kick">27 / Scroll ticker · logos &amp; announcements</div>
+    <h1>It never<br><em>stops</em> moving.</h1>
+    <p class="lede">A seamless marquee that drifts on its own — then reads your scroll. Scroll down and it surges; scroll up and it runs backward.</p>
+  </section>
+
+  <div class="rows">
+    <div class="mq"><div class="mqin" data-speed="1.1"><span>ship fast</span><span class="star">✳</span><span>stay sharp</span><span class="star">✳</span><span>build in public</span><span class="star">✳</span><span>ship fast</span><span class="star">✳</span><span>stay sharp</span><span class="star">✳</span><span>build in public</span><span class="star">✳</span></div></div>
+    <div class="mq ghost"><div class="mqin" data-speed="-1.4"><span>kuku studio</span><span class="star">✳</span><span>motion &amp; systems</span><span class="star">✳</span><span>since 2026</span><span class="star">✳</span><span>kuku studio</span><span class="star">✳</span><span>motion &amp; systems</span><span class="star">✳</span><span>since 2026</span><span class="star">✳</span></div></div>
+    <div class="mq"><div class="mqin" data-speed="0.8"><span>design</span><span class="star">✳</span><span>build</span><span class="star">✳</span><span>deploy</span><span class="star">✳</span><span>repeat</span><span class="star">✳</span><span>design</span><span class="star">✳</span><span>build</span><span class="star">✳</span><span>deploy</span><span class="star">✳</span><span>repeat</span><span class="star">✳</span></div></div>
+  </div>
+
+  <div class="tip">↑ ↓ scroll to drive the speed &amp; direction</div>
+  <div class="spacer"></div>
+
+  <footer class="foot">
+    <div class="row">
+      <span>Marquee — a kuku landing page</span>
+      <span>Code — seamless transform loop, scroll-velocity driven</span>
+      <span>Build — Reinhart (Кири) · 27</span>
+    </div>
+  </footer>
+
+<script>
+  (function(){
+    var rows=[].map.call(document.querySelectorAll('.mqin'),function(el){
+      return {el:el, x:0, base:parseFloat(el.dataset.speed)||1, w:el.scrollWidth/2};
+    });
+    var vel=0, lastY=scrollY, vis=true;
+    var mqRoot=document.querySelector('.rows');
+    if('IntersectionObserver' in window) new IntersectionObserver(function(e){vis=e[0].isIntersecting;},{}).observe(mqRoot);
+    addEventListener('scroll',function(){ var y=scrollY; vel=(y-lastY); lastY=y; },{passive:true});
+    function frame(){
+      requestAnimationFrame(frame);
+      vel*=0.9;
+      if(!vis) return;
+      var boost=1+Math.min(Math.abs(vel)*0.18,10);
+      var dir=vel<-0.5?-1:1;
+      for(var i=0;i<rows.length;i++){
+        var r=rows[i];
+        r.x -= r.base*boost*dir*0.7;
+        if(r.w){ if(r.x<=-r.w) r.x+=r.w; if(r.x>0) r.x-=r.w; }
+        r.el.style.transform='translateX('+r.x+'px)';
+      }
+    }
+    frame();
+  })();
+</script>
+  <script src="/contact.js" defer></script>
+</body>
+</html>

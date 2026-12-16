@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Magnetic — kuku / 28 magnetic cursor</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0c0c0c;--paper:#f0eee7;--acc:#ff5b2e;--mute:#86847c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .cursor{position:fixed;top:0;left:0;width:34px;height:34px;border:1.5px solid var(--ink);border-radius:50%;pointer-events:none;z-index:60;transform:translate(-50%,-50%);transition:width .2s,height .2s,background .2s,border-color .2s;mix-blend-mode:difference}
+  .cursor.lock{width:64px;height:64px;background:var(--ink)}
+  @media(pointer:coarse){.cursor{display:none}}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .nav .mlinks{display:flex;gap:8px}
+  .nav .mlinks a{padding:8px 14px;border-radius:999px;font-size:13px}
+  section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:16vh 30px 10vh}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:22px}
+  h1{font-family:"Space Grotesk";font-weight:700;line-height:.9;letter-spacing:-.03em;font-size:clamp(50px,11vw,150px)}
+  h1 em{font-style:normal;color:#8d8a84}
+  .lede{max-width:44ch;margin-top:20px;font-size:16px;color:#4a463f;line-height:1.5}
+  .magBtn{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-top:44px;background:var(--ink);color:var(--paper);border:none;border-radius:999px;padding:24px 54px;font-family:"Space Grotesk";font-weight:700;font-size:20px;cursor:pointer;will-change:transform}
+  .magBtn .lbl{display:inline-block;will-change:transform}
+  .row{display:flex;gap:16px;margin-top:40px;flex-wrap:wrap;justify-content:center}
+  .chip{display:inline-block;border:1px solid rgba(17,17,17,.22);border-radius:999px;padding:14px 26px;font-size:15px;will-change:transform}
+  .hint{margin-top:40px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+  .foot{padding:12vh 30px 46px;border-top:1px solid rgba(17,17,17,.14)}
+  .foot .r{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <nav class="nav">
+    <a class="bk mag" href="../" data-mag="18">← kuku</a>
+    <span class="wm">magnetic</span>
+    <div class="mlinks"><a class="mag" href="#" data-mag="20">Work</a><a class="mag" href="#" data-mag="20">About</a></div>
+  </nav>
+
+  <section>
+    <div class="kick">28 / Magnetic cursor · playful CTAs</div>
+    <h1>Pull me<br><em>closer.</em></h1>
+    <p class="lede">Interactive elements lean toward the cursor and snap back when it leaves. A little gravity makes a button feel worth pressing.</p>
+    <button class="magBtn mag" data-mag="40" data-lock="1"><span class="lbl">Get in touch</span></button>
+    <div class="row">
+      <span class="chip mag" data-mag="26">Studios</span>
+      <span class="chip mag" data-mag="26">Products</span>
+      <span class="chip mag" data-mag="26">Play</span>
+    </div>
+    <div class="hint">move your cursor near anything</div>
+  </section>
+
+  <footer class="foot">
+    <div class="r">
+      <span>Magnetic — a kuku landing page</span>
+      <span>Code — pointer-distance lerp, element + label offset</span>
+      <span>Build — Reinhart (Кири) · 28</span>
+    </div>
+  </footer>
+
+<script>
+  (function(){
+    var cursor=document.getElementById('cursor'), cx=innerWidth/2, cy=innerHeight/2, tx=cx, ty=cy;
+    addEventListener('pointermove',function(e){ tx=e.clientX; ty=e.clientY; });
+    var mags=[].map.call(document.querySelectorAll('.mag'),function(el){
+      return {el:el, lbl:el.querySelector('.lbl'), pull:parseFloat(el.dataset.mag)||22, lock:el.dataset.lock==='1', x:0,y:0, tx:0,ty:0};
+    });
+    function frame(){
+      requestAnimationFrame(frame);
+      cx+=(tx-cx)*0.2; cy+=(ty-cy)*0.2;
+      cursor.style.transform='translate('+(cx-17)+'px,'+(cy-17)+'px)';
+      var locked=false;
+      for(var i=0;i<mags.length;i++){
+        var m=mags[i], r=m.el.getBoundingClientRect();
+        var ex=r.left+r.width/2, ey=r.top+r.height/2;
+        var dx=tx-ex, dy=ty-ey, dist=Math.hypot(dx,dy);
+        var reach=Math.max(r.width,r.height)*0.9+80;
+        if(dist<reach){
+          var f=(1-dist/reach);
+          m.tx=dx*0.4*f*(m.pull/22); m.ty=dy*0.4*f*(m.pull/22);
+          if(m.lock && dist<reach*0.7) locked=true;
+        } else { m.tx=0; m.ty=0; }
+        m.x+=(m.tx-m.x)*0.15; m.y+=(m.ty-m.y)*0.15;
+        m.el.style.transform='translate('+m.x+'px,'+m.y+'px)';
+        if(m.lbl) m.lbl.style.transform='translate('+(m.x*0.4)+'px,'+(m.y*0.4)+'px)';
+      }
+      cursor.classList.toggle('lock',locked);
+    }
+    frame();
+  })();
+</script>
+  <script src="/contact.js" defer></script>
+</body>
+</html>

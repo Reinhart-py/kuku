@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tilt — kuku / 30 3D tilt</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0c0c0c;--paper:#f0eee7;--acc:#ff5b2e;--mute:#86847c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px;mix-blend-mode:difference;color:#fff}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .cta{border:1px solid currentColor;padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:16vh 30px 10vh}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:18px}
+  h1{font-family:"Space Grotesk";font-weight:700;line-height:.9;letter-spacing:-.03em;font-size:clamp(46px,8vw,118px)}
+  h1 em{font-style:normal;color:#8d8a84}
+  .lede{max-width:46ch;margin-top:18px;font-size:16px;color:#4a463f;line-height:1.5}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:7vh;perspective:1200px}
+  .tcard{position:relative;border-radius:16px;overflow:hidden;background:var(--ink);color:var(--paper);transform-style:preserve-3d;box-shadow:0 20px 50px rgba(0,0,0,.18);cursor:pointer;min-height:340px}
+  .tcard img{width:100%;height:220px;object-fit:cover;display:block;transform:translateZ(0)}
+  .tcard .body{padding:18px 18px 22px;transform:translateZ(40px)}
+  .tcard h3{font-family:"Space Grotesk";font-weight:700;font-size:22px}
+  .tcard p{font-size:13px;color:#b8b6ae;margin-top:4px}
+  .tcard .px{position:absolute;top:14px;right:14px;background:var(--acc);color:#fff;font-size:12px;font-weight:600;border-radius:999px;padding:5px 12px;transform:translateZ(60px)}
+  .hint{margin-top:5vh;font-size:13px;color:var(--mute);letter-spacing:.05em}
+  .foot{padding:10vh 30px 46px;border-top:1px solid rgba(17,17,17,.14)}
+  .foot .r{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">tilt</span>
+    <a class="cta" href="#">Hover</a>
+  </nav>
+
+  <section>
+    <div class="kick">30 / 3D tilt · product cards</div>
+    <h1>Lift off the<br><em>flat</em> page.</h1>
+    <p class="lede">Cards that follow the cursor in three dimensions, with a glare that rakes across the surface. Depth on hover makes a product feel physical.</p>
+    <div class="grid" id="grid">
+      <div class="tcard"><span class="px">New</span><img src="https://picsum.photos/seed/tiltA/600/440" alt=""/><div class="body"><h3>Field Kit</h3><p>Tools for the first week.</p></div></div>
+      <div class="tcard"><span class="px">£48</span><img src="https://picsum.photos/seed/tiltB/600/440" alt=""/><div class="body"><h3>Night Shift</h3><p>Low-light workflow pack.</p></div></div>
+      <div class="tcard"><span class="px">£32</span><img src="https://picsum.photos/seed/tiltC/600/440" alt=""/><div class="body"><h3>Grain &amp; Grid</h3><p>Texture presets, 40 of them.</p></div></div>
+    </div>
+    <div class="hint">hover the cards — tilt &amp; glare follow the cursor</div>
+  </section>
+
+  <footer class="foot">
+    <div class="r">
+      <span>Tilt — a kuku landing page</span>
+      <span>Code — micku/vanilla-tilt.js (MIT), real lib via CDN</span>
+      <span>Build — Reinhart (Кири) · 30</span>
+    </div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+<script>
+  if(window.VanillaTilt){
+    VanillaTilt.init(document.querySelectorAll('.tcard'),{max:14,speed:400,glare:true,'max-glare':0.35,scale:1.04,perspective:900});
+  }
+</script>
+  <script src="/contact.js" defer></script>
+</body>
+</html>

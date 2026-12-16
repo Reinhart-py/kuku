@@ -35,5 +35,10 @@ window.KUKU_PROJECTS = [
   { slug: "shift",    n: "22", title: "Shift",    tags: ["clip-path", "Shape in"],      accent: "#b4472a" },
   { slug: "flip",     n: "23", title: "Flip",     tags: ["CSS 3D", "Card flip"],        accent: "#ff5b2e" },
   { slug: "flux",     n: "24", title: "Flux",     tags: ["SVG filter", "Liquid gold"],  accent: "#e7c25a" },
-  { slug: "overshoot",n: "25", title: "Spring",   tags: ["Motion", "Overshoot"],        accent: "#ff5b2e" }
+  { slug: "overshoot",n: "25", title: "Spring",   tags: ["Motion", "Overshoot"],        accent: "#ff5b2e" },
+  { slug: "pin",      n: "26", title: "Pin",      tags: ["GSAP", "ScrollTrigger"],      accent: "#ff5b2e" },
+  { slug: "marquee",  n: "27", title: "Ticker",   tags: ["Scroll", "Marquee"],          accent: "#ff7a1a" },
+  { slug: "magnetic", n: "28", title: "Magnetic", tags: ["Pointer", "Lerp"],            accent: "#ff4d2e" },
+  { slug: "scramble", n: "29", title: "Decode",   tags: ["baffle.js", "Glyphs"],        accent: "#ff5b2e" },
+  { slug: "tilt",     n: "30", title: "Tilt",     tags: ["vanilla-tilt", "3D"],         accent: "#e0531f" }
 ];

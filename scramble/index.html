@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Scramble — kuku / 29 text decode</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0c0c0c;--paper:#f0eee7;--acc:#ff5b2e;--mute:#86847c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--paper);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px;mix-blend-mode:difference;color:#fff}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .cta{border:1px solid currentColor;padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:16vh 30px 10vh}
+  .kick{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:22px}
+  h1{font-family:"Space Grotesk";font-weight:700;line-height:.92;letter-spacing:-.03em;font-size:clamp(44px,8.5vw,128px)}
+  h1 .decode{color:var(--acc)}
+  .lede{max-width:48ch;margin-top:22px;font-size:16px;color:#cbc9c2;line-height:1.5;font-family:"JetBrains Mono"}
+  .list{margin-top:7vh;display:grid;gap:2px;max-width:640px}
+  .list a{font-family:"Space Grotesk";font-weight:700;font-size:clamp(22px,3.4vw,38px);letter-spacing:-.01em;padding:14px 0;border-top:1px solid rgba(240,238,231,.14);display:flex;justify-content:space-between;align-items:center;transition:color .2s}
+  .list a:hover{color:var(--acc)}
+  .list a .tag{font-family:"JetBrains Mono";font-size:12px;color:var(--mute)}
+  .hint{margin-top:4vh;font-family:"JetBrains Mono";font-size:12px;color:var(--mute)}
+  .foot{padding:10vh 30px 46px;border-top:1px solid rgba(240,238,231,.12)}
+  .foot .r{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">scramble</span>
+    <a class="cta" href="#">Decode</a>
+  </nav>
+
+  <section>
+    <div class="kick" id="kick">29 / Text decode · headline reveals</div>
+    <h1>Resolve from <span class="decode" id="hl">////// noise //////</span></h1>
+    <p class="lede" id="lede">Letters tumble through random glyphs and lock into place — a reveal that feels like a system coming online.</p>
+    <div class="list" id="list">
+      <a href="#"><span class="sc" data-text="Encrypted drops">Encrypted drops</span><span class="tag">01</span></a>
+      <a href="#"><span class="sc" data-text="Signal to noise">Signal to noise</span><span class="tag">02</span></a>
+      <a href="#"><span class="sc" data-text="Decode on hover">Decode on hover</span><span class="tag">03</span></a>
+      <a href="#"><span class="sc" data-text="Lock the frame">Lock the frame</span><span class="tag">04</span></a>
+    </div>
+    <div class="hint">hover a row to scramble it</div>
+  </section>
+
+  <footer class="foot">
+    <div class="r">
+      <span>Scramble — a kuku landing page</span>
+      <span>Code — baffle.js (MIT), real lib via CDN</span>
+      <span>Build — Reinhart (Кири) · 29</span>
+    </div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/baffle@0.3.6/dist/baffle.min.js"></script>
+<script>
+  var CH='!<>-_\\/[]{}—=+*^?#01';
+  if(window.baffle){
+    var hl=baffle('#hl').set({characters:CH,speed:55}); hl.text(function(){return 'the noise.';}); hl.start();
+    setTimeout(function(){ hl.reveal(1300,180); }, 350);
+    // hover-decode list rows
+    [].forEach.call(document.querySelectorAll('.sc'),function(el){
+      var b=baffle(el).set({characters:CH,speed:48});
+      el.closest('a').addEventListener('mouseenter',function(){ b.start(); setTimeout(function(){b.reveal(650);},260); });
+    });
+  }else{ document.getElementById('hl').textContent='the noise.'; }
+</script>
+  <script src="/contact.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pin — kuku / 26 scroll pin</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0c0c0c;--paper:#f0eee7;--acc:#ff5b2e;--mute:#86847c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:"Inter",sans-serif}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px;mix-blend-mode:difference;color:#fff}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .cta{border:1px solid currentColor;padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .intro{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:14vh 30px}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+  h1{font-family:"Space Grotesk";font-weight:700;line-height:.9;letter-spacing:-.03em;font-size:clamp(50px,11vw,150px)}
+  h1 em{font-style:normal;color:#8d8a84}
+  .lede{max-width:46ch;margin-top:20px;font-size:16px;color:#4a463f;line-height:1.5}
+  .scrolltip{margin-top:28px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+
+  .hscroll{position:relative;height:100vh;overflow:hidden}
+  .htrack{display:flex;height:100vh;will-change:transform}
+  .hpanel{flex:0 0 86vw;height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:8vh 5vw;position:relative;border-left:1px solid rgba(17,17,17,.12)}
+  .hpanel .idx{position:absolute;top:12vh;left:5vw;font-family:"Space Grotesk";font-size:clamp(90px,16vw,230px);font-weight:700;color:rgba(17,17,17,.06);line-height:1}
+  .hpanel h2{font-family:"Space Grotesk";font-weight:700;font-size:clamp(34px,5vw,74px);letter-spacing:-.02em;line-height:.95;max-width:16ch}
+  .hpanel p{margin-top:16px;max-width:38ch;font-size:16px;color:#4a463f}
+  .hpanel.dark{background:var(--ink);color:var(--paper)}
+  .hpanel.dark p{color:#bbb8b0}
+  .hpanel.acc{background:var(--acc);color:#fff}
+  .hpanel.acc p{color:rgba(255,255,255,.85)}
+  .hpanel.acc .idx,.hpanel.dark .idx{color:rgba(255,255,255,.1)}
+
+  .foot{padding:12vh 30px 46px;border-top:1px solid rgba(17,17,17,.14)}
+  .foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+  @media(max-width:700px){.hpanel{flex-basis:92vw}}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">pin</span>
+    <a class="cta" href="#">Scroll</a>
+  </nav>
+
+  <section class="intro">
+    <div class="kick">26 / Scroll pin · cinematic storytelling</div>
+    <h1>Scroll down,<br><em>move</em> sideways.</h1>
+    <p class="lede">The section locks to the screen and the story slides across it. One vertical gesture, a horizontal journey — the backbone of every scrollytelling site.</p>
+    <div class="scrolltip">↓ keep scrolling</div>
+  </section>
+
+  <section class="hscroll" id="hscroll">
+    <div class="htrack" id="htrack">
+      <div class="hpanel"><div class="idx">01</div><h2>Pin the frame.</h2><p>ScrollTrigger fixes the panel to the viewport while the page keeps scrolling underneath.</p></div>
+      <div class="hpanel dark"><div class="idx">02</div><h2>Scrub the track.</h2><p>Scroll distance maps straight onto horizontal travel — every pixel of wheel is a pixel of story.</p></div>
+      <div class="hpanel acc"><div class="idx">03</div><h2>Release.</h2><p>When the track runs out, the pin lets go and the page continues as normal.</p></div>
+      <div class="hpanel"><div class="idx">04</div><h2>Built on the real plugin.</h2><p>GSAP ScrollTrigger via CDN — the same tool the studios ship.</p></div>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="row">
+      <span>Pin — a kuku landing page</span>
+      <span>Code — greensock/GSAP + ScrollTrigger, real lib via CDN</span>
+      <span>Build — Reinhart (Кири) · 26</span>
+    </div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+  if(window.gsap && window.ScrollTrigger){
+    gsap.registerPlugin(ScrollTrigger);
+    var track=document.getElementById('htrack');
+    gsap.to(track,{
+      x:function(){ return -(track.scrollWidth - window.innerWidth); },
+      ease:'none',
+      scrollTrigger:{
+        trigger:'#hscroll', start:'top top',
+        end:function(){ return '+='+(track.scrollWidth - window.innerWidth); },
+        pin:true, scrub:1, invalidateOnRefresh:true, anticipatePin:1
+      }
+    });
+  }
+</script>
+  <script src="/contact.js" defer></script>
+</body>
+</html>
