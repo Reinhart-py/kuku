@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Skew — kuku / 38 scroll skew</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0c0c0c;--paper:#f0eee7;--acc:#ff5b2e;--mute:#86847c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  body{background:var(--paper);color:var(--ink);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px;mix-blend-mode:difference;color:#fff}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .cta{border:1px solid currentColor;padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  .intro{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:16vh 30px 6vh}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+  h1{font-family:"Space Grotesk";font-weight:700;line-height:.9;letter-spacing:-.03em;font-size:clamp(48px,10vw,140px)}
+  h1 em{font-style:normal;color:#8d8a84}
+  .lede{max-width:46ch;margin-top:20px;font-size:16px;color:#4a463f;line-height:1.5}
+  .reel{padding:6vh 30px 14vh;display:grid;gap:7vh}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+  .row:nth-child(even){direction:rtl}.row:nth-child(even)>*{direction:ltr}
+  .sk{will-change:transform;transform-origin:center}
+  .ph{aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:#ddd}
+  .ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(.3)}
+  .cap h2{font-family:"Space Grotesk";font-weight:700;font-size:clamp(28px,4vw,54px);line-height:1;letter-spacing:-.02em}
+  .cap p{margin-top:12px;font-size:15px;color:#555;max-width:40ch}
+  .cap .n{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);margin-bottom:10px}
+  .foot{padding:4vh 30px 46px;border-top:1px solid rgba(17,17,17,.14)}
+  .foot .r{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+  @media(max-width:760px){.row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">skew</span>
+    <a class="cta" href="#">Scroll</a>
+  </nav>
+
+  <section class="intro">
+    <div class="kick">38 / Scroll-velocity skew · smooth scroll</div>
+    <h1>Lean into<br>the <em>scroll.</em></h1>
+    <p class="lede">The faster you scroll, the more everything tilts — momentum made visible. Powered by Lenis smooth scroll reading its own velocity.</p>
+  </section>
+
+  <section class="reel" id="reel">
+    <div class="row"><div class="sk ph"><img src="https://picsum.photos/seed/sk1/800/600" alt=""/></div><div class="sk cap"><div class="n">01 / Momentum</div><h2>Velocity you can see.</h2><p>Each block skews in proportion to how fast the page is moving.</p></div></div>
+    <div class="row"><div class="sk ph"><img src="https://picsum.photos/seed/sk2/800/600" alt=""/></div><div class="sk cap"><div class="n">02 / Smoothing</div><h2>Lenis does the easing.</h2><p>Smooth scroll gives a continuous velocity signal to drive the tilt.</p></div></div>
+    <div class="row"><div class="sk ph"><img src="https://picsum.photos/seed/sk3/800/600" alt=""/></div><div class="sk cap"><div class="n">03 / Settle</div><h2>Then it snaps back flat.</h2><p>Stop scrolling and the skew eases to zero — calm again.</p></div></div>
+  </section>
+
+  <footer class="foot">
+    <div class="r">
+      <span>Skew — a kuku landing page</span>
+      <span>Code — darkroom/lenis (MIT), real lib via CDN</span>
+      <span>Build — Reinhart (Кири) · 38</span>
+    </div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+  (function(){
+    var skews=[].slice.call(document.querySelectorAll('.sk'));
+    var cur=0, target=0;
+    var Lib=window.Lenis||window.lenis;
+    if(Lib){
+      var lenis=new Lib({lerp:0.1});
+      lenis.on('scroll',function(e){ target=Math.max(-8,Math.min(8,(e.velocity||0)*0.4)); });
+      function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+      requestAnimationFrame(raf);
+    } else {
+      var lastY=scrollY,lt=performance.now();
+      addEventListener('scroll',function(){ var t=performance.now(); var v=(scrollY-lastY)/Math.max(1,t-lt); lastY=scrollY; lt=t; target=Math.max(-8,Math.min(8,v*6)); },{passive:true});
+    }
+    function apply(){ requestAnimationFrame(apply); cur+=(target-cur)*0.12; target*=0.86; for(var i=0;i<skews.length;i++){ skews[i].style.transform='skewY('+cur+'deg)'; } }
+    apply();
+  })();
+</script>
+  <script src="/contact.js" defer></script>
+</body>
+</html>

@@ -45,5 +45,10 @@ window.KUKU_PROJECTS = [
   { slug: "stack",    n: "32", title: "Stack",    tags: ["CSS sticky", "Scroll"],       accent: "#ff5b2e" },
   { slug: "goo",      n: "33", title: "Goo",      tags: ["SVG filter", "Metaballs"],    accent: "#ff7a1a" },
   { slug: "spotlight",n: "34", title: "Spotlight",tags: ["CSS mask", "Pointer"],        accent: "#ff5b2e" },
-  { slug: "drag",     n: "35", title: "Drag",     tags: ["Motion", "Rubber band"],      accent: "#ff4d2e" }
+  { slug: "drag",     n: "35", title: "Drag",     tags: ["Motion", "Rubber band"],      accent: "#ff4d2e" },
+  { slug: "grain",    n: "36", title: "Grain",    tags: ["Canvas", "Film noise"],       accent: "#ff5b2e" },
+  { slug: "ripple",   n: "37", title: "Ripple",   tags: ["Canvas", "Water"],            accent: "#ff6a2a" },
+  { slug: "skew",     n: "38", title: "Skew",     tags: ["Lenis", "Velocity"],          accent: "#ff5b2e" },
+  { slug: "blur",     n: "39", title: "Blur",     tags: ["IO", "Focus pull"],           accent: "#ff5b2e" },
+  { slug: "fluid",    n: "40", title: "Fluid",    tags: ["WebGL", "Navier-Stokes"],     accent: "#ff7a1a" }
 ];

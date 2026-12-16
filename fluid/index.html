@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fluid — kuku / 40 WebGL fluid</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#09090a;--paper:#f0eee7;--acc:#ff5b2e;--mute:#86847c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--paper);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+  #fluid{position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;z-index:0;overflow:hidden}
+  #fluid canvas{width:100%!important;height:100%!important;display:block;position:absolute!important;inset:0}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px;color:#fff}
+  .nav a,.nav span{pointer-events:auto}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .cta{border:1px solid currentColor;padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  section{position:relative;z-index:2;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:16vh 30px 10vh;pointer-events:none}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+  h1{font-family:"Space Grotesk";font-weight:700;line-height:.86;letter-spacing:-.04em;font-size:clamp(56px,14vw,200px);color:#fff;text-shadow:0 6px 60px rgba(0,0,0,.6)}
+  .lede{max-width:46ch;margin-top:22px;font-size:17px;color:#e9e7e1;line-height:1.5;text-shadow:0 2px 20px rgba(0,0,0,.7)}
+  .tip{position:fixed;bottom:40px;left:30px;z-index:3;font-size:13px;color:#cfcdc6;letter-spacing:.05em;pointer-events:none}
+  .foot{position:relative;z-index:2;padding:10vh 30px 46px;border-top:1px solid rgba(240,238,231,.12);background:rgba(9,9,10,.6)}
+  .foot .r{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body>
+  <div id="fluid"></div>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">fluid</span>
+    <a class="cta" href="#">Smear</a>
+  </nav>
+
+  <section>
+    <div class="kick">40 / WebGL fluid · cursor trail</div>
+    <h1>Stir<br>the dye.</h1>
+    <p class="lede">A real-time Navier-Stokes fluid solver on the GPU — drag your cursor and push pigment through the field. The grand finale of the set.</p>
+  </section>
+  <div class="tip">move or drag anywhere — the fluid follows</div>
+
+  <footer class="foot">
+    <div class="r">
+      <span>Fluid — a kuku landing page</span>
+      <span>Code — PavelDoGreat/webgl-fluid (MIT), real lib via CDN</span>
+      <span>Build — Reinhart (Кири) · 40</span>
+    </div>
+  </footer>
+
+<script type="module">
+  try{
+    const mod=await import('https://cdn.jsdelivr.net/npm/webgl-fluid-enhanced@0.7.1/+esm');
+    const WebGLFluidEnhanced=mod.default||mod;
+    const sim=new WebGLFluidEnhanced(document.getElementById('fluid'));
+    sim.setConfig({
+      colorPalette:['#ff5b2e','#ff7a1a','#e0531f','#ffcf8f','#b4472a'],
+      backgroundColor:'#09090a',
+      transparent:false,
+      simResolution:128,
+      dyeResolution:1024,
+      densityDissipation:2.2,
+      velocityDissipation:2.6,
+      pressure:0.8,
+      curl:24,
+      splatRadius:0.22,
+      splatForce:6200,
+      shading:true,
+      colorful:false,
+      hover:true,
+      bloom:false,
+      sunrays:false,
+      brightness:0.6
+    });
+    sim.start();
+    window.__fluidSim=sim;
+  }catch(e){ console.warn('fluid failed',e); document.body.style.background='#09090a'; }
+</script>
+  <script src="/contact.js" defer></script>
+</body>
+</html>
