@@ -30,5 +30,10 @@ window.KUKU_PROJECTS = [
   { slug: "shake",    n: "17", title: "Impact",   tags: ["animate.css", "Shake"],      accent: "#e5331f" },
   { slug: "popin",    n: "18", title: "Bounce",   tags: ["Motion", "Spring"],          accent: "#ff4d2e" },
   { slug: "lightsweep",n:"19", title: "Shine",    tags: ["CSS", "Light sweep"],        accent: "#ff7a1a" },
-  { slug: "slider",   n: "20", title: "Reel",     tags: ["Swiper", "Coverflow"],       accent: "#ff4d2e" }
+  { slug: "slider",   n: "20", title: "Reel",     tags: ["Swiper", "Coverflow"],       accent: "#ff4d2e" },
+  { slug: "zoom",     n: "21", title: "Tunnel",   tags: ["CSS 3D", "Zoom through"],     accent: "#ff5b2e" },
+  { slug: "shift",    n: "22", title: "Shift",    tags: ["clip-path", "Shape in"],      accent: "#b4472a" },
+  { slug: "flip",     n: "23", title: "Flip",     tags: ["CSS 3D", "Card flip"],        accent: "#ff5b2e" },
+  { slug: "flux",     n: "24", title: "Flux",     tags: ["SVG filter", "Liquid gold"],  accent: "#e7c25a" },
+  { slug: "overshoot",n: "25", title: "Spring",   tags: ["Motion", "Overshoot"],        accent: "#ff5b2e" }
 ];

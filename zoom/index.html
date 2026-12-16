@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Tunnel — kuku / 21 zoom through</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0b0b0b;--paper:#f0eee7;--acc:#ff5b2e;--mute:#86847c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--paper);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px;color:#fff;mix-blend-mode:difference}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .cta{border:1px solid currentColor;padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+  .stage{position:relative;height:100vh;overflow:hidden;background:radial-gradient(circle at 50% 50%,#17140f 0%,#000 70%)}
+  #scene{position:absolute;inset:0;perspective:720px;perspective-origin:50% 50%}
+  .tube{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+  .tile{position:absolute;left:50%;top:50%;width:84px;height:62px;margin:-31px 0 0 -42px;border-radius:5px;overflow:hidden;will-change:transform,opacity;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+  .tile img{width:100%;height:100%;object-fit:cover;display:block}
+  .tile.check{background:
+      conic-gradient(#fff 0 25%, #111 0 50%, #fff 0 75%, #111 0) 0 0/22px 22px}
+  .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 32%,rgba(0,0,0,.55) 68%,#000 92%)}
+  .hero{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:flex-end;padding:0 30px 46px;pointer-events:none}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:14px}
+  h1{font-family:"Space Grotesk";font-weight:700;line-height:.86;letter-spacing:-.03em;font-size:clamp(48px,11vw,150px);text-shadow:0 8px 40px rgba(0,0,0,.6)}
+  h1 em{font-style:normal;color:#8d8a84}
+  .lede{max-width:40ch;margin-top:16px;font-size:15px;color:#cfcdc6}
+
+  .foot{padding:12vh 30px 46px;border-top:1px solid rgba(240,238,231,.12)}
+  .foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+  @media(max-width:600px){.tile{width:64px;height:48px;margin:-24px 0 0 -32px}}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">tunnel</span>
+    <a class="cta" href="#">Enter</a>
+  </nav>
+
+  <div class="stage">
+    <div id="scene"><div class="tube" id="tube"></div></div>
+    <div class="vig"></div>
+    <div class="hero">
+      <div class="kick">21 / Zoom through · Great for intros</div>
+      <h1>Fly <em>straight</em><br>through.</h1>
+      <p class="lede">A corridor of work rushing past the lens. Built with CSS 3D depth and a looping camera push — no video, every frame live.</p>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="row">
+      <span>Tunnel — a kuku landing page</span>
+      <span>Code — CSS 3D transforms, recycled depth field</span>
+      <span>Build — Reinhart (Кири) · 21</span>
+    </div>
+  </footer>
+
+<script>
+  (function(){
+    var tube=document.getElementById('tube'), scene=document.getElementById('scene');
+    var N=70, DEPTH=4200, NEAR=140, tiles=[];
+    for(var i=0;i<N;i++){
+      var t=document.createElement('div'); t.className='tile';
+      var check=(i%6===0);
+      if(check){ t.classList.add('check'); }
+      else{ var img=document.createElement('img'); img.loading='lazy'; img.src='https://picsum.photos/seed/kkt'+i+'/120/90'; t.appendChild(img); }
+      var a=i*2.399963; // golden-angle spiral around the tube
+      var R=150+((i*53)%120);
+      var z=-(i/N)*DEPTH - (Math.random()*60);
+      tiles.push({el:t, a:a, R:R, z:z, rot:(Math.random()*20-10)});
+      tube.appendChild(t);
+    }
+    var cos=Math.cos, sin=Math.sin, spin=0, vis=true;
+    if('IntersectionObserver' in window) new IntersectionObserver(function(e){vis=e[0].isIntersecting;},{}).observe(scene);
+    function frame(){
+      requestAnimationFrame(frame);
+      if(!vis) return;
+      spin+=0.0016;
+      tube.style.transform='rotateZ('+spin+'rad)';
+      for(var i=0;i<tiles.length;i++){
+        var t=tiles[i];
+        t.z+=7;
+        if(t.z>NEAR){ t.z-=DEPTH; }
+        var x=t.R*cos(t.a), y=t.R*sin(t.a);
+        // fade in from the far end, fade out as it sweeps past the lens
+        var op = t.z<-DEPTH+500 ? (t.z+DEPTH)/500 : (t.z> -120 ? Math.max(0,(NEAR-t.z)/260) : 1);
+        t.el.style.opacity=op;
+        t.el.style.transform='translate3d('+x+'px,'+y+'px,'+t.z+'px) rotateZ('+t.rot+'deg)';
+      }
+    }
+    frame();
+  })();
+</script>
+  <script src="/contact.js" defer></script>
+</body>
+</html>

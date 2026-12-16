@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Spring — kuku / 25 overshoot</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0c0c0c;--paper:#f0eee7;--acc:#ff5b2e;--mute:#86847c;--card:#fbfaf6}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--paper);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px;color:#fff;mix-blend-mode:difference}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .cta{border:1px solid currentColor;padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+  section{min-height:100vh;display:grid;grid-template-columns:1fr 400px;gap:40px;align-items:center;padding:16vh 30px 10vh}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:18px}
+  h1{font-family:"Space Grotesk";font-weight:700;line-height:.9;letter-spacing:-.03em;font-size:clamp(46px,8vw,104px)}
+  h1 em{font-style:normal;color:#8d8a84}
+  .lede{max-width:40ch;margin-top:18px;font-size:16px;color:#cbc9c2;line-height:1.5}
+
+  .card{background:var(--card);color:#141311;border-radius:20px;padding:26px;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+  .card .top{display:flex;justify-content:space-between;align-items:baseline}
+  .card .nm{font-family:"Space Grotesk";font-weight:700;font-size:20px}
+  .card .by{font-size:12px;color:#8a8278}
+  .free{font-size:11px;color:#8a5a16;background:#f6ecc9;border-radius:999px;padding:4px 10px;letter-spacing:.02em}
+
+  .seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:#ece9e1;border-radius:12px;padding:4px;margin:18px 0 22px}
+  .seg .knob{position:absolute;top:4px;left:4px;height:calc(100% - 8px);background:#141311;border-radius:9px;z-index:0}
+  .seg button{position:relative;z-index:1;background:none;border:none;font-family:"Inter";font-size:13px;font-weight:500;color:#5c554c;padding:9px 6px;cursor:pointer;transition:color .25s}
+  .seg button.on{color:#faf7f0}
+
+  .price{display:flex;align-items:baseline;gap:8px}
+  .price .amt{font-family:"Space Grotesk";font-weight:700;font-size:58px;letter-spacing:-.03em;will-change:transform}
+  .price .per{font-size:14px;color:#8a8278}
+  .note{font-size:12px;color:#8a8278;margin-top:4px;min-height:16px}
+  .feat{list-style:none;margin:20px 0 22px;border-top:1px solid rgba(20,19,17,.1);padding-top:16px}
+  .feat li{display:flex;align-items:center;gap:10px;font-size:14px;color:#3a352e;padding:5px 0}
+  .feat li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc)}
+  .buy{width:100%;background:#141311;color:#faf7f0;border:none;border-radius:12px;padding:15px;font-family:"Inter";font-size:15px;font-weight:600;cursor:pointer}
+
+  .foot{padding:4vh 30px 46px;border-top:1px solid rgba(240,238,231,.12)}
+  .foot .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+  @media(max-width:820px){section{grid-template-columns:1fr;justify-items:center}.card{width:100%;max-width:400px}.copy{text-align:center}.lede{margin:18px auto 0}}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">spring</span>
+    <a class="cta" href="#">Pricing</a>
+  </nav>
+
+  <section>
+    <div class="copy">
+      <div class="kick">25 / Overshoot · feels less robotic</div>
+      <h1>Let it<br><em>overshoot,</em><br>then settle.</h1>
+      <p class="lede">Linear motion feels like a machine. A touch of spring past the mark — on the toggle and the price — makes the interface feel alive. Switch plans and watch.</p>
+    </div>
+
+    <div class="card">
+      <div class="top">
+        <div><div class="nm">Grower</div><div class="by">A generous paid allotment</div></div>
+        <span class="free">2 months free</span>
+      </div>
+      <div class="seg" id="seg">
+        <div class="knob" id="knob"></div>
+        <button class="on" data-i="0">Monthly</button>
+        <button data-i="1">Yearly</button>
+        <button data-i="2">Pay once</button>
+      </div>
+      <div class="price"><span class="amt" id="amt">£8.00</span><span class="per" id="per">/ month</span></div>
+      <div class="note" id="note">Billed monthly, cancel anytime</div>
+      <ul class="feat">
+        <li>Unlimited sheets</li>
+        <li>Drop-in video chats</li>
+        <li>Harvest journal &amp; exports</li>
+      </ul>
+      <button class="buy">Start growing</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div class="row">
+      <span>Spring — a kuku landing page</span>
+      <span>Code — motiondivision/motion (MIT), spring overshoot</span>
+      <span>Build — Reinhart (Кири) · 25</span>
+    </div>
+  </footer>
+
+<script type="module">
+  const PLANS=[
+    {v:8.00, per:'/ month', note:'Billed monthly, cancel anytime'},
+    {v:6.67, per:'/ month', note:'£80 billed yearly — two months free'},
+    {v:192,  per:'one-time', note:'Pay once, yours for good'}
+  ];
+  const seg=document.getElementById('seg'), knob=document.getElementById('knob'),
+        btns=[...seg.querySelectorAll('button')], amt=document.getElementById('amt'),
+        per=document.getElementById('per'), note=document.getElementById('note');
+  let cur=8.00, i=0, animate=null;
+  try{ ({animate}=await import('https://cdn.jsdelivr.net/npm/motion@11.11.17/+esm')); }catch(e){}
+
+  function placeKnob(idx,spring){
+    const b=btns[idx];
+    if(animate && spring){
+      animate(knob,{left:(b.offsetLeft)+'px',width:b.offsetWidth+'px'},{type:'spring',stiffness:520,damping:17});
+    }else{ knob.style.left=b.offsetLeft+'px'; knob.style.width=b.offsetWidth+'px'; }
+  }
+  function render(v,idx){ amt.textContent = idx===2 ? ('£'+Math.round(v)) : ('£'+v.toFixed(2)); }
+  function select(idx){
+    btns.forEach((b,k)=>b.classList.toggle('on',k===idx));
+    const p=PLANS[idx]; per.textContent=p.per; note.textContent=p.note; i=idx;
+    placeKnob(idx,true);
+    if(animate){
+      animate(cur, p.v, {type:'spring', stiffness:210, damping:11, onUpdate:(x)=>render(x,idx)});
+      animate(amt,{scale:[1,1.12,1]},{duration:.45,ease:'easeOut'});
+      cur=p.v;
+    }else{ cur=p.v; render(cur,idx); }
+  }
+  function init(){ placeKnob(0,false); render(8.00,0); }
+  addEventListener('load',init); requestAnimationFrame(init);
+  addEventListener('resize',()=>placeKnob(i,false));
+  btns.forEach(b=>b.addEventListener('click',()=>select(+b.dataset.i)));
+</script>
+  <script src="/contact.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Shift — kuku / 22 shape transition</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#1a130d;--paper:#faf6ef;--maroon:#6d1f2b;--gold:#e0a62b;--cream:#eadfc6;--rust:#b4472a;--mute:#8a8176}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--paper);color:var(--ink);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--maroon);color:#fff}
+  a{color:inherit;text-decoration:none}
+
+  /* build animation: every element carries .b and reveals when <body class="go"> */
+  .b{opacity:0;transform:translateY(16px);transition:opacity .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1)}
+  body.go .b{opacity:1;transform:none}
+  body.go .b.d1{transition-delay:.55s}
+  body.go .b.d2{transition-delay:.65s}
+  body.go .b.d3{transition-delay:.75s}
+  body.go .b.d4{transition-delay:.85s}
+
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:22px 34px;position:relative;z-index:5}
+  .brand{font-family:"Playfair Display";font-weight:800;font-size:26px;letter-spacing:-.01em}
+  .links{display:flex;gap:26px;font-size:14px;color:#4a4038}
+  .links a:hover{color:var(--maroon)}
+  .bag{background:var(--ink);color:var(--paper);border-radius:999px;padding:9px 18px;font-size:13px}
+
+  .hero{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:stretch;padding:30px 34px 48px;min-height:78vh}
+  .copy{display:flex;flex-direction:column;justify-content:center}
+  .eyebrow{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);margin-bottom:18px}
+  h1{font-family:"Playfair Display";font-weight:800;font-size:clamp(44px,5.6vw,82px);line-height:.98;letter-spacing:-.02em}
+  h1 .i{font-style:italic;font-weight:600;color:var(--maroon)}
+  .sub{margin-top:20px;font-size:17px;color:#5c5249;max-width:40ch;line-height:1.5}
+  .btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+  .btn{padding:14px 24px;border-radius:999px;font-size:14px;font-weight:500}
+  .btn.solid{background:var(--ink);color:var(--paper)}
+  .btn.ghost{border:1px solid rgba(26,19,13,.25)}
+
+  /* the colored column panels that shape-transition in */
+  .panel{position:relative;border-radius:14px;overflow:hidden;display:grid;grid-template-columns:repeat(4,1fr);gap:0;box-shadow:0 30px 70px rgba(60,20,20,.18)}
+  .col{position:relative;display:flex;align-items:flex-end;padding:18px;min-height:clamp(300px,46vh,520px);clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  .col span{font-family:"Playfair Display";font-weight:600;font-size:15px}
+  .col.c1{background:var(--maroon);color:#f3d9c9}
+  .col.c2{background:var(--gold);color:#5a3a06}
+  .col.c3{background:var(--cream);color:#6d5a33}
+  .col.c4{background:var(--rust);color:#f6ddd0}
+  /* collapsed + diagonal start -> resolves to a clean column */
+  body:not(.go) .col{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}
+  body.go .col{animation:build .9s cubic-bezier(.2,.85,.25,1) forwards}
+  body.go .col.c1{animation-delay:.05s}
+  body.go .col.c2{animation-delay:.16s}
+  body.go .col.c3{animation-delay:.27s}
+  body.go .col.c4{animation-delay:.38s}
+  @keyframes build{
+    0%{clip-path:polygon(0 100%,100% 100%,100% 100%,0 100%)}
+    55%{clip-path:polygon(0 42%,100% 8%,100% 100%,0 100%)}
+    100%{clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+  }
+
+  .row2{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:0 34px 60px}
+  .card{background:#fff;border:1px solid rgba(26,19,13,.08);border-radius:14px;padding:22px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between}
+  .card h3{font-family:"Playfair Display";font-weight:600;font-size:20px}
+  .card p{font-size:13px;color:var(--mute);margin-top:6px}
+  .card .px{font-size:14px;font-weight:600;color:var(--maroon)}
+
+  .replay{position:fixed;left:34px;bottom:26px;z-index:30;background:var(--ink);color:var(--paper);border:none;border-radius:999px;padding:11px 20px;font-size:13px;font-family:"Inter";cursor:pointer}
+  .foot{padding:10vh 34px 46px;border-top:1px solid rgba(26,19,13,.12)}
+  .foot .r{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+  @media(max-width:820px){.hero{grid-template-columns:1fr}.links{display:none}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="brand b" href="../">Orchard</a>
+    <div class="links b d1"><a href="#">Shop</a><a href="#">Story</a><a href="#">Stockists</a><a href="#">Journal</a></div>
+    <a class="bag b d2" href="#">Bag · 2</a>
+  </nav>
+
+  <section class="hero">
+    <div class="copy">
+      <div class="eyebrow b">22 / Shape transition · hides the page load</div>
+      <h1 class="b d1">Small-batch<br><span class="i">preserves,</span><br>built on load.</h1>
+      <p class="sub b d2">The page never shows a blank frame. Its colour panels wipe in on a diagonal and settle into clean columns while the words arrive.</p>
+      <div class="btns b d3">
+        <a class="btn solid" href="#">Shop the harvest</a>
+        <a class="btn ghost" href="#">Our story</a>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="col c1"><span>Quince</span></div>
+      <div class="col c2"><span>Apricot</span></div>
+      <div class="col c3"><span>Pear &amp; Vanilla</span></div>
+      <div class="col c4"><span>Blood Orange</span></div>
+    </div>
+  </section>
+
+  <section class="row2">
+    <div class="card b d2"><div><h3>Quince &amp; Bay</h3><p>Set slow in copper, autumn 2026.</p></div><span class="px">£9</span></div>
+    <div class="card b d3"><div><h3>Apricot Kernel</h3><p>Stone-fruit, a little bitter.</p></div><span class="px">£8</span></div>
+    <div class="card b d4"><div><h3>Blood Orange</h3><p>Seville peel, thin cut.</p></div><span class="px">£8.50</span></div>
+  </section>
+
+  <button class="replay" id="replay">↻ Replay build</button>
+
+  <footer class="foot">
+    <div class="r">
+      <span>Shift — a kuku landing page</span>
+      <span>Code — CSS clip-path shape transition, staggered</span>
+      <span>Build — Reinhart (Кири) · 22</span>
+    </div>
+  </footer>
+
+<script>
+  function build(){ document.body.classList.remove('go'); void document.body.offsetWidth; document.body.classList.add('go'); }
+  addEventListener('DOMContentLoaded',function(){ requestAnimationFrame(build); });
+  document.getElementById('replay').addEventListener('click',build);
+</script>
+  <script src="/contact.js" defer></script>
+</body>
+</html>
