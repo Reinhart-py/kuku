@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Transition — kuku / 44 page transition</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0c0c0c;--paper:#f0eee7;--acc:#ff5b2e;--mute:#86847c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--paper);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:20px 30px}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;mix-blend-mode:difference}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px;color:#fff;mix-blend-mode:difference}
+  .menu{display:flex;gap:6px}
+  .menu a{font-size:13px;padding:8px 15px;border-radius:999px;color:#fff;mix-blend-mode:difference;position:relative}
+  .menu a.on{color:var(--acc);mix-blend-mode:normal;font-weight:600}
+  .views{position:relative}
+  .view{display:none;min-height:100vh;flex-direction:column;justify-content:center;padding:18vh 30px 12vh}
+  .view.active{display:flex}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:20px}
+  h1{font-family:"Space Grotesk";font-weight:700;line-height:.88;letter-spacing:-.03em;font-size:clamp(50px,12vw,170px)}
+  h1 em{font-style:normal;color:#8d8a84}
+  .lede{max-width:48ch;margin-top:22px;font-size:17px;color:#cbc9c2;line-height:1.55}
+  .view.light{background:var(--paper);color:var(--ink)}
+  .view.light .lede{color:#4a463f}
+  .view.acc{background:var(--acc);color:#fff}.view.acc .kick{color:#1a1a1a}.view.acc .lede{color:#ffe9df}.view.acc h1 em{color:#ffd0bf}
+  .curtain{position:fixed;inset:0;z-index:50;display:flex;pointer-events:none}
+  .curtain .panel{flex:1;background:var(--acc);transform:scaleY(0);transform-origin:bottom}
+  .curtain .panel:nth-child(even){background:#e0531f}
+  .foot{padding:4vh 30px 46px;border-top:1px solid rgba(240,238,231,.12)}
+  .foot .r{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+  .view.light + .foot, .foot{}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">transition</span>
+    <div class="menu" id="menu">
+      <a href="#home" class="on" data-v="home">Home</a>
+      <a href="#work" data-v="work">Work</a>
+      <a href="#studio" data-v="studio">Studio</a>
+      <a href="#contact" data-v="contact">Contact</a>
+    </div>
+  </nav>
+
+  <div class="views" id="views">
+    <section class="view active" id="home">
+      <div class="kick">44 / Page transition · route changes</div>
+      <h1>No reload,<br>just a <em>wipe.</em></h1>
+      <p class="lede">Click the menu — a curtain sweeps up to cover the screen, the view swaps behind it, then it sweeps away. The whole site feels like one app.</p>
+    </section>
+    <section class="view light" id="work">
+      <div class="kick">Work</div>
+      <h1>Selected<br>pieces.</h1>
+      <p class="lede">Each project would open the same way: the curtain hides the swap, so there is never a white flash or a jump to the top.</p>
+    </section>
+    <section class="view acc" id="studio">
+      <div class="kick">Studio</div>
+      <h1>A small,<br>fast team.</h1>
+      <p class="lede">Built to move quickly. The transition is pure GSAP on a stack of panels — no router, no framework, no page load.</p>
+    </section>
+    <section class="view" id="contact">
+      <div class="kick">Contact</div>
+      <h1>Say<br><em>hello.</em></h1>
+      <p class="lede">Use the chat button in the corner, or imagine this view carrying a form. The entrance is always the same clean wipe.</p>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <div class="r">
+      <span>Transition — a kuku landing page</span>
+      <span>Code — GSAP timeline (standard), staggered curtain panels</span>
+      <span>Build — Reinhart (Кири) · 44</span>
+    </div>
+  </footer>
+
+  <div class="curtain" id="curtain"><div class="panel"></div><div class="panel"></div><div class="panel"></div><div class="panel"></div><div class="panel"></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+  (function(){
+    var views=document.getElementById('views'), menu=document.getElementById('menu');
+    var panels=document.querySelectorAll('.curtain .panel');
+    var current='home', busy=false;
+    function show(id){
+      document.querySelectorAll('.view').forEach(function(v){ v.classList.toggle('active',v.id===id); });
+      [].forEach.call(menu.children,function(a){ a.classList.toggle('on',a.dataset.v===id); });
+      window.scrollTo(0,0); current=id;
+    }
+    function go(id){
+      if(busy||id===current) return; busy=true;
+      if(!window.gsap){ show(id); busy=false; return; }
+      gsap.to(panels,{scaleY:1,duration:0.5,ease:'power3.inOut',stagger:0.06,transformOrigin:'bottom',
+        onComplete:function(){
+          show(id);
+          gsap.to(panels,{scaleY:0,duration:0.5,ease:'power3.inOut',stagger:0.06,transformOrigin:'top',delay:0.06,
+            onComplete:function(){ busy=false; }});
+        }});
+    }
+    menu.addEventListener('click',function(e){ var a=e.target.closest('a'); if(!a)return; e.preventDefault(); go(a.dataset.v); });
+  })();
+</script>
+  <script src="/contact.js" defer></script>
+</body>
+</html>

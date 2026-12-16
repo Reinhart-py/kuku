@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Wave — kuku / 46 wave distortion</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0b0b0a;--paper:#f0eee7;--acc:#ff5b2e;--mute:#86847c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--paper);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px;mix-blend-mode:difference;color:#fff}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .cta{border:1px solid currentColor;padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:16vh 30px 10vh}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:24px}
+  #wave{width:100%;height:clamp(180px,34vw,360px);display:block}
+  .lede{max-width:48ch;margin-top:30px;font-size:17px;color:#cbc9c2;line-height:1.55}
+  .sub{font-family:"Space Grotesk";font-weight:700;font-size:clamp(20px,3vw,32px);color:#8d8a84;margin-bottom:6px}
+  .foot{padding:10vh 30px 46px;border-top:1px solid rgba(240,238,231,.12)}
+  .foot .r{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">wave</span>
+    <a class="cta" href="#">Flow</a>
+  </nav>
+
+  <section>
+    <div class="kick">46 / Wave distortion · liquid lettering</div>
+    <div class="sub">It keeps on</div>
+    <canvas id="wave"></canvas>
+    <p class="lede">The word itself ripples like a flag — rendered once, then sliced and shifted on a travelling sine every frame. A whole headline turned to cloth.</p>
+  </section>
+
+  <footer class="foot">
+    <div class="r">
+      <span>Wave — a kuku landing page</span>
+      <span>Code — canvas slice displacement on a travelling sine</span>
+      <span>Build — Reinhart (Кири) · 46</span>
+    </div>
+  </footer>
+
+<script>
+  (function(){
+    var cv=document.getElementById('wave'), ctx=cv.getContext('2d');
+    var src=document.createElement('canvas'), sc=src.getContext('2d');
+    var W,H,dpr=Math.min(devicePixelRatio||1,2), vis=true, t=0;
+    function build(){
+      W=cv.clientWidth; H=cv.clientHeight;
+      cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+      src.width=W*dpr; src.height=H*dpr; sc.setTransform(dpr,0,0,dpr,0,0);
+      sc.clearRect(0,0,W,H);
+      var g=sc.createLinearGradient(0,0,W,0); g.addColorStop(0,'#ff7a1a'); g.addColorStop(.5,'#ff5b2e'); g.addColorStop(1,'#e0531f');
+      sc.fillStyle=g; sc.textAlign='center'; sc.textBaseline='middle';
+      var fs=Math.min(W/4.2,H*0.9); sc.font='700 '+fs+'px "Space Grotesk",sans-serif';
+      sc.fillText('wave', W/2, H/2);
+    }
+    build(); addEventListener('resize',build);
+    if('IntersectionObserver' in window) new IntersectionObserver(function(e){vis=e[0].isIntersecting;},{}).observe(cv);
+    var STEP=2;
+    function draw(){
+      requestAnimationFrame(draw);
+      if(!vis) return; t+=0.05;
+      ctx.clearRect(0,0,W,H);
+      for(var x=0;x<W;x+=STEP){
+        var env=1; // uniform amplitude
+        var y=Math.sin(x*0.016 - t)*16*env + Math.sin(x*0.007 - t*0.6)*8;
+        ctx.drawImage(src, x*dpr,0, STEP*dpr,H*dpr, x,y, STEP,H);
+      }
+    }
+    draw();
+  })();
+</script>
+  <script src="/contact.js" defer></script>
+</body>
+</html>
