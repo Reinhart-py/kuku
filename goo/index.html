@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Goo — kuku / 33 gooey metaballs</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0b0b0a;--paper:#f0eee7;--acc:#ff5b2e;--mute:#86847c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--paper);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px;mix-blend-mode:difference;color:#fff}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .cta{border:1px solid currentColor;padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+
+  .stage{position:relative;min-height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:16vh 30px 10vh}
+  .field{position:absolute;inset:0;filter:url(#goo);z-index:0;opacity:.95}
+  .blob{position:absolute;border-radius:50%;background:var(--acc);will-change:transform}
+  .blob.b2{background:#ff7a1a}.blob.b3{background:#e0531f}
+  .content{position:relative;z-index:2}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin-bottom:20px}
+  h1{font-family:"Space Grotesk";font-weight:700;line-height:.9;letter-spacing:-.03em;font-size:clamp(50px,11vw,150px);color:#fff;text-shadow:0 2px 40px rgba(0,0,0,.35)}
+  .lede{max-width:44ch;margin-top:20px;font-size:16px;color:#f2f0e9;line-height:1.5}
+
+  /* gooey menu */
+  .menu{position:relative;z-index:2;margin-top:44px;height:70px}
+  .goomenu{position:absolute;filter:url(#goo);display:flex;align-items:center;gap:0}
+  .goomenu .item{width:58px;height:58px;border-radius:50%;background:var(--acc);display:grid;place-items:center;color:#fff;font-weight:700;margin-left:-14px;transform:scale(0);transition:transform .4s cubic-bezier(.2,1.5,.4,1);font-family:"Space Grotesk"}
+  .goomenu .main{margin-left:0;transform:scale(1);cursor:pointer;z-index:2}
+  .menu:hover .goomenu .item{transform:scale(1)}
+  .menu:hover .goomenu .item:nth-child(2){transition-delay:.04s}
+  .menu:hover .goomenu .item:nth-child(3){transition-delay:.08s}
+  .menu:hover .goomenu .item:nth-child(4){transition-delay:.12s}
+  .menu .lbls{position:absolute;left:0;top:76px;font-size:12px;color:var(--mute)}
+
+  .foot{position:relative;z-index:2;padding:10vh 30px 46px;border-top:1px solid rgba(240,238,231,.12)}
+  .foot .r{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="13" result="b"/>
+      <feColorMatrix in="b" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 20 -9" result="g"/>
+      <feBlend in="SourceGraphic" in2="g"/></filter>
+  </defs></svg>
+
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">goo</span>
+    <a class="cta" href="#">Merge</a>
+  </nav>
+
+  <div class="stage" id="stage">
+    <div class="field" id="field"></div>
+    <div class="content">
+      <div class="kick">33 / Gooey metaballs · soft morphing UI</div>
+      <h1>Everything<br>melts<br>together.</h1>
+      <p class="lede">Blobs that merge and split like mercury — one SVG filter turns hard circles into liquid. The same trick makes menus feel organic.</p>
+    </div>
+    <div class="menu">
+      <div class="goomenu">
+        <div class="item main">+</div>
+        <div class="item">◷</div>
+        <div class="item">✎</div>
+        <div class="item">★</div>
+      </div>
+      <div class="lbls">hover the + — a gooey menu</div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div class="r">
+      <span>Goo — a kuku landing page</span>
+      <span>Code — SVG feGaussianBlur + feColorMatrix goo filter</span>
+      <span>Build — Reinhart (Кири) · 33</span>
+    </div>
+  </footer>
+
+<script>
+  (function(){
+    var field=document.getElementById('field'), stage=document.getElementById('stage');
+    var W=field.clientWidth, H=field.clientHeight, blobs=[], vis=true;
+    function mk(cls,r,ax,ay,sx,sy,ph){ var b=document.createElement('div'); b.className='blob '+cls; b.style.width=b.style.height=r*2+'px'; field.appendChild(b); return {el:b,r:r,ax:ax,ay:ay,sx:sx,sy:sy,ph:ph}; }
+    function layout(){ W=field.clientWidth; H=field.clientHeight; }
+    layout(); addEventListener('resize',layout);
+    blobs.push(mk('',90,0.30,0.45,0.00022,0.00031,0));
+    blobs.push(mk('b2',70,0.52,0.40,0.00030,0.00019,1.7));
+    blobs.push(mk('b3',110,0.68,0.55,0.00017,0.00026,3.1));
+    blobs.push(mk('',60,0.44,0.62,0.00034,0.00028,4.6));
+    blobs.push(mk('b2',80,0.60,0.30,0.00021,0.00033,2.2));
+    if('IntersectionObserver' in window) new IntersectionObserver(function(e){vis=e[0].isIntersecting;},{}).observe(stage);
+    function frame(t){
+      requestAnimationFrame(frame);
+      if(!vis) return;
+      for(var i=0;i<blobs.length;i++){ var b=blobs[i];
+        var x=(b.ax + Math.sin(t*b.sx+b.ph)*0.16)*W - b.r;
+        var y=(b.ay + Math.cos(t*b.sy+b.ph)*0.16)*H - b.r;
+        b.el.style.transform='translate('+x+'px,'+y+'px)';
+      }
+    }
+    requestAnimationFrame(frame);
+  })();
+</script>
+  <script src="/contact.js" defer></script>
+</body>
+</html>
