@@ -50,5 +50,8 @@ window.KUKU_PROJECTS = [
   { slug: "ripple",   n: "37", title: "Ripple",   tags: ["Canvas", "Water"],            accent: "#ff6a2a" },
   { slug: "skew",     n: "38", title: "Skew",     tags: ["Lenis", "Velocity"],          accent: "#ff5b2e" },
   { slug: "blur",     n: "39", title: "Blur",     tags: ["IO", "Focus pull"],           accent: "#ff5b2e" },
-  { slug: "fluid",    n: "40", title: "Fluid",    tags: ["WebGL", "Navier-Stokes"],     accent: "#ff7a1a" }
+  { slug: "fluid",    n: "40", title: "Fluid",    tags: ["WebGL", "Navier-Stokes"],     accent: "#ff7a1a" },
+  { slug: "split",    n: "41", title: "Split",    tags: ["SplitType", "Line reveal"],   accent: "#ff5b2e" },
+  { slug: "ring",     n: "42", title: "Ring",     tags: ["SVG textPath", "Spin"],       accent: "#ff5b2e" },
+  { slug: "physics",  n: "43", title: "Physics",  tags: ["matter.js", "Gravity"],       accent: "#ff7a1a" }
 ];

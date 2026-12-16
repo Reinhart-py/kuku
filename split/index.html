@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Split — kuku / 41 text split reveal</title>
+<meta name="author" content="Reinhart"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root{--ink:#0c0c0c;--paper:#f0eee7;--acc:#ff5b2e;--mute:#86847c}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--paper);font-family:"Inter",sans-serif;overflow-x:hidden}
+  ::selection{background:var(--acc);color:#fff}
+  a{color:inherit;text-decoration:none}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 30px;mix-blend-mode:difference;color:#fff}
+  .nav .bk{font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  .nav .wm{font-family:"Space Grotesk";font-weight:700;font-size:19px}
+  .cta{border:1px solid currentColor;padding:9px 18px;border-radius:999px;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+  section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:16vh 30px 10vh}
+  .kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--acc);margin-bottom:22px}
+  h1{font-family:"Space Grotesk";font-weight:700;line-height:.92;letter-spacing:-.03em;font-size:clamp(46px,9vw,128px)}
+  h1 .line{display:block;overflow:hidden}
+  h1 em{font-style:normal;color:#8d8a84}
+  .lede{max-width:48ch;margin-top:24px;font-size:17px;color:#cbc9c2;line-height:1.55}
+  .lede .word{display:inline-block}
+  .ctr{margin-top:5vh;display:flex;gap:12px}
+  .ctr button{font-size:13px;background:none;border:1px solid rgba(240,238,231,.22);color:var(--paper);border-radius:999px;padding:11px 20px;cursor:pointer}
+  .ctr button:hover{border-color:var(--acc);color:var(--acc)}
+  .foot{padding:10vh 30px 46px;border-top:1px solid rgba(240,238,231,.12)}
+  .foot .r{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);letter-spacing:.05em}
+</style>
+</head>
+<body>
+  <nav class="nav">
+    <a class="bk" href="../">← kuku</a>
+    <span class="wm">split</span>
+    <a class="cta" href="#">Reveal</a>
+  </nav>
+
+  <section>
+    <div class="kick">41 / Split text · staggered headline reveal</div>
+    <h1 id="hl">Lines that<br>rise into<br>place.</h1>
+    <p class="lede" id="lede">Each line is split and lifted from behind a mask, one after another — the opening move of almost every good site, done with real line splitting instead of guesswork.</p>
+    <div class="ctr"><button id="replay">Replay</button></div>
+  </section>
+
+  <footer class="foot">
+    <div class="r">
+      <span>Split — a kuku landing page</span>
+      <span>Code — SplitType (MIT) + GSAP (standard), real libs via CDN</span>
+      <span>Build — Reinhart (Кири) · 41</span>
+    </div>
+  </footer>
+
+<script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script>
+  (function(){
+    var hl=document.getElementById('hl'), lede=document.getElementById('lede');
+    if(!window.SplitType||!window.gsap){ return; }
+    // headline -> lines, each wrapped so overflow:hidden masks the lift
+    var sh=new SplitType(hl,{types:'lines'});
+    hl.querySelectorAll('.line').forEach(function(l){ var w=document.createElement('span'); w.style.display='block'; w.style.overflow='hidden'; l.parentNode.insertBefore(w,l); w.appendChild(l); });
+    var sl=new SplitType(lede,{types:'words'});
+    function play(){
+      gsap.set(hl.querySelectorAll('.line'),{yPercent:115});
+      gsap.set(lede.querySelectorAll('.word'),{y:18,opacity:0});
+      gsap.to(hl.querySelectorAll('.line'),{yPercent:0,duration:1.05,ease:'power4.out',stagger:0.12});
+      gsap.to(lede.querySelectorAll('.word'),{y:0,opacity:1,duration:0.7,ease:'power3.out',stagger:0.012,delay:0.5});
+    }
+    play();
+    document.getElementById('replay').onclick=play;
+  })();
+</script>
+  <script src="/contact.js" defer></script>
+</body>
+</html>
